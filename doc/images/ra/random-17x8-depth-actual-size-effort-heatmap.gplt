@@ -1,0 +1,52 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 10
+#set logscale x
+set logscale y
+set logscale cb
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set cbrange [0.01:1e-9]
+
+set multiplot
+set size 0.6, 0.66
+
+set xtics ("" 0, "" 5, "" 10, "" 15, "" 20, "" 25, "" 30)
+set ytics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set cbtics ("0.1" 0.1, "0.01" 0.01, "1e-3" 1e-3, "1e-4" 1e-4, "1e-5" 1e-5, "1e-6" 1e-6, "1e-7" 1e-7, "1e-8" 1e-8, "1e-9" 1e-9)
+unset colorbox
+
+set grid
+set title 'Tightness = 0.093750'
+set ylabel "random\nRefutation Size\n"
+set origin 0, 0.42
+splot [0:20][1e+7:1]\
+    '~/Experiments/random/17x8/heatmaps/random/0.840000-0.093750/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d
+
+set ytics ("" 1, "" 10, "" 100, "" 1000, "" 1e+4, "" 1e+5, "" 1e+6, "" 1e+7)
+set colorbox
+set title 'Tightness = 0.250000'
+set ylabel ''
+set origin 0.42, 0.42
+splot [0:20][1e+7:1]\
+    '~/Experiments/random/17x8/heatmaps/random/0.840000-0.250000/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d
+
+set xlabel 'Depth'
+
+set xtics ("  0" 0, "5" 5, "10" 10, "15" 15, "20" 20, "25" 25, "30" 30)
+set ytics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+
+unset colorbox
+set title ''
+set ylabel "min-dom/wdeg\nRefutation Size\n"
+set origin 0, -0.03
+splot [0:20][1e+7:1]\
+    '~/Experiments/random/17x8/heatmaps/min-domwdeg/0.840000-0.093750/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d
+
+set ytics ("" 1, "" 10, "" 100, "" 1000, "" 1e+4, "" 1e+5, "" 1e+6, "" 1e+7)
+set title ''
+set ylabel ''
+set origin 0.42, -0.03
+splot [0:20][1e+7:1]\
+    '~/Experiments/random/17x8/heatmaps/min-domwdeg/0.840000-0.250000/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d

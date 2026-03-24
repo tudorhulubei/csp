@@ -1,0 +1,53 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook" 9
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set size 1, 0.7
+set multiplot
+set size 0.57, 0.45
+set logscale cb
+
+set cbtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set xtics ("" 0, "" 2, "" 4, "" 6, "" 8, "" 10)
+set ytics ("0" 0, "10" 10, "20" 20, "30" 30, "40" 40, "50" 50, "60" 60, "70" 70, "80" 80)
+
+unset colorbox
+set ylabel "Actual refutation variables\n"
+set title "max-ddeg"
+set origin 0, 0.3
+splot [0:10][80:0]\
+    'spheres/restricted/max-degree/nsirv-heatmap.txt' notitle with pm3d
+
+set xtics ("" 0, "" 2, "" 4, "" 6, "" 8, "" 10)
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80)
+
+set colorbox
+set title "brelaz"
+set origin 0.44, 0.3
+unset ylabel
+splot [0:10][80:0]\
+    'spheres/restricted/brelaz/nsirv-heatmap.txt' notitle with pm3d
+
+set xlabel "Optimal refutation variables"
+
+set xtics ("0" 0, "2" 2, "4" 4, "6" 6, "8" 8, "10" 10)
+set ytics ("0" 0, "10" 10, "20" 20, "30" 30, "40" 40, "50" 50, "60" 60, "70" 70, "80" 80)
+
+unset colorbox
+set title "min-dom/ddeg"
+set origin 0, -0.03
+set ylabel "Actual refutation variables\n"
+splot [0:10][80:0]\
+    'spheres/restricted/min-domdeg/nsirv-heatmap.txt' notitle with pm3d
+
+set xtics ("0" 0, "2" 2, "4" 4, "6" 6, "8" 8, "10" 10)
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80)
+
+unset colorbox
+set title "min-dom/wdeg"
+set origin 0.44, -0.03
+unset ylabel
+splot [0:10][80:0]\
+    'spheres/restricted/min-domwdeg/nsirv-heatmap.txt' notitle with pm3d

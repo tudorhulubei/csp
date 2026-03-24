@@ -1,0 +1,12 @@
+set grid
+set size ratio -1
+set terminal postscript eps color landscape "Century Schoolbook"
+#set title "Survival Function (MAC with min-dom/wdeg+min-conflicts)"
+set logscale x
+set logscale y
+set xlabel "Actual Refutation Size"
+set ylabel "Survival Function"
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8, "1e+9" 1e+9, "1e+10" 1e+10, "1e+11" 1e+11)
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, 0.01, 0.1, 1)
+plot [1:1e+9][0.000001:1]\
+    '~/Experiments/qwh/20/heavy-tails/actual-size-cdf.txt' title 'QWH-20-90%' with lines linewidth 5

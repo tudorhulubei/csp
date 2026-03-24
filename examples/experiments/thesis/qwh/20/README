@@ -1,0 +1,1 @@
+The experiment with qwh-20 should have more instances (it currently has a bit over 20,000), and maybe should store timeouts (i.e. use the version of csp_experiment.sh more recent than 12/09/2006).  If we end up not having enough time for it, we should use the old data.  The point is to speculate that, as QWH problems become more difficult, heavy-tails reappear.

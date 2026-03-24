@@ -1,0 +1,15 @@
+set grid
+set size ratio -1
+set terminal postscript eps color "Century Schoolbook"
+#set title "Survival Function\n(MAC with min-conflicts value ordering)"
+set logscale x
+set logscale y
+set xlabel "Actual Refutation Size"
+set ylabel "Survival Function"
+set xtics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, 0.01, 0.1, 1)
+plot [1:1e+8][0.000001:1]\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/brelaz/actual-size-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domdeg/actual-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with linespoints lt 7 lw 3

@@ -1,0 +1,13 @@
+set grid
+set size 1,1
+set terminal postscript color
+set title "Heuristic, Easy Problem, Variables = 20, Domain Size = 10"
+#set logscale y
+set xlabel "Depth"
+set ylabel "Average Domain Size"
+plot [] []\
+    'amds-he.txt' title 'amds min-domain/degree, easy problem' with linespoints,\
+    'aMds-he.txt' title 'aMds min-domain/degree, easy problem' with linespoints,\
+    'adeg-he.txt' title 'adeg min-domain/degree, easy problem' with linespoints,\
+    'auv-he.txt' title 'auv min-domain/degree, easy problem' with linespoints,\
+    '' notitle

@@ -1,0 +1,11 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook"
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set title "min-conflicts+min-dom/wdeg, hybrid=0"
+set logscale cb
+set size 1.15, 1
+splot [0:20][30:0]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domwdeg/nsirv-heatmap.txt' notitle with pm3d

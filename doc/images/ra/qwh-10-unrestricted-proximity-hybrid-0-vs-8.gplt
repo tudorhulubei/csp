@@ -1,0 +1,77 @@
+set grid
+set terminal postscript eps color landscape "Century Schoolbook" 11
+set logscale x
+set logscale y
+#set xlabel 'Refutation Size'
+#set ylabel 'Probability(Refutation Size > x)'
+set multiplot
+#set size ratio -1
+
+
+set xtics ("" 1, "" 10, "" 100, "" 1000, "" 10000, "" 100000, "" 1000000)
+
+set size 0.4, 0.5
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'brelaz'
+set title 'max-conflicts'
+set origin 0, 0.5
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3
+
+set size 0.35, 0.5
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set title 'random'
+set origin 0.36, 0.5
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3
+
+set size 0.35, 0.5
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set title 'min-conflicts'
+set origin 0.67, 0.5
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/brelaz/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3
+
+set xtics rotate (1, 10, 100, 1000, "1e+4" 10000, "1e+5" 100000, "1e+6" 1000000)
+set title ''
+
+set size 0.4, 0.5
+set ytics  ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'min-dom/wdeg'
+set origin 0, 0.05
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3
+
+set size 0.35, 0.5
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0.05
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3
+
+set size 0.35, 0.5
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.67, 0.05
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=0)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual (hybrid=8)' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter (hybrid=8)' with lines lw 3

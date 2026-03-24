@@ -1,0 +1,29 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook"
+set logscale x
+set logscale y
+set multiplot
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+
+set ylabel "PDF"
+
+set xtics rotate ("" 1, "" 10, "" 100, "" 1000, "" 1e+4, "" 1e+5, "" 1e+6, "" 1e+7, "" 1e+8)
+
+set size 1, 0.5
+set origin 0, 0.51
+set title "min-dom/ddeg"
+plot [1:100000000][0.000001:1]\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domdeg/actual-size-pdf.txt' title 'max-conflicts' smooth bezier with lines linewidth 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domdeg/actual-size-pdf.txt' title 'random' smooth bezier with lines linewidth 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domdeg/actual-size-pdf.txt' title 'min-conflicts' smooth bezier with lines linewidth 3
+
+set xlabel "\nRefutation Size"
+set xtics rotate ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+
+set size 1, 0.5
+set origin 0, 0
+set title "min-dom/wdeg"
+plot [1:100000000][0.000001:1]\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domwdeg/actual-size-pdf.txt' title 'max-conflicts' smooth bezier with lines linewidth 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/actual-size-pdf.txt' title 'random' smooth bezier with lines linewidth 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/actual-size-pdf.txt' title 'min-conflicts' smooth bezier with lines linewidth 3

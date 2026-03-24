@@ -1,0 +1,20 @@
+set grid
+set size ratio -1
+set terminal postscript eps color "Century Schoolbook"
+set title ""
+set xlabel "Refutation Size"
+set ylabel "Survival Function"
+set size 0.85, 0.95
+set logscale x
+set logscale y
+set xtics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+set ytics ("1e-7" 1e-7, "1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, 0.01)
+plot [1:1e+6][1e-7:0.01]\
+    '~/Experiments/spheres/unrestricted/brelaz/mistakes-actual-cdf.txt' title 'brelaz; mistakes (actual)' with lines lt 1 lw 3,\
+    '~/Experiments/spheres/unrestricted/brelaz/mistakes-shorter-cdf.txt' title 'brelaz; mistakes (quasi-optimal)' with linespoints lt 1,\
+    '~/Experiments/spheres/unrestricted/max-degree/mistakes-actual-cdf.txt' title 'max-ddeg; mistakes (actual)' with lines lt 2 lw 3,\
+    '~/Experiments/spheres/unrestricted/max-degree/mistakes-shorter-cdf.txt' title 'max-ddeg; mistakes (quasi-optimal)' with linespoints lt 2,\
+    '~/Experiments/spheres/unrestricted/min-domdeg/mistakes-actual-cdf.txt' title 'min-dom/ddeg; mistakes (actual)' with lines lt 3 lw 3,\
+    '~/Experiments/spheres/unrestricted/min-domdeg/mistakes-shorter-cdf.txt' title 'min-dom/ddeg; mistakes (quasi-optimal)' with linespoints lt 3,\
+    '~/Experiments/spheres/unrestricted/min-domwdeg/mistakes-actual-cdf.txt' title 'min-dom/wdeg; mistakes (actual)' with lines lt 4 lw 3,\
+    '~/Experiments/spheres/unrestricted/min-domwdeg/mistakes-shorter-cdf.txt' title 'min-dom/wdeg; mistakes (quasi-optimal)' with linespoints lt 4

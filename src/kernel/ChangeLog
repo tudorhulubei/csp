@@ -1,0 +1,385 @@
+2005-03-16  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.h (Decomposition): Implemented a node limit.
+
+2004-07-28  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (selectVariable): Changed to use a copy of
+	m_uninstantiatedVariables, to allow more flexibility in
+	OrderingHeuristic::select().
+
+2004-07-24  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (computeMinimumValueCosts): Fixed to consider
+	the domain sizes as they are _after_ propagation, not before.
+
+2004-06-23  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Resources.h (Resources): Added support for resource accumulation.
+
+2004-02-19  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (instantiatedVariables): New function.
+	(potentialSolutions): New function.
+	(perfectValues): New function.
+
+2004-02-14  Tudor Hulubei  <tudor@hulubei.net>
+
+	* VariableOH.cc (selectByQuality): Fixed so that it preserves the
+	id-based order when g_predictable is on.
+
+2004-01-16  Tudor Hulubei  <tudor@hulubei.net>
+
+	* OrderingHeuristic.h (OrderingHeuristic): The heuristics no
+	longer keep a reference to the problem to be solved, but rather to
+	the decomposition they're plugged into.  This makes more sense as
+	it makes more information available to the heuristic for making
+	its selection.
+
+2003-12-10  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.h (selectValue): Changed to return a pointer,
+	consistent with selectVariable().
+
+2003-12-09  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Log.h (Log): unregisterDepthPlaceholder(): New method.  Threads
+	should be able to notify the log that the placeholder is no longer
+	valid, to avoid referencing invalid memory.
+
+2003-12-04  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (selectValue): Fixed to keep the lists sorted.
+	(selectVariable): Same fix.
+
+2003-11-28  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (selectVariable): Fixed so that when
+	reselection is allowed we can reselect selected variables even
+	when the list of unselectable variables is not empty.
+
+2003-11-11  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (restrict): New function, allowing the search
+	to be restricted to only a certain subset of the variables that
+	are still uninstantiated.  Note that the number of solutions is
+	counted separately for each "restriction" of the original problem.
+	
+	* Decomposition.cc (unrestrict): New function, undoes the effects
+	of restrict.
+
+2003-11-04  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (prePropagation): Added an optional argument
+	controlling whether or not variables that have not been modified
+	at the current depth but that do have just one value in their
+	domain will be instantiated.  Useful for handling the set of
+	uncertain variables in LC.
+
+2003-11-03  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Decomposition.cc (moreWork): More complex termination condition.
+	It considers that more work is to be done when the list of
+	uninstantiated variables is not empty.
+
+2003-11-02  Tudor Hulubei  <tudor@hulubei.net>
+
+        * Decomposition.h: More meaningful names for a lot of the fields
+        holding variables and flags.
+
+        * Decomposition.h (moreWork): Test also whether the list of
+        uninstantiated variables is empty.
+
+2003-11-01  Tudor Hulubei  <tudor@hulubei.net>
+
+        * Variable, constraint and value ids are no longer the same as the
+        position of the object in its container.
+
+2003-10-31  Tudor Hulubei  <tudor@hulubei.net>
+
+        * Problem.h: Removing variables and constraints from a problem
+        resets their ids to NoId, so that they can get a new id if they
+        get re-added to the problem later on.  I suppose we could simply
+        overwrite the old id when a variable/constraint is re-added, but
+        setting the id to NoId when the variable/constraint doesn't belong
+        to a problem is a bit cleaner.
+
+2003-10-27  Tudor Hulubei  <tudor@hulubei.net>
+
+        * PREDICTABLE: Removed.  Replaced with a runtime variable,
+        csp::g_predictable.
+
+        * FastVector.h: Renamed from fvector.h.
+
+2003-10-20  Tudor Hulubei  <tudor@hulubei.net>
+
+        * Decomposition.cc (isTimeout): Changed the implementation to
+        check system+user time rather than wall time.
+
+1999-08-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Decomposition.h (class Decomposition): Fixed a +1s delay in the
+        timeout detection.
+
+1998-11-19  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.cc (activateConstraints): Added support for unary
+        constraints.
+
+1998-11-09  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Filter.h (run): Renamed from `filter'.
+
+1998-10-28  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Decomposition.cc (selectVariable, selectValue): Optimized to
+        avoid calls to new.  Both these changes involved an interface
+        change in the ordering heuristics.
+
+1998-10-11  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.cc (instantiate/deinstantiate): Increment the counts
+        for the inactive constraints as well, because we don't want to
+        deal with inconsistent counters in the code that takes care of
+        constraint activation and deactivation.
+
+1998-10-05  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * fvector.h: New file.  fvector moved here from misc.h.
+
+        * misc.h (class fvector): Renamed from CSPvector.
+
+1998-10-01  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Decomposition.h: More functions made `protected':
+        selectVariable() & Co., selectValue() & Co.,
+        addModifiedVariable() & Co., etc.
+
+        * Decomposition.cc (driverSearch): The timeout and solution checks
+        are performed here (to avoid cluttering `searchAll()' in the
+        derived classes).  We also keep track of the depth and number of
+        retries here.
+
+1998-09-30  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.cc (activateConstraints): Fixed a serious bug: m_icvect
+        is now used instead of the bogus m_acvect.  How come I didn't see
+        it before?
+
+1998-09-29  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.h (addDiffs): Renamed from saveDiffsNow().
+
+        * AC3.cc: Got rid of the m_diffs stuff, we can track the diffs
+        with the usual mechanism (`addDiffs()').  The AC3 implementation
+        should be easier to understand now.
+
+1998-09-28  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * (begin/end)(Variables/Constraints/Values) renamed to
+        (first/last)(Variable/Constraint/Value).
+
+1998-09-26  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * BM.h: New filter (back marking).
+
+1998-09-11  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Decomposition.h (selectVariable): No longer takes a list of
+        variables as an argument.  Same for unselectVariable().
+
+        * misc.cc (saveState): Removed from Filter, it doesn't belong
+        there.
+
+        * misc.cc (restoreState): Removed from Filter, it doesn't belong
+        there.
+
+1998-09-10  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.cc ([de]activateConstraints): Made insensitive to the
+        actual state of the variable (instantiated or not).  Read the
+        method's comment for details.
+
+1998-09-09  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Decomposition.h (reselectVariable): New function.
+
+        * NC.cc (searchAll): Network Consistency (new decomposition
+        algorithm).
+
+1998-09-08  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Variable.cc (activateConstraints): Better handling of n-ary
+        constraints.  We now activate only constraints whose number of
+        instantiated variables is variables()-1.
+
+        * Constraint.h (class Constraint): ivCount renamed to
+        instantiatedVariables.
+
+        * Variable.cc (deactivateConstraints): Better handling for n-ary
+        constraints.  We now deactivate only constraints whose number of
+        instantiated variables is variables()-1.
+
+        * Constraint.h (class Constraint): m_ivCount's type changed to
+        size_t.
+
+1998-05-03  Tudor Hulubei  <Tudor Hulubei <tudor@cs.unh.edu>>
+
+        * Variable.h: The domain-based constructor has been removed.
+        Values are added to the variable's domain after the variable is
+        created.  This makes the interface more consistent with the policy
+        that it is the user's responsability to deallocate whatever he
+        allocated.
+
+1998-05-02  Tudor Hulubei  <Tudor Hulubei <tudor@cs.unh.edu>>
+
+        * Everything is now in the csp namespace.
+
+1998-04-15  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPConstraint.h: satisfied() changed to isSatisfied().
+        * CSPVariable.h: instantiated() changed to isInstantiated().
+
+1998-04-09  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * read(CSPifstream&) removed.  Objects are "constructed" from a
+        stream, not read in.
+
+1998-04-08  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPValue.h (class CSPValue): Added ifstream constructor.
+        * CSPVariable.h (class CSPVariable): Added ifstream constructor.
+        * CSPConstraint.h (class CSPConstraint): Added ifstream constructor.
+
+        * CSPInt.h (class CSPInt): Added ifstream constructor.
+        * CSPLong.h (class CSPLong): Added ifstream constructor.
+        * CSPFloat.h (class CSPFloat): Added ifstream constructor.
+        * CSPDouble.h (class CSPDouble): Added ifstream constructor.
+
+        * CSPIntValue.h (class CSPIntValue): Added ifstream constructor.
+        * CSPLongValue.h (class CSPLongValue): Added ifstream constructor.
+        * CSPFloatValue.h (class CSPFloatValue): Added ifstream constructor.
+        * CSPDoubleValue.h (class CSPDoubleValue): Added ifstream constructor.
+
+1998-03-23  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPVariable.h (deactivateConstraints): m_aclist is not moved
+        into m_iclist since we're going to move it back anyway and as long
+        as the variable is instantiated nobody will touch the list of
+        active constraints.
+
+1998-03-17  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPDecomposition.h (timeout): Don't call time(0) when no time
+        limit is in place.
+
+1998-03-02  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPBreakDown.h (onTheFringe): If no callback is specified, set
+        m_continue to false after the first solution.
+        (timedOut): Removed.  timeout() is now public.
+
+1998-03-01  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * New, Java-like comments have been added to most of the public
+        methods and fields in the CSP classes.
+
+1998-02-27  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * The variable and value ordering heuristics are now full blown
+        objects.
+
+1998-02-18  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPmac_bd.h (searchAll): Heavily modified to select the most
+        eligible iteration at every iteration.
+
+1998-02-16  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPBreakDown.h (maxDegree): New variable ordering heuristic.
+        (maxDomainOverDegree): New variable ordering heuristic.
+
+1998-02-15  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPBreakDown.h (selectVariable): Interface changed to make it
+        work on any list of variables, not just m_uVariables.  Same change
+        for unselectVariables.
+        (addRetries): Fixed invalid size for the m_retries vector.
+
+        * CSPidc_bd.h (searchAll): Fixed a bug so that we can handle the
+        case where the list of constraints is empty.  Same in idcmac.
+
+        * CSPVariable.h (getConstraints): Renamed from getConstraintList().
+
+1998-02-10  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPmac_bd.h (searchAll): Do not restore AC before the last
+        iteration.
+
+1998-02-09  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPConstraint.h (searchAll): I changed the CSPConstraint object
+        to keep the variables in two separate pointers instead of a vector
+        in order to decrease memory usage.  We are only supporting binary
+        constratins for now anyway.
+
+        * CSPmac_bd.h (searchAll): Fixed a bug that was generating a few
+        duplicate solutions.
+
+1998-02-08  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPidc_bd.h (searchAll): Implemented the refinements that avoid
+        duplicate solutions.
+
+        * CSPfc.h (propagate2): Provided a hook for ffc, so that we no
+        longer need to duplicate the propagate2 code in ffc.
+
+1998-02-07  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPPropagation.h (propagate): Interface change.  The function
+        now accepts a list of modified variables.  The list should not
+        be NULL or empty, or contain NULL `Variable' pointers.
+
+1998-02-06  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPidc_bd.h (searchAll): New function.
+
+1998-02-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPBitArray.h: New file.  Moved from the src directory since
+        vector<bool> is too slow.
+        (getbit/setbit): Fixed a really embarrassing bug - both were
+        incorrect.
+
+        * xstring.h: New file.  This is here temporarily until the string
+        support in gcc 2.8 gets fixed.  Without it exceptions won't work
+        either.
+
+1998-01-31  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPResources.h (elapsed): New function.
+
+        * CSPfc.h (postponeDiffs): Renamed from discardDiffs.
+
+        * CSPPropagation.h (deactivateConstraints): New function.
+
+        * CSPPropagation.h (activateConstraints): New function.
+
+1998-01-30  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPffc.h (propagate2): Mirrored the changes made to forward
+        checking as well as simplified the recursive call.
+
+        * CSPVariable.h (setDomain): Interface changed.  The previous
+        domain is returned if requested through the `save' flag.
+
+1998-08-01  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPVariable.h (activateConstraint): Optimized constraint
+        activation/deactivation by using binary search.
+
+1998-01-26  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * CSPBreakDown.h (class CSPBreakDown): Added support for naming
+        the variable and value order heuristics.
+

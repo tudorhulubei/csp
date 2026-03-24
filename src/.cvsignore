@@ -1,0 +1,6 @@
+*.a
+*.la
+Makefile
+Makefile.in
+Debug
+Release

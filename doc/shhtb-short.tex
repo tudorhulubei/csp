@@ -1,0 +1,350 @@
+% This file is UTF-8 encoded.
+
+\typeout{Search Heuristics and Heavy-Tailed Behaviour}
+
+\documentclass[oribibl]{llncs}
+\usepackage{llncsdoc}
+\usepackage{graphicx}
+%\usepackage[colorlinks=false]{hyperref}
+\usepackage[mathcal]{eucal}
+\usepackage{times}
+\usepackage{amstext}
+\usepackage[small]{caption}
+%\usepackage{draftcopy}
+\usepackage[bf]{subfigure}
+\usepackage{citesort} % Breaks hyperref.
+
+\def\defs{\mathrel{\hat{=}}}
+\newcommand{\ac}{\textsc{ac}}
+\newcommand{\mac}{\textsc{mac}}
+\newcommand{\sat}{\textsc{sat}}
+\newcommand{\csp}{\textsc{csp}}
+\newcommand{\csps}{\textsc{csp}s}
+\newcommand{\rlfap}{\textsc{rlfap}}
+
+
+% TODO
+% Figure out citesort.
+
+% Margin comments - Barry O'Sullivan.
+\newcommand{\barry}[2][Barry]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% Margin comments - Tudor Hulubei.
+\newcommand{\tudor}[2][Tudor]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+
+\begin{document}
+
+\title{Search Heuristics and Heavy-Tailed Behaviour}
+
+\author{Tudor Hulubei and Barry O'Sullivan}
+
+\institute{
+  Cork Constraint Computation Centre\\
+  Department of Computer Science, University College Cork, Ireland\\
+  \email{tudor@hulubei.net,b.osullivan@cs.ucc.ie}
+}
+
+\maketitle
+
+\begin{abstract}
+The heavy-tailed phenomenon that characterises the runtime
+distributions of backtrack search procedures has received considerable
+attention over the past few years.  Some have conjectured that
+heavy-tailed behaviour is largely due to the characteristics of the
+algorithm used.  Others have conjectured that problem structure is a
+significant contributor.  In this paper we attempt to explore the
+former hypothesis, namely we study how variable and value ordering
+heuristics impact the heavy-tailedness of runtime distributions of
+backtrack search procedures.  We demonstrate that heavy-tailed
+behaviour can be eliminated from particular classes of random problems
+by carefully selecting the search heuristics, even when using
+chronological backtrack search.  We also show that combinations of
+good search heuristics can eliminate heavy tails from Quasigroups with
+Holes of order 10, and give some insights into why this is the case.
+Our results point to the fact that combinations of variable and value
+ordering heuristics can result in a runtime distribution being
+\emph{inherently heavy-tailed}.  Specifically, we show that even if we
+were to use an Oracle to refute insoluble subtrees optimally, for some
+heuristic combinations we would still observe heavy-tailed behaviour.
+Finally, we study the distributions of refutation sizes found using
+different combinations of heuristics and gain some further insights
+into what characteristics tend to give rise to heavy-tailed behaviour.
+\end{abstract}
+
+
+\section{Introduction}
+
+Exceptionally hard instances have been observed amongst certain
+classes of constraint satisfaction problems, such as graph
+colouring~\cite{HoggWilliams:1994}, SAT~\cite{GentWalsh:1994}, random
+problems~\cite{GomesFernandezSelmanBessiere:2004}, and quasigroup
+completion problems~\cite{GomesSelmanCratoKautz:2000}.  In studying
+this phenomenon, researchers have used a wide range of systematic
+search algorithms such as chronological backtracking,
+forward-checking, Davis-Putnam and \mac.  It is widely believed that
+the more sophisticated the search algorithm, the less likely it is
+that the exceptionally hard problem instances will be observed.
+
+Instances that are exceptionally hard occur in the under-constrained
+area and are often harder than those in the critically constrained
+region~\cite{SmithGrant:1995}.  Some runtime distributions exhibit an
+extremely large variance which can be described by heavy-tailed
+distributions whose tails have power-law decay.  Gomes et
+al.~\cite{GomesSelmanCrato:1997} provided an overview of the
+heavy-tailed behaviour previously observed near the phase transition
+in NP-complete problems and introduced a rapid randomised restart
+strategy aimed at avoiding the long tails.  More recently, Gomes et
+al.~\cite{GomesFernandezSelmanBessiere:2004} studied the transition
+between heavy-tailed and non-heavy-tailed behaviour in runtime
+distributions for random problems and have characterised when the
+phenomenon occurs and when it does not.
+
+The motivation behind the work we present in this paper comes from a
+number of interesting observations we made while reproducing the
+random problem experiments presented by Gomes et al., particularly
+while studying the heavy tail behaviour in the context of
+\mac~\cite{SabinFreuder:1994}.  We observed that once we enhanced
+\mac\ with any of the well-known standard variable ordering
+heuristics, such as min-domain~\cite{HaralickElliott:1980},
+max-degree, min-dom/ddeg\footnote{In this paper we abbreviate
+dynamic-degree as `ddeg' and weighted-degree as
+`wdeg'.}~\cite{BessiereRegin:1996}, brelaz~\cite{Brelaz:1979} and
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004},
+heavy tails cannot be observed even for problems with 100 variables,
+for any density and tightness setting.  Moreover, for the random
+problems used by Gomes et al. in their experiments with chronological
+backtrack search, we no longer observed heavy tails when we used
+min-dom/wdeg.
+
+Some have conjectured that heavy-tailed behaviour is largely due to
+the characteristics of the algorithm used to solve the problems, in
+particular that the search algorithm makes a mistake that results in a
+significant amount of work being required to recover from it.  In this
+paper we attempt to explore this hypothesis in detail.  We show how
+variable and value ordering heuristics impact the heavy-tailed
+phenomenon one observes in the runtime distributions of backtrack
+search procedures.  Our analysis focuses on the \mac\ algorithm while
+solving a large ensemble of satisfiable instances of the Quasigroups
+with Holes (QWH) problem.  We combine different variable and value
+ordering heuristics with \mac\ to obtain a suite of algorithms that we
+can study.  Our approach is based on analysing the refutations of
+insoluble (sub)trees encountered by \mac\ as it finds the first
+solution~\cite{HulubeiOSullivan:2005}.
+
+In this paper we present the following observations and results:
+
+\begin{enumerate}
+
+\item
+We observe that heavy-tailed behaviour associated with the runtime
+distribution of \mac\ on QWH of order 10 (QWH-10) can be eliminated by
+carefully selecting the search heuristics.
+
+\item
+We perform a more detailed analysis of the effect that variable and
+value orderings have on heavy-tailedness.  We show how combinations of
+variable and value ordering heuristics can result in a problem being
+\emph{inherently heavy-tailed}.  Specifically, we show that even if
+we were able use an Oracle to refute insoluble subtrees optimally, for
+some heuristic combinations we would still observe heavy-tailed
+behaviour.
+
+\item
+Finally, we study the distribution of refutations found using
+different combinations of heuristics and gain some further insights
+into what characteristics tend to give rise to heavy-tailed behaviour.
+Such a detailed analysis is the first of its kind to be reported in
+the literature.
+
+\end{enumerate}
+
+
+\section{Motivation and Summary}
+
+The two most important questions one can attempt to address when
+studying heavy-tailed behaviour are \emph{when} does the phenomenon
+occur, and \emph{why}.  Gomes et
+al.~\cite{GomesFernandezSelmanBessiere:2004} have characterised
+\emph{when} the phenomenon occurs, in this paper we focus on studying
+\emph{why}.
+
+Our work is motivated by the observation that even when using
+chronological backtracking, for certain classes of problems heavy
+tails can be eliminated by using carefully chosen search heuristics.
+Results presented by Gomes et
+al.~\cite{GomesFernandezSelmanBessiere:2004} show that heavy-tailed
+behaviour can be observed in random problems that are in the easy
+region, far from the phase transition, but are not necessarily
+trivial.  However, as we approach the phase transition such behaviour
+disappears as instances become uniformly difficult.  In our
+experiments, we have observed that changing the variable ordering to
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004} is sufficient
+to eliminate heavy tails from these random problems, suggesting that
+the change in variable ordering can have a dramatic impact on the
+runtime distribution.
+
+A common intuitive understanding of the extreme variability of the
+runtime of backtracking is that the search procedure sometimes must
+refute a very large inconsistent subtree, causing considerable
+``thrashing''.  In our efforts to gain an understanding of this
+intuition, we consider how search ordering affects the runtime
+distribution of \mac, and study its runtime distributions over many
+instances of QWH-10 for several configurations of the algorithm.  By
+changing the variable and value ordering heuristics used, we vary
+\mac's ``quality'', essentially creating different algorithms that we
+can use for our investigation.  As mentioned earlier, we used the
+following well-known \emph{variable ordering heuristics}:
+min-domain~\cite{HaralickElliott:1980}, max-degree,
+min-dom/ddeg~\cite{BessiereRegin:1996}, brelaz~\cite{Brelaz:1979} and
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004}.  As \emph{value
+ordering heuristics}, we used max-conflicts, random and
+min-conflicts\footnote{This heuristic selects the value that is
+inconsistent with the smallest number of other values in the domains
+of neighbouring variables.}.
+
+When using a random value ordering heuristic, we observe heavy-tailed
+behaviour for every variable ordering heuristic studied.  However,
+when we replace the value ordering with min-conflicts, we no longer
+observe heavy tails when using the min-dom/wdeg variable ordering.
+Instead, for this configuration, we can see that the runtime
+distribution has become non-heavy-tailed, characterised by a curve in
+the log-log plot.  Clearly, ordering heuristics also make a
+significant difference on this problem.
+
+
+\section{Experiments}
+
+Our experiments\footnote{Code freely available with source at
+\texttt{http://hulubei.net/tudor/csp}.}  were performed on satisfiable
+QWH-10 problem instances (100 variables) with 90\% random balanced
+holes\footnote{Generated using code based on Carla Gomes'
+\emph{lsencode} quasigroup generator.}.  We aimed to study the
+relationship between actual and optimal refutations, as well as the
+way they evolve as better and better search algorithms are used to
+solve a large ensemble of problem instances.
+
+We accumulated experimental data on all the 12 variations of \mac,
+totaling over 1,000,000 instances.  We computed actual refutations,
+lower bounds, and attempted to compute optimal
+refutations~\cite{HulubeiOSullivan:2005} for all these instances.
+While in the vast majority of cases we did find the optimal
+refutations, we encountered some instances for which we could only
+find improved refutations (i.e. refutations for which we were not able
+to guarantee quasi-optimality), and some for which the search timed
+out without finding any improved refutation.
+
+Figure~\ref{figure:all} includes results for all our 12 experiments
+and shows the effects of the various heuristics on the shape of the
+refutation size cumulative distribution function.  The plots are
+organised roughly in increasing order of efficiency from left to right
+and from top to bottom.  It is important to point out that the shorter
+refutation and lower bound plots are specific to each search
+algorithm, simply because different algorithms make mistakes in
+different places.  The lower bound is plotted to give an absolute
+minimum on the size of the refutations even for those instances when
+we could not find the optimal or quasi-optimal refutations.
+
+\begin{figure}[!ht]
+  {\centering
+    {\rotatebox{0}
+      {\includegraphics[width=11.5cm]{images/shhtb/all-cdf.ps}}} \par}
+  \caption{Cumulative distribution function of the refutation size
+    for QWH-10 problems with 90\% holes.  We vary the value
+    ordering across columns and variable ordering across rows.  Shorter
+    refutations are either optimal, quasi-optimal, or simply the
+    shortest improved refutations we could find that were smaller than the
+    corresponding actual refutations.}
+\label{figure:all}
+\end{figure}
+
+We notice from the first column of Figure~\ref{figure:all} that a
+search algorithm employing a poor value ordering heuristic
+(max-conflicts) always exhibits heavy tails, irrespective of which one
+of the 4 variable ordering heuristics we use.  Moreover, heavy tails
+still exist, albeit with a different slope, even if, once a mistake
+has been made, the search algorithms were to use an Oracle that could
+provide the shortest refutation for that mistake.  In other words, in
+such cases the runtime distribution of an algorithm would be
+\emph{guaranteed to exhibit heavy-tailed behaviour}.
+
+We increase the quality of the value ordering heuristic by switching
+from max-conflicts to a random ordering and observe that while the
+actual refutations remain heavy tailed, as we improve the quality of
+the variable ordering, the \emph{shorter} refutations and the lower
+bounds start becoming less and less heavy-tailed.  For the lack of a
+better term, we will call such plots \emph{borderline heavy-tailed}.
+This phenomenon becomes even more pronounced as we move over to
+min-conflicts.  In that case, all lower bounds become
+non-heavy-tailed, and with the exception of min-domain, shorter
+refutations become borderline heavy-tailed.  Finally, the best
+combination of heuristics, min-conflicts + min-dom/wdeg, succeeds at
+eliminating heavy tails even from the actual refutations, while at the
+same time keeping the actual refutations much closer to their
+corresponding optimal than any of the other 11 variations of
+\mac.
+
+We observe several factors contributing to the behaviour of our best
+performing algorithm.  Firstly, for QWH-10, algorithms using the
+min-domain, min-dom/ddeg, and brelaz variable orderings encounter
+similarly large maximum refutations \emph{regardless} of the value
+ordering used.  Secondly, any algorithm using min-dom/wdeg encounters
+a maximum refutation size that is a factor of 5 smaller than the
+maximum encountered by algorithms using the other variable ordering
+heuristics.  Thirdly, improving the value ordering heuristic from
+max-conflicts or random to min-conflicts results in a decrease in the
+probability of each non-trivial\footnote{Obviously, this implies an
+increase in the probability of the occurence of trivial mistakes, i.e.
+those that can be refuted by propagation alone} refutation size
+occurring.
+
+However, is is interesting to see that any algorithm using
+min-dom/wdeg, while not encountering extremely large refutations,
+tends to have a higher probability of encountering all other sized
+non-trivial refutations, i.e. over the range of refutation sizes it
+encounters, it does worse than any other variable ordering for all
+value orderings.
+
+Therefore, to summarise, the combination of the factors outlined above
+seems to eliminate heavy tails from the QWH-10 problems we have
+studied, despite the fact that neither min-conflicts nor min-dom/wdeg
+alone seems to be capable of doing that.  This is a somewhat more
+complex scenario that one might have initially envisaged.
+
+Finally, the inherent heavy-tailedness that we observe suggests that
+while recovering from failure is important (which is typically the
+focus of research on variable orderings), we should also focus
+considerable attention on the interrelationship between variable
+selection and value selection in order to mitigate heavy-tailed
+runtime distributions by failing less.
+
+
+\section{Conclusions}
+
+Much progress has been made on understanding problem hardness, typical
+case complexity and the behaviour of backtrack search.  The
+heavy-tailed phenomenon that characterises the runtime distributions
+of backtrack search procedures has received considerable attention.
+We have shown that a good choice of variable and value orderings can
+have a dramatic impact on the runtime distribution.  A good
+combination can eliminate heavy-tailed behaviour from certain classes
+of problems, while a poor choice not only ensures that such behaviour
+is observed, but also that the nature of the insoluble subtrees
+encountered guarantees that this is the case.
+
+\section*{Acknowledgments}
+
+This material is based on work supported by Science Foundation Ireland
+under Grant 00/PI.1/C075.  We would like to thank Mark Hennessy,
+Barbara Smith and Tom Carchrae for their comments and suggestions, and
+to John Morrison and the Boole Centre for Research in Informatics for
+providing access to their Beowulf cluster.
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}

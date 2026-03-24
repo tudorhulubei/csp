@@ -1,0 +1,8 @@
+*.o
+*.a
+*.lo
+*.la
+*.loT
+*.laT
+Makefile
+Makefile.in

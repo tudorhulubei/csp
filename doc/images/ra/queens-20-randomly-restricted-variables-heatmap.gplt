@@ -1,0 +1,35 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 10
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set multiplot
+set size 0.5, 0.6
+set logscale cb
+
+set ylabel "Uninstantiated variables"
+set title "random"
+set origin 0, 0.47
+splot [0:14][14:0]\
+    'queens/20/randomly-restricted/random/variables-heatmap.txt' notitle with pm3d
+
+set title "max-ddeg"
+set origin 0.5, 0.47
+unset ylabel
+splot [0:14][14:0]\
+    'queens/20/randomly-restricted/max-degree/variables-heatmap.txt' notitle with pm3d
+
+set xlabel "Randomly selected variables"
+
+set title "brelaz"
+set origin 0, 0
+set ylabel "Uninstantiated variables"
+splot [0:14][14:0]\
+    'queens/20/randomly-restricted/brelaz/variables-heatmap.txt' notitle with pm3d
+
+set title "min-dom/wdeg"
+set origin 0.5, 0
+unset ylabel
+splot [0:14][14:0]\
+    'queens/20/randomly-restricted/min-domwdeg/variables-heatmap.txt' notitle with pm3d

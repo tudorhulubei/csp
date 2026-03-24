@@ -1,0 +1,105 @@
+set grid
+set terminal postscript eps color portrait 10#"Century Schoolbook" 10
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set multiplot
+unset colorbox
+set key graph 0.9, 0.07
+set logscale cb
+
+unset xtics
+
+set size 0.325
+#set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title 'max-conflicts'
+set ylabel 'min-domain'
+set origin 0, 0.654
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domain/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set grid
+set title 'random'
+set ylabel ''
+set origin 0.36, 0.654
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domain/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set title 'min-conflicts'
+set ylabel ''
+set origin 0.666, 0.654
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domain/nsirv-heatmap.txt' title "Range: " with pm3d
+
+unset xtics
+
+set size 0.325
+#set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title ''
+set ylabel 'min-dom/ddeg'
+set origin 0, 0.44
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0.44
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domddeg/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0.44
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'brelaz'
+set origin 0, 0.226
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/brelaz/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0.226
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/brelaz/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0.226
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/brelaz/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set xtics (0, 5, 10, 15, 20)
+
+set size 0.325
+#set ytics  ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'min-dom/wdeg'
+set origin 0, 0
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domwdeg/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domwdeg/nsirv-heatmap.txt' title "Range: " with pm3d
+
+set size 0.325
+#set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0
+splot [0:20][60:0]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domwdeg/nsirv-heatmap.txt' title "Range: " with pm3d

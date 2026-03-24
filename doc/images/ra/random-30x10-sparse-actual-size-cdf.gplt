@@ -1,0 +1,18 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 10
+set logscale x
+set logscale y
+set size 0.89, 1
+set size ratio -1
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8, "1e+9" 1e+9, "1e+10" 1e+10)
+set ytics ("1" 1, "0.1" 0.1, "0.01" 0.01, "1e-3" 1e-3, " 1e-4" 1e-4)
+
+#set title 'random'
+set xlabel 'Refutation Size'
+set ylabel 'Survival Function'
+plot [1:1e+5][0.00008:1]\
+    '~/Experiments/random/30x10/sparse/random/random/actual-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/random/30x10/sparse/random/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/random/30x10/sparse/random/max-degree/actual-size-cdf.txt' title 'max-ddeg' with linespoints lw 3,\
+    '~/Experiments/random/30x10/sparse/random/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3

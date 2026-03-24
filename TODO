@@ -1,0 +1,423 @@
+-*-outline-*-
+
+                           The CSP Library TODO
+                           ====================
+
+** Update the NEWS file with the latest and greatest news about the CSP library.
+** Test on more platforms, Linux, Solaris, Mac, Windows, etc.
+** Include the thesis in the distribution, but not the papers.
+** Make sure all the stuff is there (images/ra, etc).
+** Release as 1.0.
+			   
+** Rename the PermutationAllDifferent constraint to SymmetricAllDifferent.  Read Jean-Charles Regin's paper.
+
+** Implement the singleton for the Log object using a template.
+
+** Fix all the experiments to use the name min-domdeg rather than min-domddeg.
+** Process the rlfap heatmap plots with the new csp_process.sh.
+** In the Spheres plots, the mistakes must include the top node!
+
+** In the plots, the IST heuristics have the same name as the regular.  Fix it!
+
+** Things that don't work on OS X: head, tail, stat, uniq, sed.  I
+   used the GNU versions, either installed through Fink packages (sed,
+   textutils for head, tail, tac and uniq), or compiled from sources
+   (stat).
+
+** Change the name of the mixed heuristic in Spheres.
+
+** The graph generation doesn't really work for n-ary constraints.
+   Graphviz can't do it.  We can probably work around this limitation
+   by creating separate nodes for each non-binary constraint.
+
+** The printing of search trees is probably not entirely correct for
+   the case where we're looking for more than one solution.  That's
+   because the code in searchTreeNodeLabel() seems to be looking at
+   just the LastPathSelections.
+
+** Fix csp_process.sh to deal with the new code output.
+
+* Scripts
+=========
+
+** Are the scripts looking at the mistake points?  They shouldn't,
+   leftovers are not included there!
+
+** Look for FIXMEs in csp_process.sh.
+
+** csp_experiment2D/3D should be renamed to csp_random_experiment_2d.
+
+
+* Final Builds
+==============
+
+** Fix the XML library issues (~ vs $HOME) in examples/Makefile.am.
+
+** Blog post about 0.4.3.
+
+** Upload the new manuals to Hulubei.Net.
+
+** Upload the NEWS section to the main page (http:://hulubei.net/tudor/csp).
+
+** smp.mk doesn't work in Open BSD.  Also issues with the shell - I had
+   to link /bin/bash to /bin/sh to get ./configure to work.  swprintf
+   also doesn't exist there.  Shouldn't we do as much as we can with
+   streams (i.e. wostringstream << int)?
+
+** Fedora Core 5 RPMS.
+
+** Fedora Core 6 RPMS.
+
+
+* Low Priority
+==============
+
+** There is a distinct asymmetry between the way
+   LastPathSelection and Leftovers are implemented.  Specifically,
+   each assignment is stored separately for LastPathSelections, while
+   they are grouped together for Leftovers.  This is bad on many
+   levels:
+
+   1. Code should be beautiful.  Right now it is not.
+
+   2. We can store the size of the tree for Leftovers, but not for
+      LastPathSelections.  This is important when performing
+      refutation analysis for optimization problems, as the number of
+      trivial mistake points for which we have to clone the problem
+      and then filter (only to find out the resulting sub-problem is
+      not GAC) is very large and will slow us down tremendously.
+      Storing the size of the mistake tree (just like for leftovers)
+      will save us a lot of time.  Currently, we can go around this by
+      requesting the set of variables involved in refutations, and
+      check that it is not empty, but it's a hack.
+
+      The good part is that because there are far more leftovers than
+      there are mistakes (because when we parse the tree upwards we
+      have a separate tree for each value), by skipping the cloning
+      for leftovers, we save the bulk of the time.  This is however in
+      no way a justification for not cleaning up this inconsistencies.
+
+   3. The terminology for these mistakes/leftovers should be unified.
+      The term leftover is not quite good, as leftovers may occur on
+      the way up on the path from one solution to the next, not just
+      after the last solution.  If you look in the dissertation, they
+      are all called mistakes, and rightfully so.
+
+
+** XML tests fail (locale issues).
+
+** Reactivate the locale code in XML.  Document the leak.
+
+** For forward pruning to work with the refutation analysis, we need to
+   exactly reproduce the sequence of filtrations, variable by
+   variable.  I am not sure that is currently being done.
+
+** Refutation analysis doesn't work with back checking.  See:
+   ./csp_queens -v 8 -b k-way -f bc --ra -a -s --compact
+   As with forward checking, this needs to be done in the exact order
+   in which it has happened originally.  Not sure this is currently
+   happening, and it doesn't seem worth investingating.
+
+** Implement *-conflicts for global constraints.  Is it possible?
+
+
+* Testing
+=========
+
+** Test more unusual cases: no constraints - does it find all the
+   combinations of values?
+
+** Check the dummy filter with n-ary constraints.  If it fails, update
+   the documentation.
+
+** Check unary constraints.  They need to be called when variables
+   are modified too, not only when they are instantiated.
+
+** Compare an AllDifferent with an PermutationAllDifferent constraint
+   for queens and make sure they have the same search tree.
+
+** Check model B's output against Bessiere's generator.
+
+
+* Bugs
+======
+
+** The number of constraint checks in debug mode is again different
+   from the number in optimized mode.  Fix.  Isn't it because of
+   --predictable?
+
+** csp::Solver::buildActiveSets() crashes in Windows in debug mode.
+
+** nodes-per-depth-list.txt doesn't include trivial mistakes!
+
+** The sizes of the mistakes in hard-summary should be added to
+   mp-actual-size-complete.txt and mp-shorter-size-complete.
+
+** Should be able (for restricted refutations) to plot the ratio
+   of actual variables to instantiated variables vs. SIZE?/DEPTH?.
+
+** Fix the csp_ht_process script.  Add depth-size plots.
+
+** HeightLimit should activate Nodes!  Should be part of features?
+
+** The informed restart strategy for QWH-10-90%:
+   - is it better than the uninformed restart?
+   - is it closer to optimality?
+
+** How come we still find refutations that are "shorter" but have
+   the exact # of nodes?
+
+** test -nt doesn't seem to work properly on files in the cache
+   directory if they have been generated in the same second!
+
+
+* Improvements
+==============
+
+** The csp_experiment2d.sh script should detect whether or not the output
+   contains the required statistics.  Statistics that are optional
+   should be treated carefully, so that the script exists gracefully.
+   We shouldn't be printing empty heuristic mistakes in the output if
+   not requested.
+
+** Implement nodes/backtracks/leaves properly.  See Christian Bessiere's
+   paper.
+
+** Add --average-leaf-depth, per mistake point.
+
+** Compute the backdoor key.
+
+** Split csp_process in small(er) scripts.
+
+** Add script for computing the #mistakes/depth (see mpd.sh).
+
+** Add computation of mistakes-cdf & pdf, as well as mp-actual-size-cdf
+   & pdf mp-shorter-size and shorter-size.
+
+** Compute height-average-scattered-range.
+
+** csp_ht_experiment and csp_ht_process should be renamed and expanded.
+
+** Add g_randomizer to the CommonOptions object?
+
+** --save-problem should be added to common-run.conf.
+
+** I think the calculation of the average tightness can be greatly improved
+   by keeping track of the tightness in each constraint as we process
+   them.  There's too much redundant work now!
+
+** Verify the solutions loaded!
+
+** Printing:
+
+   - Implement per-class print() for filters, branchings and
+     retractions.  For filters, we need to be able to print the number
+     of times it's been called, and the average number of iterations
+     through the queue.
+
+   - Remove the print() methods of Filter, ConstraintOH, ValueOH,
+     VariableOH, BitArray, OrderingHeuristic, Resources, Solution,
+     AC3.  Move them in Solve.cc, or create a separate object for
+     them.
+
+   - Solver::printSolution().  Avoid using the one in Problem.
+     Actually, none of them should have a print - use an outside
+     method.
+
+
+* New Features
+==============
+
+** Print Overall shortest refutation variables.
+
+** Print Overall original refutation variables.
+
+** Finish up the wait decay stuff.
+    - Look up Variable State Independent Decaying Sum (VSIDS).
+    - Update the Solver.h headers to say whether or not the system
+      resources used in the weight decay callback are included.
+      Update the help text to mention the sortDomains stuff.
+    - Get rid of asserts() in the caches.
+    - Value orderings.
+    - Log message about weight decay being activated.
+    - For static heuristics we shouldn't do anything with the decay!
+
+** Preserve the weights across rrr in weighted-degree.
+
+** The code for searching for optimal refutations when requesting
+   more than one solution has not been copied over in the re-write.
+   I believe there is a comment down here in the TODO explaining why
+   it wasn't working, and was commented out anyway.  What I should do
+   is prevent such a search from happening unless we're only searching
+   for only one solution!
+
+** If the Failures.cc is to stay, then add it to all the filters!
+   Currently this is added, but commented out in AC3.  Also think
+   about it in the context of global constraints.
+
+
+* Refutation Analysis
+=====================
+
+** Fix dynamicNodesUpperBound().
+
+** The code that computes the optimal refutations for all solutions
+   still doesn't work.  It has something to do with the options passed
+   through g_options.  It goes into an infinite loop.
+
+** Use the --ra-heuristics during RRR?
+
+** Implement a number of different heuristic combinations in RRR.
+
+** Is refutationSizeLowerBound fucked up?  We're not checking to
+   see if we actually found a proof, and so we're always looking 3
+   levels ahead, aren't we?  This may give us a lower bound that is
+   higher than the solution!  CHECK!
+
+** Fix the --ra-ist-heuristics.  I don't think it is working now.
+
+** Fix the clone() mess.  For some problems we make copies of the
+   original (queens), for others of the current (qwh, md5 sum checking
+   doesn't work because of it, I think).  Maybe we should take out the
+   signature comparison code, or turn it into a warning.
+
+** Print in the output the Shortest Refutation Found!  Right now, one
+   would have to search through all the "Shorter ..." messages.
+
+** Remember that this chain of heuristics sometimes provides
+   unexpectedly good results for QWH problems:
+
+   max-domain-wipeout +
+   dynamic-max-solution-probability +
+   random
+
+** The --ra-ist-heuristic is screwing up the logic that prints the name
+   of the heuristics used in the plot.  See the results for the IJCAI
+   data on random problems (0.95).
+
+** Is this implemented efficiently?  I don't think we're immediately
+   deducing that "former" case.
+
+     While a detailed description of the caching mechanism is beyond
+     the scope of this paper, it is important to note that the depth
+     limit imposed by the iterative deepening strategy makes a cached
+     optimal refutation valid only if the same subproblem occurs at a
+     position in the search tree where the exact same depth limit
+     applies to it.  If a smaller depth limit is in effect, using the
+     cached optimal refutation will cause the current, incomplete
+     entry to exceed its allowed depth.  A greater depth limit means a
+     possibility of further reducing the size of the cached entry
+     still exists.  In the former case, we can immediately deduce that
+     no optimal refutation exists that satisfies the depth limit.  In
+     the latter, the size of the cached optimal refutation can be used
+     as an upper bound.
+
+   Is there a point past which it doesn't make sense to keep the cache
+   entry around at all, i.e. maybe only keep the size of the optimal
+   refutation so that we can use it as an upper bound?
+
+
+** --ra-restricted turns on "RefutationVariables".  Is that accidentally
+   reset by the library logic?
+
+** We shouldn't be using RRR for --ra-restricted.  We only use that to
+   compute a lower bound for the absolute optimal refutation.
+   Otherwise we'd have to keep track of the variables used in the best
+   RRR.
+
+** While we cannot tell whether the restricted-optimal results are actuall
+   optimal for RLFAP, we can get an idea by using the subset of RLFAP
+   that we used for the IJCAI paper and see what happens there.  We
+   can also use the QWH-10 results at CP to draw a certain conclusion
+   about real-world problems and maybe suggest that the same thing
+   happens for the full RLFAP Scen11 even though for that particular
+   problem we can't really compute optimal refutations.
+
+
+* General Ideas
+===============
+
+** Improve the random problem generator to be able to generate unequal
+   domain sizes, for greater accuracy.
+
+** Implement an algorithm to detect the disconnected graphs.
+   Could be used in a variable ordering heuristic.  Be able to print the
+   average number of disconnected subproblems at each depth of the search.
+
+** Weighted value ordering heuristics.
+
+** Constraint heuristics.  Global constraints first?  May be important
+   for speed, but won't affect the number of nodes, which is what I'm
+   interested in right now (for the optimal refutations stuff).
+
+
+* Conflict-directed backjumping
+===============================
+
+** Retractions need to restore restricted problems!
+
+** Test with the new AC algorithms.  See BUGS.
+
+** Test with global constraints.
+
+** Find a case where retractions actually do jump!
+
+** Is the number of backtracks computed correctly when backjumping?
+
+** Never tried the retraction code with propagate(preview).  Any potential
+   problems there?
+
+** Only insert a variable in cs if it's not already there.
+
+** Think more about what happens with the variables that are
+   permanently modified at a certain level.  Should we jump one
+   level up because once the change made it can be restored?
+
+** Can we force the maximum at the end of the set?
+
+** Code to dump sub-problems rooted at mistake points.
+
+
+* Build/Installation Process
+============================
+
+** No installed script should call ~/src/csp/optimized/examples/csp_*.
+
+** -fvisibility for gcc 4.0.  See http://gcc.gnu.org/wiki/Visibility.
+
+** Dependencies for pch.
+
+** Test that the beta stuff in configure works.
+
+
+* Filters
+=========
+
+** Whenever a problem structure changes (i.e. variables or constraints
+   are added or removed), the filters have to be notified, so that
+   they can adjust their internal data structures.  For instance, AC-3
+   should reassign indexes to all the variables.
+
+
+* Memory leaks
+==============
+
+** Valgrind howto:
+    - Set GLIBCXX_FORCE_NEW=yes to avoid using memory pool, which leads
+      to spurious reports of "still reachable" strings.
+    - Execute:
+      GLIBCXX_FORCE_NEW=yes valgrind -v --num-callers=32 --freelist-vol=50000000 --db-attach=yes --leak-resolution=high --show-reachable=yes --leak-check=full ./a.out
+
+
+* Known Bugs
+============
+
+** Standalone binaries can't be built because of a libtool problem
+   (-all-static doesn't seem to work properly).
+
+** When building a profiled executable, the linking step shouldn't
+   strip the executable.
+
+** The memory limit should be implemented in the solver, not in the
+   callback, as it is now.  The callback based implementation detects
+   the memory problem only when a solution is found!

@@ -1,0 +1,195 @@
+2004-01-27  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Random.cc (Problem): Got rid of the useless call to floor()
+	because its fast-math optimization was returning different things
+	in debug mode than in optimized mode, causing different random
+	problems to be generated.
+
+2004-01-21  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Changed so that a preview time of 0 seconds means
+	no gnuplot window is opened.  For batch processing.
+
+2004-01-20  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Added the PS_SIZE variable to control the size of
+	the PostScript output.  It may be useful to plot a bigger graph when
+	many experiments are plotted at the same time.
+
+2004-01-19  Tudor Hulubei  <tudor@hulubei.net>
+
+	* CommonMain.cc (parseHeuristicSpecification): Implemented search
+	depth intervals where the heuristic is active.
+
+2004-01-18  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Improved to generate 3D graphs of the average
+	number of backtracks per depth.
+
+	* CommonMain.cc: Changed sanityChecks() to avoid memory leaks.
+
+	* experiment.sh: Added support for plotting more varied
+	experiments in the same graph.
+
+	* experiment.sh: Added support for plotting the number of
+	backtracks.
+
+	* MD5.h (class MD5): Fixed memory leaks in code calling
+	hexDigest().
+
+2004-01-17  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Added support for plotting the number of
+	constraint checks.
+
+2004-01-11  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Random.cc: Implemented --model and --flawed.
+
+2004-01-09  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Random.cc (select): Fixed to recalculate m_idealWeight _before_
+	rather than _after_ the selection.  Also changed so that it can
+	return several values and let the next heuristic break the tie.
+
+2004-01-07  Tudor Hulubei  <tudor@hulubei.net>
+
+	* goldilocks-experiment.sh: New file, a combined port of the old
+	scripts used to run and process the Goldilocks experiments.
+
+2004-01-06  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Fixed the name of the Goldilocks experiment directories to be
+	Windows compatible.
+
+2004-01-04  Tudor Hulubei  <tudor@hulubei.net>
+
+	* Random.cc (build): Properly allocate array of bits used by the
+	constraint to store valid tuples.
+
+2004-01-03  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Fixed the "complete experiment" detection code.
+	Limited virtual memory usage to 512Mb and set priority to the
+	lowest possible.
+
+	* experiment.sh: Added support for plotting the number of
+	constraint checks.
+
+2004-01-01  Tudor Hulubei  <tudor@hulubei.net>
+
+	* CommonMain.h (COMMON_OPTIONS_CODE): Added --log-verbosity-level
+	(-V).
+
+	* CommonMain.cc (configureLogging): Changed the default logging
+	level to "Notice" to prevent debugging messages from having any
+	impact on performance.  The "-L level" command line option will
+	be needed in order to see the messages.
+
+2003-12-13  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Fixed to detect incomplete data files.
+
+2003-12-12  Tudor Hulubei  <tudor@hulubei.net>
+
+	* experiment.sh: Improved so that it can handle multiple runs,
+	averaging the results.
+
+2003-11-28  Tudor Hulubei  <tudor@hulubei.net>
+
+	* queens_tests.sh: Fixed so that it can be executed from the build
+	directory as well.
+
+2003-10-22  Tudor Hulubei  <tudor@hulubei.net>
+
+	* mycsp.h: New file, to support precompiled headers in the
+	examples directory.
+
+1999-08-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * random_run: .bak replaced with ~.
+
+1999-05-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Solo.h (Problem): Fixed clash between --memory in CommonMain.h
+        and SoloMain.cc.
+
+1999-05-03  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * SoloMain.cc (main): ./solo can be run standalone now.
+
+        * Fixed *Main.cc to show the equal sign for long options.
+
+        * Fixed Solo to use the new&improved acceptable-weight heuristic.
+
+1999-04-08  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Random.h: Added priorities to values.
+
+1998-10-26  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Queens.cc (isSatisfied): Added symmetry detection.
+
+1998-09-27  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Makefile.in: @MPILIB@: new expansion.  MPI 1.0.x uses libmpi.a,
+        while MPI 1.1.1 uses libmpich.a.  @MPILIB@ will expand to "mpi" or
+        "mpich".
+
+1998-03-03  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Random.cc (RandomProblem): Added support for generating weak spots.
+
+1998-02-24  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * main.cc (main): Added the -r (--runs) flag.
+        (main): Added the -M (--memory) flag.
+        (main): Added break down driver support.
+
+1998-02-23  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * getopt.c: Fixed to compile w/ C++ on non-GNU systems.
+        * getopt1.c: Same fix.
+
+1998-02-18  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * main.cc (main): Added the --quiet command line switch.
+        (main): Added the --seed command line switch.
+        (main): Removed the --one command line switch.
+
+1998-02-14  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * cspfind.cc: New file - it will search for hard Random problems.
+
+        * main.cc: Added support for long options.
+
+1998-02-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * main.cc (QueensSolver): Various ugly hacks to make the code
+        compile w/ gcc 2.8.0.  The solve<> function template has been
+        transformed into two fat, ugly macros.
+
+1998-01-31  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * main.cc (printConstraintsPerSecond): New function.
+
+1998-01-30  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * Makefile (test): New rule.  Should try at least a couple of
+        combinations, to make sure we didn't break anything (some sort
+        of regression tests).
+
+        * main.cc (main): Fixed problem with -B in the getopt() string.
+
+1998-01-28  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * WatchDog.cc (class WatchDog): Fixed to take into account the
+        number of allocations performed before the WatchDog was started.
+
+        * Makefile: New dependency rules to guarantee recompilation if
+        changes in the include directory are detected.
+
+1998-01-26  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * main.cc (main): Added command line support for heuristics.
+

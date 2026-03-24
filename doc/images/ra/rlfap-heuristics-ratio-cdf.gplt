@@ -1,0 +1,16 @@
+set grid
+set size 1,1
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+set logscale y
+set xlabel "Improvement Ratio"
+set ylabel "Survival Function"
+set xtics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+set ytics ("1e-4" 1e-4, "1e-3" 1e-3, 0.01, 0.1, 1)
+plot [1:1e+6][1e-4:1]\
+    'rlfap/refutation-analysis/unrestricted/random/masnn-scattered-cdf.txt' title 'random' with linespoints lw 3,\
+    'rlfap/refutation-analysis/unrestricted/max-degree/masnn-scattered-cdf.txt' title 'max-ddeg' with lines lw 3,\
+    'rlfap/refutation-analysis/unrestricted/min-domain/masnn-scattered-cdf.txt' title 'min-domain' with lines lw 3,\
+    'rlfap/refutation-analysis/unrestricted/brelaz/masnn-scattered-cdf.txt' title 'brelaz' with lines lw 3,\
+    'rlfap/refutation-analysis/unrestricted/min-domdeg/masnn-scattered-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    'rlfap/refutation-analysis/unrestricted/min-domwdeg/masnn-scattered-cdf.txt' title 'min-dom/wdeg' with lines lw 3

@@ -1,0 +1,40 @@
+8-Puzzle
+********
+
+Thanks to Barry O'Callaghan <bocallag@4c.ucc.ie> for writing down this
+specification.
+
+
+Specification
+=============
+
+It's a very simple puzzle, you have a graph:
+
+
+                  V0        V1
+                  [ ]-------[ ]
+                  /|\       /|\
+                 / | \     / | \
+                /  |  \   /  |  \
+               /   |   \ /   |   \
+              /    |    /    |    \
+             /     |   / \   |     \
+            /      |  /   \  |      \
+           /       | /     \ |       \
+          V2      V3        V4       V5
+         [ ]------[ ]-------[ ]------[ ]
+          \        |\       /|        /
+           \       | \     / |       /
+            \      |  \   /  |      /
+             \     |   \ /   |     /
+              \    |    \    |    /
+               \   |   / \   |   /
+                \  |  /   \  |  /
+                 \ | /     \ | /
+                  V6        V7
+                  [ ]-------[ ]
+
+
+The numbers 0 to 7 have to be placed in the nodes labelled V0 to
+V7.  Each number can only be used once and two nodes which are
+connected by an edge, cannot be assigned consecutive numbers.

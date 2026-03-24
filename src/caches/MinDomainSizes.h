@@ -1,0 +1,152 @@
+// MinDomainSizes.h -- The interface to a cache of post-propagation
+// minimum domain sizes.
+
+/*
+ * Copyright (C) 2004 Tudor Hulubei <tudor@hulubei.net>.
+ *
+ * This library is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as
+ * published by the Free Software Foundation; either version 2, or (at
+ * your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA,
+ * 02111-1307, USA.
+ */
+
+/*
+ * NOTE: This is an interal header file.
+ * You should not attempt to use it directly.
+ */
+
+// $Id: MinDomainSizes.h,v 1.5 2006/05/07 15:34:10 tudor Exp $
+
+#ifndef _CSP_CACHES_MinDomainSizes_H
+#define _CSP_CACHES_MinDomainSizes_H
+
+
+CSP_NAMESPACE_BEGIN(csp);
+CSP_NAMESPACE_BEGIN(caches);
+
+
+/**
+ * A cache of post-propagation minimum domain sizes for values.
+ */
+/// Cache of post-propagation minimum domain sizes for values.
+class CSP_API MinDomainSizes
+{
+  public:
+    /**
+     * Constructor.
+     *
+     * @param solver the solver being used.
+     */
+    MinDomainSizes(Solver& solver) :
+        m_solver(solver),
+        m_variable(0) {}
+
+    /// Calculate the post-propagation minimum domain sizes for all
+    /// the variables.
+    void init(const vlist_type& uninstantiatedVariables);
+
+    /**
+     * Calculate the post-propagation minimum domain sizes for the
+     * values in the domain of the given variable.
+     *
+     * @param variable the variable whose values are to be considered.
+     * @param domain the variable's domain (not available as
+     * variable.domain(), as per the logic in Solver::selectValue()).
+     */
+    void init(Variable& variable, Domain& domain);
+
+    /// Clean up the cache.
+    void done();
+
+    /**
+     * Set the variable whose values are to be looked at.
+     *
+     * @param variable the variable whose values are to be looked at.
+     */
+    void setVariable(const Variable& variable)
+    {
+        m_variable = &variable;
+    }
+
+    /**
+     * Return the post-propagation minimum domain sizes of a given
+     * value.
+     *
+     * @param value the value whose post-propagation minimum domain
+     * sizes is to be calculated.
+     * @return the post-propagation minimum domain sizes of the given
+     * value.
+     */
+    size_t minDomainSize(const Value& value) const;
+
+    /**
+     * Return the map of post-propagation minimum domain sizes for the
+     * values belonging to the domain of a given variable.
+     *
+     * @param variable the variable whose values we're interested in.
+     * @return a hash table of post-propagation minimum domain sizes.
+     */
+    const hash_map<const Value*, size_t>& minDomainSizes(
+        const Variable& variable) const;
+
+    /**
+     * Check whether or not the cache contains data for the values of
+     * a given variable.
+     *
+     * @param variable the variable to be looked up.
+     * @return `true' if the cache contains post-propagation minimum
+     * domain sizes for variable's values, `false' otherwise.
+     */
+    bool contains(const Variable& variable) const
+    {
+        return m_minDomainSizes.find(&variable) != m_minDomainSizes.end();
+    }
+
+    /// Clear the entire cache.
+    void clear() { m_minDomainSizes.clear(); }
+
+    /// Return `true' if the cache is empty, `false' otherwise.
+    bool empty() { return m_minDomainSizes.empty(); }
+
+  private:
+    /// Copy constructor.  Not supported.
+    MinDomainSizes(const MinDomainSizes&);
+
+    /// Assignment operator.  Not supported.
+    MinDomainSizes& operator=(const MinDomainSizes&);
+
+    /// Typedef for the data structure storing post-propagation
+    /// minimum domain sizes.
+    typedef hash_map<const Variable*,
+                     hash_map<const Value*, size_t> > mds_type;
+
+    /// The `Solver' object used by this cache.
+    Solver& m_solver;
+
+    /// Hash table storing post-propagation minimum domain sizes.
+    mds_type m_minDomainSizes;
+
+    /// The current variable.
+    const Variable* m_variable;
+};
+
+
+CSP_NAMESPACE_END(caches);
+CSP_NAMESPACE_END(csp);
+
+
+#endif // _CSP_KERNEL_MinDomainSizes_H
+
+// Local Variables:
+// mode: C++
+// End:

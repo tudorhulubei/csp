@@ -1,0 +1,6 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+#set xtics rotate by 90
+#set ytics norotate
+#set ytics ("" 0, "" 200, "" 400, "" 600, "" 800, "" 1000, "" 1200, "" 1400)
+plot [0:1400][0:1400] 'queens/20/unrestricted/min-domwdeg/mp-msann-scattered.txt' title 'min-dom/wdeg' with points

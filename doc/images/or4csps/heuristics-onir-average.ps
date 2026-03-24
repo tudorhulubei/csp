@@ -1,0 +1,1676 @@
+%!PS-Adobe-2.0
+%%Creator: gnuplot 3.7 patchlevel 3
+%%CreationDate: Sat Dec 11 16:55:45 2004
+%%DocumentFonts: (atend)
+%%BoundingBox: 302 50 554 770
+%%Orientation: Landscape
+%%Pages: (atend)
+%%EndComments
+/gnudict 256 dict def
+gnudict begin
+/Color false def
+/Solid false def
+/gnulinewidth 5.000 def
+/userlinewidth gnulinewidth def
+/vshift -46 def
+/dl {10 mul} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow { currentpoint stroke M
+  0 vshift R show } def
+/Rshow { currentpoint stroke M
+  dup stringwidth pop neg vshift R show } def
+/Cshow { currentpoint stroke M
+  dup stringwidth pop -2 div vshift R show } def
+/UP { dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def } def
+/DL { Color {setrgbcolor Solid {pop []} if 0 setdash }
+ {pop pop pop Solid {pop []} if 0 setdash} ifelse } def
+/BL { stroke userlinewidth 2 mul setlinewidth } def
+/AL { stroke userlinewidth 2 div setlinewidth } def
+/UL { dup gnulinewidth mul /userlinewidth exch def
+      dup 1 lt {pop 1} if 10 mul /udl exch def } def
+/PL { stroke userlinewidth setlinewidth } def
+/LTb { BL [] 0 0 0 DL } def
+/LTa { AL [1 udl mul 2 udl mul] 0 setdash 0 0 0 setrgbcolor } def
+/LT0 { PL [] 1 0 0 DL } def
+/LT1 { PL [4 dl 2 dl] 0 1 0 DL } def
+/LT2 { PL [2 dl 3 dl] 0 0 1 DL } def
+/LT3 { PL [1 dl 1.5 dl] 1 0 1 DL } def
+/LT4 { PL [5 dl 2 dl 1 dl 2 dl] 0 1 1 DL } def
+/LT5 { PL [4 dl 3 dl 1 dl 3 dl] 1 1 0 DL } def
+/LT6 { PL [2 dl 2 dl 2 dl 4 dl] 0 0 0 DL } def
+/LT7 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 1 0.3 0 DL } def
+/LT8 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 0.5 0.5 0.5 DL } def
+/Pnt { stroke [] 0 setdash
+   gsave 1 setlinecap M 0 0 V stroke grestore } def
+/Dia { stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt } def
+/Pls { stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+  } def
+/Box { stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt } def
+/Crs { stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke } def
+/TriU { stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt  } def
+/Star { 2 copy Pls Crs } def
+/BoxF { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V  hpt2 0 V  0 vpt2 V
+  hpt2 neg 0 V  closepath fill } def
+/TriUF { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill } def
+/TriD { stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt  } def
+/TriDF { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill } def
+/Pent { stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt } def
+/PentF { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore } def
+/Circle { stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt } def
+/CircleF { stroke [] 0 setdash hpt 0 360 arc fill } def
+/C0 { BL [] 0 setdash 2 copy moveto vpt 90 450  arc } bind def
+/C1 { BL [] 0 setdash 2 copy        moveto
+       2 copy  vpt 0 90 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C2 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C3 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C4 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C5 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 90 arc
+       2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc } bind def
+/C6 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 90 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C7 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 0 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C8 { BL [] 0 setdash 2 copy moveto
+      2 copy vpt 270 360 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C9 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 270 450 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C10 { BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+       2 copy moveto
+       2 copy vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C11 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 270 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C12 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C13 { BL [] 0 setdash  2 copy moveto
+       2 copy  vpt 0 90 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C14 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 360 arc closepath fill
+               vpt 0 360 arc } bind def
+/C15 { BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/Rec   { newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+       neg 0 rlineto closepath } bind def
+/Square { dup Rec } bind def
+/Bsquare { vpt sub exch vpt sub exch vpt2 Square } bind def
+/S0 { BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare } bind def
+/S1 { BL [] 0 setdash 2 copy vpt Square fill Bsquare } bind def
+/S2 { BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S3 { BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare } bind def
+/S4 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S5 { BL [] 0 setdash 2 copy 2 copy vpt Square fill
+       exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S6 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S7 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+       2 copy vpt Square fill
+       Bsquare } bind def
+/S8 { BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare } bind def
+/S9 { BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S10 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+       Bsquare } bind def
+/S11 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+       Bsquare } bind def
+/S12 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare } bind def
+/S13 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy vpt Square fill Bsquare } bind def
+/S14 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S15 { BL [] 0 setdash 2 copy Bsquare fill Bsquare } bind def
+/D0 { gsave translate 45 rotate 0 0 S0 stroke grestore } bind def
+/D1 { gsave translate 45 rotate 0 0 S1 stroke grestore } bind def
+/D2 { gsave translate 45 rotate 0 0 S2 stroke grestore } bind def
+/D3 { gsave translate 45 rotate 0 0 S3 stroke grestore } bind def
+/D4 { gsave translate 45 rotate 0 0 S4 stroke grestore } bind def
+/D5 { gsave translate 45 rotate 0 0 S5 stroke grestore } bind def
+/D6 { gsave translate 45 rotate 0 0 S6 stroke grestore } bind def
+/D7 { gsave translate 45 rotate 0 0 S7 stroke grestore } bind def
+/D8 { gsave translate 45 rotate 0 0 S8 stroke grestore } bind def
+/D9 { gsave translate 45 rotate 0 0 S9 stroke grestore } bind def
+/D10 { gsave translate 45 rotate 0 0 S10 stroke grestore } bind def
+/D11 { gsave translate 45 rotate 0 0 S11 stroke grestore } bind def
+/D12 { gsave translate 45 rotate 0 0 S12 stroke grestore } bind def
+/D13 { gsave translate 45 rotate 0 0 S13 stroke grestore } bind def
+/D14 { gsave translate 45 rotate 0 0 S14 stroke grestore } bind def
+/D15 { gsave translate 45 rotate 0 0 S15 stroke grestore } bind def
+/DiaE { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke } def
+/BoxE { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke } def
+/TriUE { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke } def
+/TriDE { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke } def
+/PentE { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore } def
+/CircE { stroke [] 0 setdash 
+  hpt 0 360 arc stroke } def
+/Opaque { gsave closepath 1 setgray fill grestore 0 setgray closepath } def
+/DiaW { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke } def
+/BoxW { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke } def
+/TriUW { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke } def
+/TriDW { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke } def
+/PentW { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore } def
+/CircW { stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke } def
+/BoxFill { gsave Rec 1 setgray fill grestore } def
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+end
+%%EndProlog
+%%Page: 1 1
+gnudict begin
+gsave
+50 50 translate
+0.100 0.100 scale
+90 rotate
+0 -5040 translate
+0 setgray
+newpath
+(Helvetica) findfont 140 scalefont setfont
+1.000 UL
+LTb
+1.000 UL
+LTa
+574 280 M
+6388 0 V
+1.000 UL
+LTb
+574 280 M
+63 0 V
+6325 0 R
+-63 0 V
+490 280 M
+( 0.8) Rshow
+1.000 UL
+LTa
+574 468 M
+6388 0 V
+1.000 UL
+LTb
+574 468 M
+63 0 V
+6325 0 R
+-63 0 V
+490 468 M
+( 1) Rshow
+1.000 UL
+LTa
+574 657 M
+6388 0 V
+1.000 UL
+LTb
+574 657 M
+63 0 V
+6325 0 R
+-63 0 V
+490 657 M
+( 1.2) Rshow
+1.000 UL
+LTa
+574 845 M
+6388 0 V
+1.000 UL
+LTb
+574 845 M
+63 0 V
+6325 0 R
+-63 0 V
+490 845 M
+( 1.4) Rshow
+1.000 UL
+LTa
+574 1033 M
+6388 0 V
+1.000 UL
+LTb
+574 1033 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 1.6) Rshow
+1.000 UL
+LTa
+574 1222 M
+6388 0 V
+1.000 UL
+LTb
+574 1222 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 1.8) Rshow
+1.000 UL
+LTa
+574 1410 M
+6388 0 V
+1.000 UL
+LTb
+574 1410 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 2) Rshow
+1.000 UL
+LTa
+574 1599 M
+2629 0 V
+3675 0 R
+84 0 V
+1.000 UL
+LTb
+574 1599 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 2.2) Rshow
+1.000 UL
+LTa
+574 1787 M
+2629 0 V
+3675 0 R
+84 0 V
+1.000 UL
+LTb
+574 1787 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 2.4) Rshow
+1.000 UL
+LTa
+574 1975 M
+2629 0 V
+3675 0 R
+84 0 V
+1.000 UL
+LTb
+574 1975 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 2.6) Rshow
+1.000 UL
+LTa
+574 2164 M
+2629 0 V
+3675 0 R
+84 0 V
+1.000 UL
+LTb
+574 2164 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 2.8) Rshow
+1.000 UL
+LTa
+574 2352 M
+6388 0 V
+1.000 UL
+LTb
+574 2352 M
+63 0 V
+6325 0 R
+-63 0 V
+-6409 0 R
+( 3) Rshow
+1.000 UL
+LTa
+574 280 M
+0 2072 V
+1.000 UL
+LTb
+574 280 M
+0 63 V
+0 2009 R
+0 -63 V
+574 140 M
+( 0) Cshow
+1.000 UL
+LTa
+1213 280 M
+0 2072 V
+1.000 UL
+LTb
+1213 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.1) Cshow
+1.000 UL
+LTa
+1852 280 M
+0 2072 V
+1.000 UL
+LTb
+1852 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.2) Cshow
+1.000 UL
+LTa
+2490 280 M
+0 2072 V
+1.000 UL
+LTb
+2490 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.3) Cshow
+1.000 UL
+LTa
+3129 280 M
+0 2072 V
+1.000 UL
+LTb
+3129 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.4) Cshow
+1.000 UL
+LTa
+3768 280 M
+0 1169 V
+0 840 R
+0 63 V
+1.000 UL
+LTb
+3768 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.5) Cshow
+1.000 UL
+LTa
+4407 280 M
+0 1169 V
+0 840 R
+0 63 V
+1.000 UL
+LTb
+4407 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.6) Cshow
+1.000 UL
+LTa
+5046 280 M
+0 1169 V
+0 840 R
+0 63 V
+1.000 UL
+LTb
+5046 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.7) Cshow
+1.000 UL
+LTa
+5684 280 M
+0 1169 V
+0 840 R
+0 63 V
+1.000 UL
+LTb
+5684 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.8) Cshow
+1.000 UL
+LTa
+6323 280 M
+0 1169 V
+0 840 R
+0 63 V
+1.000 UL
+LTb
+6323 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 0.9) Cshow
+1.000 UL
+LTa
+6962 280 M
+0 2072 V
+1.000 UL
+LTb
+6962 280 M
+0 63 V
+0 2009 R
+0 -63 V
+0 -2149 R
+( 1) Cshow
+1.000 UL
+LTb
+574 280 M
+6388 0 V
+0 2072 V
+-6388 0 V
+574 280 L
+1.000 UP
+1.000 UL
+LT0
+6311 2219 M
+(brelaz) Rshow
+6395 2219 M
+399 0 V
+702 468 M
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 18 V
+64 -18 V
+64 57 V
+64 19 V
+64 146 V
+64 138 V
+63 161 V
+64 51 V
+64 22 V
+64 133 V
+64 66 V
+64 -67 V
+64 -155 V
+64 -64 V
+64 -29 V
+63 -71 V
+64 -2 V
+64 -24 V
+64 -41 V
+64 -71 V
+64 -39 V
+64 -27 V
+64 -7 V
+63 36 V
+64 62 V
+64 33 V
+64 70 V
+64 3 V
+64 -119 V
+64 -98 V
+64 -97 V
+63 -42 V
+64 8 V
+64 -31 V
+64 -13 V
+64 -8 V
+64 7 V
+64 -7 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+702 468 Pls
+766 468 Pls
+830 468 Pls
+893 468 Pls
+957 468 Pls
+1021 468 Pls
+1085 468 Pls
+1149 468 Pls
+1213 468 Pls
+1277 468 Pls
+1341 468 Pls
+1404 468 Pls
+1468 468 Pls
+1532 486 Pls
+1596 468 Pls
+1660 525 Pls
+1724 544 Pls
+1788 690 Pls
+1852 828 Pls
+1915 989 Pls
+1979 1040 Pls
+2043 1062 Pls
+2107 1195 Pls
+2171 1261 Pls
+2235 1194 Pls
+2299 1039 Pls
+2363 975 Pls
+2427 946 Pls
+2490 875 Pls
+2554 873 Pls
+2618 849 Pls
+2682 808 Pls
+2746 737 Pls
+2810 698 Pls
+2874 671 Pls
+2938 664 Pls
+3001 700 Pls
+3065 762 Pls
+3129 795 Pls
+3193 865 Pls
+3257 868 Pls
+3321 749 Pls
+3385 651 Pls
+3449 554 Pls
+3512 512 Pls
+3576 520 Pls
+3640 489 Pls
+3704 476 Pls
+3768 468 Pls
+3832 475 Pls
+3896 468 Pls
+3960 468 Pls
+4024 468 Pls
+4087 468 Pls
+4151 468 Pls
+4215 468 Pls
+4279 468 Pls
+4343 468 Pls
+4407 468 Pls
+4471 468 Pls
+4535 468 Pls
+4598 468 Pls
+4662 468 Pls
+4726 468 Pls
+4790 468 Pls
+4854 468 Pls
+4918 468 Pls
+4982 468 Pls
+5046 468 Pls
+5109 468 Pls
+5173 468 Pls
+5237 468 Pls
+5301 468 Pls
+5365 468 Pls
+5429 468 Pls
+5493 468 Pls
+5557 468 Pls
+5621 468 Pls
+5684 468 Pls
+5748 468 Pls
+5812 468 Pls
+5876 468 Pls
+5940 468 Pls
+6004 468 Pls
+6068 468 Pls
+6132 468 Pls
+6195 468 Pls
+6259 468 Pls
+6323 468 Pls
+6387 468 Pls
+6451 468 Pls
+6515 468 Pls
+6579 468 Pls
+6643 468 Pls
+6706 468 Pls
+6770 468 Pls
+6834 468 Pls
+6594 2219 Pls
+1.000 UP
+1.000 UL
+LT1
+6311 2079 M
+(max-degree) Rshow
+6395 2079 M
+399 0 V
+702 468 M
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 18 V
+64 70 V
+64 -12 V
+64 190 V
+64 32 V
+63 64 V
+64 205 V
+64 172 V
+64 90 V
+64 99 V
+64 -24 V
+64 -109 V
+64 -85 V
+64 -96 V
+63 520 V
+64 -84 V
+64 -109 V
+64 -100 V
+64 -98 V
+64 -66 V
+64 -21 V
+64 16 V
+63 28 V
+64 75 V
+64 -32 V
+64 25 V
+64 -82 V
+64 -251 V
+64 -178 V
+64 -120 V
+63 -80 V
+64 3 V
+64 -22 V
+64 21 V
+64 2 V
+64 2 V
+64 21 V
+64 8 V
+64 15 V
+63 7 V
+64 24 V
+64 13 V
+64 16 V
+64 0 V
+64 37 V
+64 -12 V
+64 -28 V
+63 -81 V
+64 -35 V
+64 -47 V
+64 -1 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+702 468 Crs
+766 468 Crs
+830 468 Crs
+893 468 Crs
+957 468 Crs
+1021 468 Crs
+1085 468 Crs
+1149 468 Crs
+1213 468 Crs
+1277 468 Crs
+1341 468 Crs
+1404 468 Crs
+1468 468 Crs
+1532 468 Crs
+1596 486 Crs
+1660 556 Crs
+1724 544 Crs
+1788 734 Crs
+1852 766 Crs
+1915 830 Crs
+1979 1035 Crs
+2043 1207 Crs
+2107 1297 Crs
+2171 1396 Crs
+2235 1372 Crs
+2299 1263 Crs
+2363 1178 Crs
+2427 1082 Crs
+2490 1602 Crs
+2554 1518 Crs
+2618 1409 Crs
+2682 1309 Crs
+2746 1211 Crs
+2810 1145 Crs
+2874 1124 Crs
+2938 1140 Crs
+3001 1168 Crs
+3065 1243 Crs
+3129 1211 Crs
+3193 1236 Crs
+3257 1154 Crs
+3321 903 Crs
+3385 725 Crs
+3449 605 Crs
+3512 525 Crs
+3576 528 Crs
+3640 506 Crs
+3704 527 Crs
+3768 529 Crs
+3832 531 Crs
+3896 552 Crs
+3960 560 Crs
+4024 575 Crs
+4087 582 Crs
+4151 606 Crs
+4215 619 Crs
+4279 635 Crs
+4343 635 Crs
+4407 672 Crs
+4471 660 Crs
+4535 632 Crs
+4598 551 Crs
+4662 516 Crs
+4726 469 Crs
+4790 468 Crs
+4854 468 Crs
+4918 468 Crs
+4982 468 Crs
+5046 468 Crs
+5109 468 Crs
+5173 468 Crs
+5237 468 Crs
+5301 468 Crs
+5365 468 Crs
+5429 468 Crs
+5493 468 Crs
+5557 468 Crs
+5621 468 Crs
+5684 468 Crs
+5748 468 Crs
+5812 468 Crs
+5876 468 Crs
+5940 468 Crs
+6004 468 Crs
+6068 468 Crs
+6132 468 Crs
+6195 468 Crs
+6259 468 Crs
+6323 468 Crs
+6387 468 Crs
+6451 468 Crs
+6515 468 Crs
+6579 468 Crs
+6643 468 Crs
+6706 468 Crs
+6770 468 Crs
+6834 468 Crs
+6594 2079 Crs
+1.000 UP
+1.000 UL
+LT2
+6311 1939 M
+(min-domain) Rshow
+6395 1939 M
+399 0 V
+702 468 M
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 35 V
+64 20 V
+64 105 V
+64 -28 V
+64 220 V
+63 132 V
+64 83 V
+64 146 V
+64 3 V
+64 38 V
+64 -37 V
+64 -134 V
+64 -77 V
+64 0 V
+63 38 V
+64 2 V
+64 -68 V
+64 -37 V
+64 -70 V
+64 -75 V
+64 -25 V
+64 2 V
+63 19 V
+64 54 V
+64 89 V
+64 73 V
+64 10 V
+64 -110 V
+64 -149 V
+64 -140 V
+63 -29 V
+64 -39 V
+64 -32 V
+64 -12 V
+64 -4 V
+64 1 V
+64 -4 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+702 468 Star
+766 468 Star
+830 468 Star
+893 468 Star
+957 468 Star
+1021 468 Star
+1085 468 Star
+1149 468 Star
+1213 468 Star
+1277 468 Star
+1341 468 Star
+1404 468 Star
+1468 468 Star
+1532 468 Star
+1596 503 Star
+1660 523 Star
+1724 628 Star
+1788 600 Star
+1852 820 Star
+1915 952 Star
+1979 1035 Star
+2043 1181 Star
+2107 1184 Star
+2171 1222 Star
+2235 1185 Star
+2299 1051 Star
+2363 974 Star
+2427 974 Star
+2490 1012 Star
+2554 1014 Star
+2618 946 Star
+2682 909 Star
+2746 839 Star
+2810 764 Star
+2874 739 Star
+2938 741 Star
+3001 760 Star
+3065 814 Star
+3129 903 Star
+3193 976 Star
+3257 986 Star
+3321 876 Star
+3385 727 Star
+3449 587 Star
+3512 558 Star
+3576 519 Star
+3640 487 Star
+3704 475 Star
+3768 471 Star
+3832 472 Star
+3896 468 Star
+3960 468 Star
+4024 468 Star
+4087 468 Star
+4151 468 Star
+4215 468 Star
+4279 468 Star
+4343 468 Star
+4407 468 Star
+4471 468 Star
+4535 468 Star
+4598 468 Star
+4662 468 Star
+4726 468 Star
+4790 468 Star
+4854 468 Star
+4918 468 Star
+4982 468 Star
+5046 468 Star
+5109 468 Star
+5173 468 Star
+5237 468 Star
+5301 468 Star
+5365 468 Star
+5429 468 Star
+5493 468 Star
+5557 468 Star
+5621 468 Star
+5684 468 Star
+5748 468 Star
+5812 468 Star
+5876 468 Star
+5940 468 Star
+6004 468 Star
+6068 468 Star
+6132 468 Star
+6195 468 Star
+6259 468 Star
+6323 468 Star
+6387 468 Star
+6451 468 Star
+6515 468 Star
+6579 468 Star
+6643 468 Star
+6706 468 Star
+6770 468 Star
+6834 468 Star
+6594 1939 Star
+1.000 UP
+1.000 UL
+LT3
+6311 1799 M
+(min-domain/degree) Rshow
+6395 1799 M
+399 0 V
+702 468 M
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 28 V
+64 29 V
+64 -17 V
+64 144 V
+64 84 V
+63 288 V
+64 49 V
+64 160 V
+64 -23 V
+64 15 V
+64 -94 V
+64 -111 V
+64 -63 V
+64 -38 V
+63 -51 V
+64 -18 V
+64 -15 V
+64 -40 V
+64 -41 V
+64 -47 V
+64 -43 V
+64 -22 V
+63 0 V
+64 35 V
+64 60 V
+64 98 V
+64 77 V
+64 -60 V
+64 -118 V
+64 -85 V
+63 -41 V
+64 -51 V
+64 -43 V
+64 -22 V
+64 -10 V
+64 1 V
+64 -10 V
+64 -1 V
+64 2 V
+63 -1 V
+64 1 V
+64 2 V
+64 2 V
+64 -5 V
+64 1 V
+64 -3 V
+64 4 V
+63 -5 V
+64 -2 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+702 468 Box
+766 468 Box
+830 468 Box
+893 468 Box
+957 468 Box
+1021 468 Box
+1085 468 Box
+1149 468 Box
+1213 468 Box
+1277 468 Box
+1341 468 Box
+1404 468 Box
+1468 468 Box
+1532 468 Box
+1596 496 Box
+1660 525 Box
+1724 508 Box
+1788 652 Box
+1852 736 Box
+1915 1024 Box
+1979 1073 Box
+2043 1233 Box
+2107 1210 Box
+2171 1225 Box
+2235 1131 Box
+2299 1020 Box
+2363 957 Box
+2427 919 Box
+2490 868 Box
+2554 850 Box
+2618 835 Box
+2682 795 Box
+2746 754 Box
+2810 707 Box
+2874 664 Box
+2938 642 Box
+3001 642 Box
+3065 677 Box
+3129 737 Box
+3193 835 Box
+3257 912 Box
+3321 852 Box
+3385 734 Box
+3449 649 Box
+3512 608 Box
+3576 557 Box
+3640 514 Box
+3704 492 Box
+3768 482 Box
+3832 483 Box
+3896 473 Box
+3960 472 Box
+4024 474 Box
+4087 473 Box
+4151 474 Box
+4215 476 Box
+4279 478 Box
+4343 473 Box
+4407 474 Box
+4471 471 Box
+4535 475 Box
+4598 470 Box
+4662 468 Box
+4726 468 Box
+4790 468 Box
+4854 468 Box
+4918 468 Box
+4982 468 Box
+5046 468 Box
+5109 468 Box
+5173 468 Box
+5237 468 Box
+5301 468 Box
+5365 468 Box
+5429 468 Box
+5493 468 Box
+5557 468 Box
+5621 468 Box
+5684 468 Box
+5748 468 Box
+5812 468 Box
+5876 468 Box
+5940 468 Box
+6004 468 Box
+6068 468 Box
+6132 468 Box
+6195 468 Box
+6259 468 Box
+6323 468 Box
+6387 468 Box
+6451 468 Box
+6515 468 Box
+6579 468 Box
+6643 468 Box
+6706 468 Box
+6770 468 Box
+6834 468 Box
+6594 1799 Box
+1.000 UP
+1.000 UL
+LT4
+6311 1659 M
+(random) Rshow
+6395 1659 M
+399 0 V
+702 468 M
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 4 V
+64 -4 V
+64 16 V
+64 84 V
+64 -59 V
+64 103 V
+64 29 V
+64 163 V
+63 282 V
+64 105 V
+64 244 V
+64 9 V
+64 75 V
+64 -15 V
+64 -76 V
+64 -100 V
+64 -141 V
+63 853 V
+64 -48 V
+64 -187 V
+64 -91 V
+64 -201 V
+64 -165 V
+64 -83 V
+64 50 V
+63 -9 V
+64 62 V
+64 57 V
+64 40 V
+64 -78 V
+64 -267 V
+64 -240 V
+64 -203 V
+63 -73 V
+64 -65 V
+64 -25 V
+64 15 V
+64 2 V
+64 0 V
+64 20 V
+64 9 V
+64 12 V
+63 12 V
+64 15 V
+64 22 V
+64 11 V
+64 24 V
+64 29 V
+64 -30 V
+64 -23 V
+63 -63 V
+64 -45 V
+64 -53 V
+64 -3 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+64 0 V
+63 0 V
+64 0 V
+64 0 V
+702 468 BoxF
+766 468 BoxF
+830 468 BoxF
+893 468 BoxF
+957 468 BoxF
+1021 468 BoxF
+1085 468 BoxF
+1149 468 BoxF
+1213 468 BoxF
+1277 468 BoxF
+1341 468 BoxF
+1404 472 BoxF
+1468 468 BoxF
+1532 484 BoxF
+1596 568 BoxF
+1660 509 BoxF
+1724 612 BoxF
+1788 641 BoxF
+1852 804 BoxF
+1915 1086 BoxF
+1979 1191 BoxF
+2043 1435 BoxF
+2107 1444 BoxF
+2171 1519 BoxF
+2235 1504 BoxF
+2299 1428 BoxF
+2363 1328 BoxF
+2427 1187 BoxF
+2490 2040 BoxF
+2554 1992 BoxF
+2618 1805 BoxF
+2682 1714 BoxF
+2746 1513 BoxF
+2810 1348 BoxF
+2874 1265 BoxF
+2938 1315 BoxF
+3001 1306 BoxF
+3065 1368 BoxF
+3129 1425 BoxF
+3193 1465 BoxF
+3257 1387 BoxF
+3321 1120 BoxF
+3385 880 BoxF
+3449 677 BoxF
+3512 604 BoxF
+3576 539 BoxF
+3640 514 BoxF
+3704 529 BoxF
+3768 531 BoxF
+3832 531 BoxF
+3896 551 BoxF
+3960 560 BoxF
+4024 572 BoxF
+4087 584 BoxF
+4151 599 BoxF
+4215 621 BoxF
+4279 632 BoxF
+4343 656 BoxF
+4407 685 BoxF
+4471 655 BoxF
+4535 632 BoxF
+4598 569 BoxF
+4662 524 BoxF
+4726 471 BoxF
+4790 468 BoxF
+4854 468 BoxF
+4918 468 BoxF
+4982 468 BoxF
+5046 468 BoxF
+5109 468 BoxF
+5173 468 BoxF
+5237 468 BoxF
+5301 468 BoxF
+5365 468 BoxF
+5429 468 BoxF
+5493 468 BoxF
+5557 468 BoxF
+5621 468 BoxF
+5684 468 BoxF
+5748 468 BoxF
+5812 468 BoxF
+5876 468 BoxF
+5940 468 BoxF
+6004 468 BoxF
+6068 468 BoxF
+6132 468 BoxF
+6195 468 BoxF
+6259 468 BoxF
+6323 468 BoxF
+6387 468 BoxF
+6451 468 BoxF
+6515 468 BoxF
+6579 468 BoxF
+6643 468 BoxF
+6706 468 BoxF
+6770 468 BoxF
+6834 468 BoxF
+6594 1659 BoxF
+1.000 UP
+1.000 UL
+LT5
+6311 1519 M
+(HIGH=solution found, LOW=no solution ) Rshow
+702 2165 Circle
+766 2165 Circle
+830 2165 Circle
+893 2165 Circle
+957 2165 Circle
+1021 2165 Circle
+1085 2165 Circle
+1149 2165 Circle
+1213 2165 Circle
+1277 2165 Circle
+1341 2165 Circle
+1404 2165 Circle
+1468 2165 Circle
+1532 2165 Circle
+1596 2165 Circle
+1660 2165 Circle
+1724 2165 Circle
+1788 2165 Circle
+1852 2165 Circle
+1915 2165 Circle
+1979 2165 Circle
+2043 2165 Circle
+2107 2165 Circle
+2171 2165 Circle
+2235 2165 Circle
+2299 2165 Circle
+2363 2165 Circle
+2427 2165 Circle
+2490 343 Circle
+2554 343 Circle
+2618 343 Circle
+2682 343 Circle
+2746 343 Circle
+2810 343 Circle
+2874 343 Circle
+2938 343 Circle
+3001 343 Circle
+3065 343 Circle
+3129 343 Circle
+3193 343 Circle
+3257 343 Circle
+3321 343 Circle
+3385 343 Circle
+3449 343 Circle
+3512 343 Circle
+3576 343 Circle
+3640 343 Circle
+3704 343 Circle
+3768 343 Circle
+3832 343 Circle
+3896 343 Circle
+3960 343 Circle
+4024 343 Circle
+4087 343 Circle
+4151 343 Circle
+4215 343 Circle
+4279 343 Circle
+4343 343 Circle
+4407 343 Circle
+4471 343 Circle
+4535 343 Circle
+4598 343 Circle
+4662 343 Circle
+4726 343 Circle
+4790 343 Circle
+4854 343 Circle
+4918 343 Circle
+4982 343 Circle
+5046 343 Circle
+5109 343 Circle
+5173 343 Circle
+5237 343 Circle
+5301 343 Circle
+5365 343 Circle
+5429 343 Circle
+5493 343 Circle
+5557 343 Circle
+5621 343 Circle
+5684 343 Circle
+5748 343 Circle
+5812 343 Circle
+5876 343 Circle
+5940 343 Circle
+6004 343 Circle
+6068 343 Circle
+6132 343 Circle
+6195 343 Circle
+6259 343 Circle
+6323 343 Circle
+6387 343 Circle
+6451 343 Circle
+6515 343 Circle
+6579 343 Circle
+6643 343 Circle
+6706 343 Circle
+6770 343 Circle
+6834 343 Circle
+6594 1519 Circle
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: Helvetica
+%%Pages: 1

@@ -1,0 +1,1071 @@
+% This file is UTF-8 encoded.
+
+\typeout{The Impact of Search Heuristics on Heavy-Tailed Behaviour}
+
+\documentclass[oribibl]{llncs}
+\usepackage{graphicx}
+%\usepackage[colorlinks=false]{hyperref}
+\usepackage[mathcal]{eucal}
+\usepackage{times}
+\usepackage{amstext}
+\usepackage[bf]{subfigure}
+\usepackage{citesort} % Breaks hyperref.
+
+\def\defs{\mathrel{\hat{=}}}
+\newcommand{\ac}{\textsc{ac}}
+\newcommand{\mac}{\textsc{mac}}
+\newcommand{\qcp}{\textsc{qcp}}
+\newcommand{\qwh}{\textsc{qwh}}
+\newcommand{\qwhten}{\textsc{qwh}-10}
+\newcommand{\qwhtwenty}{\textsc{qwh}-20}
+\newcommand{\sat}{\textsc{sat}}
+\newcommand{\csp}{\textsc{csp}}
+\newcommand{\csps}{\textsc{csp}s}
+\newcommand{\rlfap}{\textsc{rlfap}}
+
+
+% TODO
+
+% We need to figure out how many copies of the Statistical Regimes
+% papers we want to cite.
+
+% Figure out citesort.
+
+
+% Margin comments - Barry O'Sullivan.
+\newcommand{\barry}[2][Barry]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% Margin comments - Tudor Hulubei.
+\newcommand{\tudor}[2][Tudor]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+
+\begin{document}
+
+\title{The Impact of Search Heuristics on Heavy-Tailed Behaviour}
+
+\author{Tudor Hulubei and Barry O'Sullivan}
+
+\institute{
+  Cork Constraint Computation Centre\\
+  Department of Computer Science, University College Cork, Ireland\\
+  \email{tudor@hulubei.net,b.osullivan@cs.ucc.ie}
+}
+
+\maketitle
+
+\begin{abstract}
+The heavy-tailed phenomenon that characterises the runtime
+distributions of backtrack search procedures has received considerable
+attention over the past few years.  Some have conjectured that
+heavy-tailed behaviour is largely due to the characteristics of the
+algorithm used.  Others have conjectured that problem structure is a
+significant contributor.  In this paper we attempt to explore the
+former hypothesis, namely we study how variable and value ordering
+heuristics impact the heavy-tailedness of runtime distributions of
+backtrack search procedures.  We demonstrate that heavy-tailed
+behaviour can be eliminated from particular classes of random problems
+by carefully selecting the search heuristics, even when using
+chronological backtrack search.  We also show that combinations of
+good search heuristics can eliminate heavy tails from quasigroups with
+holes of order 10 and 20, and give some insights into why this is the
+case.  These results motivate a more detailed analysis of the effects
+that variable and value orderings can
+have on heavy-tailedness.  We show how combinations of variable and
+value ordering heuristics can result in a runtime distribution being
+\emph{inherently heavy-tailed}.  Specifically, we show that even if we
+were to use an oracle to refute insoluble subtrees optimally, for some
+combinations of heuristics we would still observe heavy-tailed
+behaviour.  Finally, we study the distributions of refutation sizes
+found using different combinations of heuristics and gain some further
+insights into what characteristics tend to give rise to heavy-tailed
+behaviour.
+\end{abstract}
+
+
+\section{Introduction}
+\label{section:introduction}
+
+The Italian-born Swiss economist Vilfredo Pareto first introduced the
+theory of non-standard probability distributions in 1897 in the
+context of income distribution.  These distributions have been used to
+model many real-world phenomena, from weather forecasting to stock
+market analysis.  More recently, they have been used to model the cost
+of combinatorial search methods.  Exceptionally hard instances have
+been observed amongst certain classes of constraint satisfaction
+problems, such as graph colouring~\cite{HoggWilliams:1994},
+SAT~\cite{GentWalsh:1994}, random
+problems~\cite{Smith:1995,SmithGrant:1995,GomesFernandezSelmanBessiere:2004,BessiereFernandezGomesValls:2004},
+and quasigroup completion problems~\cite{GomesSelmanCratoKautz:2000}.
+In studying this phenomenon, researchers have used a wide range of
+systematic search algorithms such as chronological backtracking,
+forward-checking, Davis-Putnam and the \emph{Maintaining Arc
+Consistency} algorithm (\mac)~\cite{SabinFreuder:1994}.  It is widely
+believed that the more sophisticated the search algorithm, the less
+likely it is that the exceptionally hard problem instances will be
+observed~\cite{GomesFernandezSelmanBessiere:2005,DavenportTsang:1995}.
+
+Instances that are exceptionally hard occur in the under-constrained
+area and are often harder than those in the critically constrained
+region~\cite{SmithGrant:1995}.  For a proper understanding of search
+behaviour one must study the runtime
+distributions~\cite{GomesFernandezSelmanBessiere:2004} associated with
+either repeatedly solving a single instance with a randomised
+algorithm, or with solving a large ensemble of instances of some class
+of problems.  Some runtime distributions exhibit an extremely large
+variance that can be described by heavy-tailed distributions whose
+tails have power-law decay.  Gomes et al.~\cite{GomesSelmanCrato:1997}
+provided an overview of the heavy-tailed behaviour previously observed
+near the phase transition in NP-complete problems and introduced a
+rapid randomised restarts strategy aimed at avoiding the long tails.
+More recently, Gomes et al.~\cite{GomesFernandezSelmanBessiere:2004}
+studied the transition between heavy-tailed and non-heavy-tailed
+behaviour in runtime distributions for random problems and have
+characterised when the phenomenon occurs and when it does not.
+
+The motivation behind the work we present in this paper comes from a
+number of interesting observations we made while reproducing the
+random problem experiments presented by Gomes et al., particularly
+while studying heavy-tailed behaviour in the context of
+\mac.  We observed that once we enhanced
+\mac\ with any of the well-known standard variable ordering
+heuristics, such as min-domain~\cite{HaralickElliott:1980},
+min-dom/ddeg\footnote{In this paper we abbreviate dynamic-degree as
+`ddeg' and weighted-degree as `wdeg'.}~\cite{BessiereRegin:1996},
+brelaz~\cite{Brelaz:1979} and
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004,LecoutreBoussemartHemery:2004},
+heavy tails cannot be observed even for problems with 100 variables,
+for any density and tightness setting.  Moreover, for the random
+problems used by Gomes et al. in their experiments with chronological
+backtrack search, we no longer observed heavy tails when we used
+min-dom/wdeg.
+
+It has been conjectured that heavy-tailed behaviour is largely due to
+the characteristics of the algorithm used to solve the problems, in
+particular that the search algorithm makes a mistake that results in a
+significant amount of work being required to recover from
+it~\cite{GomesSelmanCratoKautz:2000}.  More recent work has formally
+shown that heavy-tailed behaviour can arise in backtrack search when
+the search tree is highly irregular and
+imbalanced~\cite{ChenGomesSelman:2001}.  We instead focus empirically
+on how heuristics can affect heavy-tailed behaviour, but make no
+attempt to study the structure of the resulting search tree.
+
+In this paper we show how variable and value ordering
+heuristics impact the heavy-tailed phenomenon one observes in the
+runtime distributions of backtrack search procedures.  Our
+analysis focuses on the \mac\ algorithm while solving a large
+ensemble of satisfiable instances of the quasigroups with holes
+(\qwh) problem, encoded as a binary \csp.  We combine different
+variable and value ordering heuristics with \mac\ to obtain a
+suite of algorithms that we can study.  Our approach is based on
+analysing the refutations of insoluble (sub)trees encountered by
+\mac\ as it finds the first solution~\cite{HulubeiOSullivan:2005}.
+
+We present the following observations and results:
+
+\begin{enumerate}
+
+\item
+We observe that heavy-tailed behaviour associated with the runtime
+distribution of \mac\ on \qwh\ of order 10 (\qwhten) can be eliminated
+by carefully selecting the search heuristics.  We also show that this
+remains the case, although the tail becomes fatter~\cite{Gomes:2003},
+when the problem size is increased considerably to order 20.
+
+\item
+We perform a more detailed analysis of the effects that variable and
+value orderings have on heavy-tailedness.  We show how combinations of
+variable and value ordering heuristics can result in a problem being
+\emph{inherently heavy-tailed}.  Specifically, we show that even if
+we were able to use an oracle to refute insoluble subtrees optimally,
+for some combinations of heuristics we would still observe
+heavy-tailed behaviour.
+
+\item
+Finally, we study the distribution of refutations found using
+different combinations of heuristics and gain some further insights
+into what characteristics tend to give rise to heavy-tailed behaviour.
+Such a detailed analysis is the first of its kind to be reported in
+the literature.
+
+\end{enumerate}
+
+The remainder of this paper is structured as follows.  In
+Section~\ref{section:motivation} we present the motivation for this
+work and summarise our results.  In Section~\ref{section:definitions}
+we present some formal preliminaries and describe the principle that
+underlies the analysis we have employed, i.e. computing optimal
+refutation trees for insoluble subproblems.  We present a summary of
+the algorithm used to find optimal refutations and a caching scheme
+used to improve its time efficiency in
+Section~\ref{section:algorithm}.  A detailed summary of our
+experiments is presented in Section~\ref{section:experiments}.  A
+number of concluding remarks are made in
+Section~\ref{section:conclusions}.
+
+
+\section{Motivation and Summary}
+\label{section:motivation}
+
+Two important questions one can attempt to address when studying
+heavy-tailed behaviour are \emph{when} does the phenomenon occur, and
+\emph{why}.  Gomes et al.~\cite{GomesFernandezSelmanBessiere:2004}
+have characterised
+\emph{when} the phenomenon occurs, in this paper we focus on studying
+the reasons \emph{why}.
+
+Our work is motivated by the observation that even when using
+chronological backtracking, for certain classes of problems heavy
+tails can be eliminated by using carefully chosen search heuristics.
+Runtime distributions are sometimes characterised by long tails, or
+\emph{heavy tails}, which are generally modelled using the expression $1
+- F(x) = P\{X > x\} \sim Cx^{-\alpha}, x > 0$, where $F(x)$ is the
+cumulative distribution function (CDF) of a probability distribution
+function $f(x)$ (PDF), and $C$ and $\alpha$ are constants with
+$\alpha\in(0,2)$ and $C>0$.  A near-straight line in a log-log plot
+over several orders of magnitude for $1 - F(x)$, with a slope equal to
+$-\alpha$, is a clear sign of heavy-tailed behaviour.  From an
+empirical perspective, we visually check for straightness in the
+log-log plot and, if that is the case, we formally estimate the index
+of stability using an adaptation of the Hill estimator designed for
+truncated data~\cite{GomesSelmanCratoKautz:2000,Gomes:2003}.
+
+In Figure~\ref{figure:ht-random} we present results similar to those
+presented by Gomes et al.~\cite{GomesFernandezSelmanBessiere:2004}.
+In this figure we use a chronological backtrack search procedure that
+uses both random variable and value orderings, solving problems with
+different levels of constrainedness (Model
+B~\cite{GentMacIntyreProsserSmithWalsh:2001}; instances with 17
+variables, 8 values, density 0.84, and tightness between 0.015 and
+0.25, the point where the phase transition occurs).  This figure shows
+that heavy-tailed behaviour ($\alpha=0.481$) can be observed in
+problems that are in the easy region, far from the phase transition,
+but are not necessarily trivial.  However, as we approach the phase
+transition such behaviour disappears as instances become uniformly
+difficult.  Visually, it is easy to observe that the three leftmost
+curves are straight, but too steep to be considered heavy-tailed,
+while the four rightmost curves are not sufficiently straight.
+
+\begin{figure}[!ht]
+\centering
+\subfigure[random variable and value orderings.
+\label{figure:ht-random}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/random-backtracks-cdf.ps}}} \\
+\subfigure[min-dom/wdeg variable and random value orderings.  Since chronological
+ backtracking does no propagation, in this case min-dom/wdeg is effectively
+ max-wdeg.
+\label{figure:ht-domwdeg}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/domwdeg-backtracks-cdf.ps}}}
+\caption{The effect of the variable ordering on the complement of the
+ CDF of backtracks in random problems using chronological
+ backtracking. Problems instances are from a Model B
+ generator~\cite{GentMacIntyreProsserSmithWalsh:2001}: 17 variables, 8
+ values, density 0.84, various tightness settings.}
+\label{figure:cp-04}
+\end{figure}
+
+In Figure~\ref{figure:ht-domwdeg}, we present results for the same
+problems, but with the variable ordering changed to
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004,LecoutreBoussemartHemery:2004}.
+Note that this change is sufficient to eliminate heavy tails from
+these problems since no straight line of appropriate slope can be
+observed for any tightness.  Clearly, the change in variable ordering
+had a dramatic impact on the runtime distribution.
+
+A common intuitive understanding of the extreme variability of the
+runtime of backtracking is that the search procedure sometimes must
+refute a very large inconsistent subtree, causing considerable
+``thrashing''.  In our efforts to gain an understanding of this
+intuition, we consider how search ordering affects the runtime
+distribution of \mac, rather than chronological backtracking, as it is
+one of the most commonly used algorithms in constraint satisfaction.
+We study its runtime distributions over many instances of \qwhten\ for
+several configurations of the algorithm.  By changing the variable and
+value ordering heuristics used, we vary \mac's ``quality'',
+essentially creating different algorithms that we can use for our
+investigation.  As mentioned earlier, we used the following well-known
+\emph{variable ordering heuristics}:
+min-domain~\cite{HaralickElliott:1980},
+min-dom/ddeg~\cite{BessiereRegin:1996}, brelaz~\cite{Brelaz:1979} and
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004,LecoutreBoussemartHemery:2004}.
+As \emph{value ordering heuristics}, we used max-conflicts, random and
+min-conflicts.
+
+In Figure~\ref{figure:cdfs} we present \mac's runtime distributions
+when solving instances of \qwhten\ with different variable and value
+ordering heuristics\footnote{In Figure~\ref{figure:cdfs}, and in the
+remainder of the paper, we measure search effort in terms of
+cumulative ``refutation sizes'' for an instance, as this allows us to
+compare against search effort measured in terms of cumulative
+``optimal refutation sizes''.  Refutations are introduced in
+Section~\ref{section:definitions}.}.  When using a random value
+ordering heuristic, as presented in Figure~\ref{figure:random-cdf}, we
+observe heavy-tailed behaviour ($\alpha\in[0.579,0.887]$) for every
+variable ordering heuristic studied. However, when we replace the
+value ordering with min-conflicts, as presented in
+Figure~\ref{figure:min-conflicts-cdf}, we no longer observe heavy
+tails while using the min-dom/wdeg variable ordering, but straight
+lines ($\alpha\in[0.406,0.685]$) can still be observed for all other
+heuristics\footnote{A drop-off corresponding to less than 0.1\% of
+the data is considered statistically
+insignificant~\cite{Gomes:2003}.}.  For the min-dom/wdeg configuration
+we can see that the runtime distribution has become non-heavy-tailed,
+characterised by a curve in the log-log plot.  Clearly, ordering
+heuristics also make a significant difference on this problem's
+runtime distribution.
+
+As we will show later in this paper, there are a number of factors at
+play that explain the effects that ordering heuristics have on
+heavy-tailed behaviour.
+
+\begin{figure}[!ht]
+\centering
+\subfigure[random value ordering
+ heuristic and various variable orderings. \label{figure:random-cdf}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/random-cdf.ps}}} \\
+\subfigure[min-conflicts value ordering
+ heuristic and various variable orderings. \label{figure:min-conflicts-cdf}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/min-conflicts-cdf.ps}}}
+\caption{Complement of the CDF of the cumulative effort required by \mac\
+ to solve instances of \qwhten\ with different variable and value
+ ordering heuristics.  Note that when using a min-conflicts value
+ ordering and a min-dom/wdeg variable ordering we no longer observe
+ heavy tails (Figure~\ref{figure:min-conflicts-cdf}).}
+\label{figure:cdfs}
+\end{figure}
+
+
+\section{Definitions and Problems}
+\label{section:definitions}
+
+\begin{definition}[Binary Constraint Satisfaction Problem]
+We define a binary \csp\ as a 3-tuple $P \defs \langle V, D, C
+\rangle$ where $V$ is a finite set of $n$ variables $V \defs \{V_1,
+\ldots, V_n\}$, $D$ is a set of finite domains $D \defs
+\{D(V_1),\ldots, D(V_n)\}$ such that $D(V_i)$ is the finite set of
+possible values for $V_i$, and $C$ is a finite set of constraints such
+that each $C_{ij} \in C$ is a subset of $D(V_i) \times D(V_j)$
+specifying the combinations of values allowed between $V_i$ and $V_j$,
+where $i<j$.  We say that $P$ is arc-consistent (AC) if $\forall v_k
+\in D(V_{i})$ and $\forall j$ such that $C_{ij} \in C$, $\exists v_l
+\in D(V_{j})$ with $(v_k, v_l) \in C_{ij}$.  An \emph{assignment}
+$A_{ik} \defs \langle V_{i} = v_{k}
+\rangle $ represents a reduction of $D(V_{i})$ to $\{v_{k}\} \subseteq
+D(V_{i})$.  A \emph{solution} to $P$ is a set of distinct assignments
+\( \mathcal{S} \defs \{A_{l_{1}k_{1}}, \ldots, A_{l_{n}k_{n}} |
+(v_{k_{i}}, v_{k_{j}}) \in C_{ij}\} \).
+\end{definition}
+
+\begin{definition}[Search Algorithm]
+A search algorithm $\Theta \defs \langle
+\Lambda,\Delta,\prec_{V},\prec_{v} \rangle$ is a combination of a
+branching method $\Lambda$, a consistency enforcement method $\Delta$,
+a variable ordering $\prec_{V}$ and a value ordering $\prec_{v}$, both
+of which can be either static or dynamic.
+\end{definition}
+
+\begin{definition}[Search Tree]
+A search tree $\mathcal{T}$ for a problem $P$ is a set of nodes and
+arcs.  Each node corresponds to a set of assignments\footnote{For
+readability, the nodes in the example presented in
+Section~\ref{subsection:example} have been labelled only with the last
+assignment in the set.}, $\mathcal{N}
+\defs \{A_{l_{1}k_{1}},\dots,A_{l_{p-1}k_{p-1}},A_{l_{p}k_{p}} \}$, totally
+ordered by a variable ordering heuristic $\prec_{V}$.  The root of the
+search tree is a special node $\mathcal{R} \defs
+\emptyset$.  Two nodes $\mathcal{N}_{1}$ and $\mathcal{N}_{2}$ are
+connected by an arc if $\exists A_{ij}$ such that
+$\mathcal{N}_{2}=\mathcal{N}_{1} \cup A_{ij}$, in which case we say
+that $\mathcal{N}_{1}$ is the parent of $\mathcal{N}_{2}$, and
+$\mathcal{N}_{2}$ is the child of $\mathcal{N}_{1}$.  For every node
+$\mathcal{N}$, its children are totally ordered by a value ordering
+heuristic $\prec_{v}$.
+\end{definition}
+
+Search trees are defined in the context of a specific search
+algorithm.  For a particular \csp\ instance $P$, and search
+algorithm $\Theta$, a one-to-one mapping exists between the nodes in
+the search tree $\mathcal{T}$ and the assignments made by $\Theta$.
+
+\subsection{Mistake Points and Refutations}
+\label{subsection:example}
+
+To study the effects that variable and value ordering heuristics have
+on heavy-tailedness, we focus on the refutations of the mistakes made
+by each algorithm studied.
+
+\begin{definition}[Mistake Point]
+For a soluble problem $P$, a mistake point $\mathcal{M}$ is a node
+identified by a set of assignments $\mathcal{M} \defs \{
+A_{l_{1}k_{1}},...,A_{l_{p-1}k_{p-1}},A_{l_{p}k_{p}}\}$, totally
+ordered by $\prec_{V}$, for which $\mathcal{M} \setminus
+\{A_{l_{p}k_{p}}\} $ can be extended to a solution, but $\mathcal{M}$
+cannot.  Since an insoluble problem does not admit any solutions, we
+define the mistake point associated with an insoluble problem as the
+root of its search tree.
+\end{definition}
+
+Informally, a mistake point corresponds to an assignment that, given
+past assignments, cannot lead to a solution even though, in the case
+of a soluble problem, a solution exists.  Whenever the value ordering
+heuristic makes such a mistake, the role of the variable ordering
+heuristic is to guide the search out of that insoluble search tree as
+quickly as possible.  However, it is important to realise that the
+actual set of mistake points encountered during search is also
+dependent upon the variable ordering used.
+
+For a soluble problem $P$, let $P_{\mathcal{M}} \defs
+\{V_{\mathcal{M}},D_{\mathcal{M}},C_{\mathcal{M}}\}$ be the insoluble
+(sub)problem corresponding to $\mathcal{M}$, where $V_{\mathcal{M}}
+\defs V \setminus \{V_{l_{1}},...,V_{l_{p}}\}$, $C_{\mathcal{M}} \defs
+\{C_{ij}|V_{i},V_{j} \in V_{\mathcal{M}}, C_{ij} \in C\}$, and
+$D_{\mathcal{M}}$ is the set of current domains after arc-consistency
+has been restored to reflect the domain reductions due to
+$\mathcal{M}$.  If $P$ is insoluble, as a notational convenience, we
+define $\mathcal{M} \defs \emptyset$ and $P_{\mathcal{M}}$ as the
+arc-consistent version of $P$.  For brevity, we will refer to the
+\emph{insoluble (sub)tree} rooted at a mistake point and its
+corresponding
+\emph{insoluble (sub)problem} interchangeably.
+
+
+\begin{definition}[Refutations]
+Given a search algorithm $\Theta$, a \textbf{refutation} for a given
+insoluble (sub)problem $P_{\mathcal{M}}$, rooted at mistake point
+$\mathcal{M}$, is simply the corresponding search tree
+$\mathcal{T}_{\mathcal{M}}$.  We will refer to
+$|\mathcal{T}_{\mathcal{M}}|$, the number of nodes in
+$\mathcal{T}_{\mathcal{M}}$, as the \emph{size} of the refutation.
+\end{definition}
+
+The version of \mac\ we used employs k-way
+branching~\cite{SmithSturdy:2004}, rather than binary branching, so
+that selecting a variable $V_{i}$ creates $|D(V_{i})|$ branches in the
+search tree.  Our goal is to determine how close to optimality are the
+refutations obtained when well known variable ordering heuristics,
+with randomly broken ties, are incorporated as $\prec_{V}$.  For each
+heuristic $\prec_{V}$, we first collect the mistake points it
+generates when using \mac\ (note that each variable ordering heuristic
+will generate a different set of mistake points).  When we analyse
+\mac\ in conjunction with a certain $\prec_{V}$ on a mistake point
+$\mathcal{M}$, we will refer to the refutation for the (sub)problem
+$P_{\mathcal{M}}$ as the \emph{actual refutation}.  We will contrast
+the actual refutation with the \emph{optimal refutation} for
+$P_{\mathcal{M}}$, obtained by replacing $\prec_{V}$ with a new
+variable ordering heuristic $\overline{\prec_{V}}$
+such that $|\mathcal{T}_{\mathcal{M}}|$ is minimised.
+
+To give a flavour of the kind of analysis reported in this paper,
+consider the example presented in Figures \ref{figure:example} and
+\ref{figure:example-optimal}.  Figure \ref{figure:example} shows
+ \mac's~\cite{SabinFreuder:1994} search tree for the 8-queens problem.
+For simplicity, we used lexical variable and value ordering
+heuristics, although any other ordering, static or dynamic, would have
+worked as well.  The five grey nodes in the tree are incorrect
+assignments, or mistakes -- there are no paths below them that can
+lead to a solution, while such paths do exist for their parents.  Each
+node is labeled with its corresponding assignment \emph{$V_{i}=v$},
+where \emph{$V_{i}$} is an unassigned variable (row on the board) and
+\emph{$v$} a value in its domain (column number).  It is easy to see how the subtrees
+rooted at these mistake points make up the bulk of the search tree.
+Without them, the only thing the search would spend time on would be
+restoring arc-consistency after each correct assignment on the path to
+the solution.
+
+% This is what was used to generate the examples:
+%
+% rm *.dot *.png;
+% ./csp_queens -v 8 -b k-way --search-tree=queens --statistics --ra -l -p;
+% for i in *.dot; do dot $i -Tpng -o$i.png; done
+%
+% The examples were then hand-edited to change the colors and remove
+% stuff that was deemed unnecessary in the paper, like the extra
+% consistency enforced by MAC after the removal of a bad value.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=12cm]{queens-st.ps}
+  \caption{\label{figure:example} \mac's search tree for the 8-queens problem.}
+\end{figure}
+\vspace{1.5cm}
+
+Once a mistake has been made, how quickly can the search recover from
+it?  What is the minimum number of nodes required to prove, for
+instance, that the second insoluble tree in our example, the one
+rooted at node ``$V_{1}=3$'', is indeed insoluble?
+
+By changing the order in which variables are selected, we can reduce
+the number of nodes required to prove insolubility.  It can be easily
+verified\footnote{This is left as an exercise for the reader.} that
+the tree in Figure~\ref{figure:example-optimal} represents an
+alternative way of proving insolubility for the subtree corresponding
+to the second mistake.  The alternative is made up of only 8 nodes,
+compared to the 14 in \mac's original (actual) refutation.
+
+\begin{figure}
+\centering
+  \includegraphics[width=6cm]{queens-mistake2-st.ps}
+  \caption{\label{figure:example-optimal} Optimal refutation for the
+  subtree rooted at ``$V_{1}=3$''.}
+\end{figure}
+
+It can also be verified, albeit with more difficulty, that the
+refutation in Figure~\ref{figure:example-optimal} is optimal in terms
+of the number of nodes.
+
+Sometimes, when the optimal refutation is hard to find, we compute the
+\emph{quasi-optimal refutation}, defined as the smallest refutation
+whose height does not exceed that of the actual refutation.  Our
+experiments show that it is very rare that the quasi-optimal
+refutation is larger than the optimal (see
+Table~\ref{table:optimality}).  By accepting quasi-optimality, we can
+use the height of the actual refutation as an upper bound on the
+height of the optimal one, dramatically speeding-up the search for
+better refutations.
+
+% FIXME: Mention in the jurnal paper that the reason quasi-optimal
+% refutations are close to optimal is that we searched for
+% quasi-optimal but found them to be optimal!
+
+% FIXME: Add the Queens and RLFAP in the jurnal paper.
+
+When searching for the quasi-optimal refutation it is oftentimes
+useful to compute a lower bound on its size.  Firstly, this can
+improve the performance of the search since the search can be stopped
+when (and if) the smallest refutation found so far reaches that lower
+bound.  Secondly, the lower bound can be plotted alongside the
+quasi-optimal refutation size to visually reduce the factor of
+uncertainty introduced by quasi-optimality.  Optimal refutations may,
+in theory, be smaller than quasi-optimal refutations, but they cannot
+be smaller than the lower bound.
+
+\begin{definition}[Refutation Size Lower Bound]
+  An n-level lower bound for a refutation corresponding to a mistake
+  point is the minimum number of nodes that an n-level look-ahead
+  determines any refutation for that particular (sub)tree must have.
+\end{definition}
+
+A lower bound can be computed using the look-ahead method described
+in~\cite{HulubeiOSullivan:2005}.  Such a lower bound is quite
+conservative, as there is absolutely no guarantee that an optimal
+refutation of that size exists, although that is often the case with
+\qwhten.  We briefly review the look-ahead methodology here.
+
+Whenever a variable $V_{i}$ is selected at a certain level all the
+values in its domain have to be tried, and they all have to fail for
+the current (sub)problem to be proved insoluble.  Consequently, we
+know that by selecting $V_{i}$, the size of the current partial
+refutation will increase by at least a number of nodes equal to
+$|D(V_{i})|$.  We call this a 1-level look-ahead.
+
+By temporarily assigning to $V_{i}$, in turn, every value $v$ in its
+domain, and by attempting to restore arc-consistency after every such
+assignment, we can associate with each $v$ a minimum contribution to
+the size of the refutation.  If the assignment makes the subproblem
+arc-inconsistent, $v$'s contribution will be 1, given by the node
+corresponding to the assignment itself.  However, if arc-consistency
+can be restored after the assignment, at least one more variable will
+have to be considered before the current subproblem can be proved
+insoluble. Therefore, $v$ will carry a minimum contribution equal to
+the smallest domain size amongst all the remaining unassigned
+variables.  We call this a 2-level look-ahead.
+
+In general, $V_{i}$'s selection would increase the size of the current
+partial refutation by at least the sum of the minimum contributions of
+all the values in its domain.
+
+Clearly, the further we look ahead, the less conservative the lower
+bound.  However, look-ahead levels greater than 2 tend to be very time
+consuming and, therefore, the amount of look-ahead to use must be
+experimentally determined for each problem class being studied.  We
+have concluded that for the class of quasigroup completion problems
+used in this paper, a look-ahead level of 3 was the most appropriate
+when computing the lower bound, and a look-ahead level of 1 was the
+most appropriate for the upper bound.
+
+
+\subsection{Problem Domain}
+
+As mentioned before, our experiments were focused around quasigroup
+completion problems.  We briefly introduce them here.
+
+\begin{definition}[Quasigroup Completion Problems]
+A quasigroup is a set $Q$ with a binary operation $\star : Q \times Q
+\rightarrow Q$, such that for all $a$ and $b$ in $Q$ there exist unique
+elements in $Q$ such that $a \star x = b$ and $y \star a = b$.  The
+cardinality of the set, $n = |Q|$, is called the order of the
+quasigroup.
+\end{definition}
+
+A quasigroup can be viewed as an $n \times n$ multiplication table
+defining a Latin square, which must be filled with unique integers on
+each row and column.  The Quasigroup Completion Problem (\qcp) is the
+problem of completing a partially filled Latin square.  Quasigroup
+with holes (\qwh) are satisfiable instances obtained by starting with a
+complete Latin square and unassigning a number of cells according to
+the Markov chain Monte Carlo approach proposed by Jacobson and
+Matthews in~\cite{JacobsonMatthews:1996}.  \qwh\ problem instances are
+considerably harder when the distribution of the holes is balanced,
+i.e, when the number of unassigned cells is approximately the same
+across the different rows and
+columns~\cite{JacobsonMatthews:1996,AchlioptasGomesKauzSelman:2001,KautzRuanAchlioptasGomesSelmanStickel:2001}.
+
+Originally just mathematical curiosities, Latin squares have found
+practical applications in many scientific and engineering fields such
+as statistics, scheduling, drug tests design, and cryptography.
+Quasigroup problems have a small-world topology~\cite{Walsh:1999} and
+are known to be NP-complete~\cite{Colbourn:1983}.  \qwh\ problems
+pre-assign a percentage of the cells in the table, introducing
+perturbations into the structure of the constraint network and
+bringing problems closer to real-world instances.
+
+
+\section{Finding Optimal Refutations}
+\label{section:algorithm}
+
+\subsection{Summary of the Algorithm}
+
+We introduced in~\cite{HulubeiOSullivan:2005} an algorithm for
+obtaining optimal refutations for binary \csps\footnote{Code freely available
+with source at
+\texttt{http://hulubei.net/tudor/csp}, including code necessary to reproduce
+ our experiments.}.  In this paper we significantly improved that
+algorithm's efficiency so that it can tackle larger problems.  All the
+optimisations described here are general in nature, i.e. they can be
+applied to any class of problem, but proved particularly useful in
+dealing with \qwhten\ problems due to their relatively shallow optimal
+refutations.  We observed that for the problems under consideration,
+while most actual refutations have heights up to 30, early experiments
+showed that most optimal refutations have heights below 5.  The nature
+of the search for optimal refutations is such that the branching
+factor is significantly larger than that of a normal search tree, and
+we estimate that searching for an optimal refutation of height 6 for
+an instance of a
+\qwhten\ problem could take several months to complete on a Pentium
+M CPU.  Consequently, limiting the height of the refutations
+considered can dramatically improve efficiency.
+
+An important design decision in the optimal refutation search
+algorithm was to use an iterative-deepening strategy~\cite{Korf:1985}.
+The algorithm starts off by searching for refutations of height 1,
+then for refutations of height 2, and so on, until it reaches a height
+equal to either the number of variables in the (sub)problem, or the
+size of the smallest refutation found up until that point.  The
+motivation behind using an iterative-deepening strategy is based on
+the expectation that small refutations are likely to have smaller
+heights than larger refutations, an expectation that has been
+validated by our experiments.  The successive expansions of the search
+horizon can increase the likelihood of finding earlier refutations
+that are better than the actual, thus lowering the current refutation
+size upper bound and significantly speeding up the search in the rest
+of the tree.
+
+Our improved algorithm uses the refutation size lower bound to limit
+the height in the iterative-deepening loop.  Consider an example where
+we use $m$ levels of look-ahead and obtained a lower bound of $l$
+nodes.  The number of nodes in excess of $m$ that would be part of any
+refutation of height $m$ is $e = l - m $.  If the best refutation
+found up until this point is of size $r$, then we can immediately
+conclude that since \emph{any} refutation of height $d
+\geq m$ would contain at least $e$ additional nodes, searching for
+refutations of heights greater than $r - e$ cannot produce a smaller
+refutation.  Moreover, updating the lower bound as we search deeper
+into the tree allows us to stop the search as soon as it discovers a
+refutation whose size equals the lower bound (this seems to occur
+quite frequently).  Finally, once the algorithm completes the search
+for refutations of size $r - e$, we know that the best refutation
+found is
+\emph{optimal}.
+
+The number of uninstantiated variables involved in each refutation is
+indirectly a factor affecting the height limit in the
+iterative-deepening loop.  We have modified \mac\ so that, before
+selecting a new variable, it automatically marks as
+\emph{instantiated} every variable whose domain has been reduced to a
+single value as a result of restoring arc-consistency.  This reduces
+the height of the search tree, avoids unnecessary backtracking over
+singletons, and makes sure that such variables do not take part in any
+refutation.  Insoluble trees thus involve a smaller number of
+variables and are easier to deal with.
+
+
+\subsection{Caching Optimal Refutations}
+
+An optimal refutation for a subproblem corresponding to a mistake
+point is made up of the optimal refutations of each one of the
+subproblems it is reduced to by the search algorithm.  For large
+subproblems, the probability of one of their components occurring
+several times during search increases, in particular when problems are
+more structured.  One way of speeding up the search is to avoid
+looking several times for the optimal refutation of the same
+subproblem.  Once the optimal refutation of a subproblem is found, it
+is stored for later retrieval in a hash table.  The key used is the 16
+bytes MD5\footnote{A standard cryptographic hash function.}  raw
+digest of the textual representation of that subproblem concatenated
+with the depth limit in effect at that point in the search tree.  The
+hash table associates the key with the search tree making up the
+corresponding optimal refutation.  If the same subproblem is
+encountered later on during the search, its optimal refutation is
+quickly retrieved from the hash table.
+
+A detailed description of the caching mechanism is beyond the scope of
+this paper, but it is important to note that the depth limit imposed
+by the iterative deepening strategy makes a cached optimal refutation
+usable as-is only if the same subproblem occurs at a position in the
+search tree where the exact same depth limit applies.  If a smaller
+depth limit is in effect, using the cached optimal refutation would
+cause the current, incomplete refutation to exceed its allowed depth.
+A greater depth limit would mean the possibility of further reducing
+the size of the cached entry still exists.  In the former case, we can
+immediately deduce that no optimal refutation exists that satisfies
+that depth limit.  In the latter, the size of the cached optimal
+refutation can be used as an upper bound.  It is for this reason that
+the hash key had to include the depth limit in effect at the time the
+optimal refutation was discovered.
+
+Experiments with \qwhten\ show that for this particular type of problem
+caching makes a significant difference for difficult instances,
+i.e. those for which the search for optimal refutations proceeds with
+depth limits greater than 5.  Depending on the problem instance, the
+speedup can be of an order of magnitude or more.  However, for most
+difficult instances, caching exceeds 300-400Mb when the depth limit
+reaches 9, and clever management of the space allocated for caching
+becomes important.  While we have not implemented any such strategies
+yet, ideas for future work include some type of LRU algorithm or
+caching only subproblems greater than a certain size.
+
+\subsection{Other Considerations}
+
+Despite of all these optimisations, our data-set contains a small
+number of instances (23 out of over 1,000,000) for which the search
+for the optimal refutation timed out after 2 hours for at least one
+mistake point, and in some of these cases no \emph{improved}
+refutation was found.  For some of these instances we succeeded in
+finding improved refutations by using a rapid random restarts
+strategy~\cite{GomesSelmanCrato:1997}.  For others, we employed a
+certain level of \emph{optimism}, i.e. we tried at each level a
+limited number of variables, in effect searching only what appeared to
+be the most promising area of the search space.  The
+shorter-than-actual refutations that we found using these two methods
+are not known to be optimal or quasi-optimal, yet they are
+significantly smaller than their corresponding actual refutations, and
+by finding them we avoided incorrectly elongating the tails of the
+plots.
+
+
+\section{Experiments}
+\label{section:experiments}
+
+Our experiments were performed on satisfiable \qwhten\ problem
+instances (90 variables) and on satisfiable \qwhtwenty\ problem
+instances (360 variables), both with 90\% random balanced
+holes\footnote{Generated using code based on Carla Gomes'
+\emph{lsencode} quasigroup generator.}, encoded as binary \csps.
+
+Our empirical study of \qwhten\ included 4 variable ordering heuristics: brelaz,
+min-domain, min-dom/ddeg and min-domain/wdeg, and 3 value ordering
+heuristics: random, min-conflicts\footnote{This heuristic selects the
+value that is inconsistent with the smallest number of other values in
+the domains of neighbouring variables.} and its anti-heuristic,
+max-conflicts.  We always broke ties randomly.  Most instances were
+too difficult to solve using random variable orderings or variable
+ordering anti-heuristics, which is why these heuristics have not been
+included.
+
+\subsection{\qwhten\ Instances}
+
+We aimed to study the relationship between
+actual and optimal refutations, as well as the way they evolve as
+better and better search algorithms are used to solve a large set of
+instances.
+
+Using a Beowulf cluster of 32 CPUs over a period of 6 weeks we
+accumulated experimental data on all the 12 variations of \mac,
+totaling over 1,000,000 instances.  Our intention was to avoid running
+an artificially randomised algorithm multiple times on the same
+instance.  We computed actual refutations, lower bounds, and attempted
+to compute optimal refutations, reporting the cumulative size of each
+for every instance.  While in the vast majority of cases we did find
+the optimal refutations, we encountered some instances for which we
+could only find improved refutations (i.e. refutations for which we
+were not able to guarantee quasi-optimality), and some for which the
+search timed out without finding any improved refutation.
+Table~\ref{table:optimality} gives the actual percentages.
+
+\begin{table}[!ht]
+{\centering
+\caption{Optimality (\textbf{\%}optimal / \textbf{\%}quasi-optimal / \textbf{\%}improved / \textbf{\%}timed out).}
+\label{table:optimality}
+\begin{center}
+\begin{tabular}{|l@{  }||c@{  }|c@{  }|c@{  }|}
+\hline
+& \textbf{max-conflicts} & \textbf{random} & \textbf{min-conflicts} \\
+\hline
+\textbf{min-domain} &
+99.37 /
+ 0.19 /
+ 0.40 /
+ 0.03 &
+99.44 /
+ 0.25 /
+ 0.31 /
+ 0.00 &
+97.96 /
+ 0.74 /
+ 1.28 /
+ 0.02 \\
+\hline
+\textbf{min-dom/ddeg} &
+95.41 /
+ 4.01 /
+ 0.58 /
+ 0.01 &
+98.27 /
+ 0.42 /
+ 1.30 /
+ 0.01 &
+86.67 /
+ 3.37 /
+ 9.84 /
+ 0.11 \\
+\hline
+\textbf{brelaz} &
+99.24 /
+ 0.19 /
+ 0.53 /
+ 0.03 &
+98.69 /
+ 0.33 /
+ 0.97 /
+ 0.01 &
+87.22 /
+ 3.10 /
+ 9.47 /
+ 0.22 \\
+\hline
+\textbf{min-dom/wdeg} &
+99.26 /
+ 0.38 /
+ 0.36 /
+ 0.00 &
+97.97 /
+ 0.81 /
+ 1.22 /
+ 0.01 &
+86.64 /
+ 3.70 /
+ 9.33 /
+ 0.33 \\
+\hline
+\end{tabular}
+\end{center}
+}
+\end{table}
+
+
+Figure~\ref{figure:all} includes results for each of our 12
+experiments and shows the effects of the various heuristics on the
+shape of the complement of the CDF for the cumulative effort required
+to solve each instance.  The plots are organised roughly in increasing
+order of efficiency from left to right and from top to bottom.  It is
+important to point out that the shorter refutation and lower bound
+plots are specific to each search algorithm, simply because different
+algorithms make mistakes in different places.  The lower bound is
+plotted to give an absolute minimum on the size of the refutations
+even for those instances where we could not find the optimal or
+quasi-optimal refutations (see Table~\ref{table:optimality}).
+
+\begin{figure}[!ht]
+  {\centering
+    {\rotatebox{0}
+      {\includegraphics[width=11.5cm]{images/shhtb/all-cdf.ps}}} \par}
+  \caption{Complement of the CDF of the cumulative effort required to
+    solve instances of \qwhten\ with 90\% holes.  We vary the value
+    ordering across columns and variable ordering across rows.  Shorter
+    refutations are either optimal, quasi-optimal, or simply the
+    shortest improved refutations we could find that were smaller than the
+    corresponding actual refutations.}
+\label{figure:all}
+\end{figure}
+
+We notice from the first column of Figure~\ref{figure:all} that a
+search algorithm employing a poor value ordering heuristic
+(max-conflicts) always exhibits heavy tails
+($\alpha\in[0.567,1.037]$), irrespective of which one of the 4
+variable ordering heuristics we use.  Moreover, heavy tails still
+exist, albeit with a different slope
+($\alpha\in[1.328,1.486]$\footnote{$\alpha\in(1,2)$ denotes finite
+mean, but infinite variance.}), even if, once a mistake has been
+made, the search algorithms were to use an oracle that could provide
+the shortest refutation for that mistake.  In other words, in such
+cases the runtime distribution of an algorithm would be
+\emph{guaranteed to exhibit heavy-tailed behaviour}.
+
+We increase the quality of the value ordering heuristic by switching
+from max-conflicts to a random ordering and observe that while the
+distribution of actual refutations remains heavy-tailed, as we improve
+the quality of the variable ordering, the distributions of
+\emph{shorter} refutations and lower bounds start becoming less and
+less heavy-tailed.
+
+This phenomenon becomes even more pronounced as we move over to
+min-conflicts.  In that case, the distributions of all lower bounds
+become non-heavy-tailed, and with the exception of min-domain, the
+distributions of shorter refutations become less heavy-tailed.
+Furthermore, the distributions of actual refutations become quite
+fat-tailed.  Finally, min-conflicts + min-dom/wdeg succeeds at
+eliminating heavy tails even from the actual refutations, while at the
+same time keeping the actual refutations much closer to their
+corresponding optimal than any of the other 11 variations of
+\mac\footnote{Table~\ref{table:optimality} shows that for
+min-conflicts + min-dom/wdeg we found the lowest percentage of optimal
+refutations, so the true runtime distribution can only be even more
+obviously non-heavy-tailed.}.
+
+\begin{figure}[!ht]
+\centering
+\subfigure[Variable ordering: min-dom/ddeg (very similar results for
+min-domain and brelaz).
+\label{figure:pdf-min-domdeg}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/min-domdeg-pdf-actual.ps}}}
+\subfigure[Variable ordering: min-dom/wdeg.
+\label{figure:pdf-min-domwdeg}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/min-domwdeg-pdf-actual.ps}}}
+\caption{Probability distribution function for the actual refutation
+sizes obtained with various search algorithms, grouped by variable ordering.}
+\label{figure:results-by-variable-ordering}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\subfigure[Value ordering: random (very similar results for max-conflicts).
+\label{figure:pdf-random}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/random-pdf-actual.ps}}}
+\subfigure[Value ordering: min-conflicts.
+\label{figure:pdf-min-conflicts}]
+{\rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/min-conflicts-pdf-actual.ps}}}
+\caption{Probability distribution function for the actual refutation
+sizes obtained with various search algorithms, grouped by value ordering.}
+\label{figure:results-by-value-ordering}
+\end{figure}
+
+We observe in Figure~\ref{figure:results-by-variable-ordering} several
+factors contributing to the behaviour of our best performing
+algorithm.  Firstly, for \qwhten, algorithms using the min-domain,
+min-dom/ddeg, and brelaz variable orderings encounter similarly large
+maximum refutations \emph{regardless} of the value ordering used.
+Secondly, any algorithm using min-dom/wdeg encounters a maximum
+refutation size that is a factor of 5 smaller than the maximum
+encountered by algorithms using the other variable ordering
+heuristics.  Thirdly, improving the value ordering heuristic from
+max-conflicts or random to min-conflicts results in a decrease in the
+probability of each non-trivial\footnote{Obviously, this implies an
+increase in the probability of the occurrence of trivial mistakes, i.e.
+those that can be refuted by propagation alone.} refutation size
+occurring.
+
+However, it is interesting to see in
+Figure~\ref{figure:results-by-value-ordering} that any algorithm using
+min-dom/wdeg, while not encountering extremely large refutations,
+tends to have a higher probability of encountering all other sized
+non-trivial refutations, i.e. over the range of refutation sizes it
+encounters, it does worse than any other variable ordering for all
+value orderings.
+
+Therefore, to summarise, the combination of the factors outlined above
+seems to eliminate heavy tails from the \qwhten\ problems we have
+studied, despite the fact that neither min-conflicts nor min-dom/wdeg
+alone seems to be capable of doing that.  This
+is a somewhat more complex scenario that one might have initially
+envisaged.
+
+The inherent heavy-tailedness that we observe suggests that while
+recovering from failure is important (which is typically the focus of
+research on variable orderings), we should also focus considerable
+attention on the interrelationship between variable selection and
+value selection in order to mitigate heavy-tailed runtime
+distributions by failing less.
+
+\subsection{\qwhtwenty\ Instances}
+
+It is clear from the experiments described so far that the presence or
+absence of heavy tails is greatly influenced by the sophistication of
+the algorithm used.  An interesting and legitimate question is what
+happens for larger problems?  Would algorithms capable of eliminating
+heavy tails in \qwhten\ scale and be able to eliminate heavy tails
+from larger problems, such as \qwhtwenty?
+
+To investigate this aspect, we have generated 500,000 satisfiable
+problem instances of \qwhtwenty\ with 90\% random balanced holes (360
+variables).  We used min-dom/wdeg as a variable ordering and
+min-conflicts as a value ordering, i.e. the combination that
+eliminated heavy-tails from the distributions of actual refutations
+for \qwhten.
+
+While a search for optimal refutations would be impractical for these
+problems as they are significantly more difficult than \qwhten, we
+have obtained actual refutations for all but 2187 instances (which
+timed out after 8 hours).  Figure
+\ref{figure:qwh-20-actual-size-cdf} shows that while heavy tails have not
+reoccurred, the tail of the plot has become significantly fatter, thus
+more linear and closer to what would be considered heavy-tailed,
+suggesting that our best performing algorithm may eventually be unable
+to eliminate heavy tails from much larger \qwh\ problems.  This
+result, however, says nothing about whether or not heavy tails will
+reappear when mistakes are refuted optimally.  While based on the
+\qwhten\ experiments we believe that this may be the case, further
+experiments will be required to firmly draw such a conclusion.
+
+\begin{figure}
+  \centering
+  \rotatebox{0}{\includegraphics[width=11.5cm]{images/shhtb/qwh-20-actual-size-cdf.ps}}
+  \caption{\label{figure:qwh-20-actual-size-cdf} Complement of the CDF
+  of the cumulative effort required to solve instances of \qwhtwenty\
+  with 90\% random balanced holes using min-dom/wdeg as a variable
+ ordering and min-conflicts as a value ordering.}
+\end{figure}
+
+
+\section{Conclusions}
+\label{section:conclusions}
+
+Much progress has been made on understanding problem hardness,
+typical-case complexity and the behaviour of backtrack search.  The
+heavy-tailed phenomenon that characterises the runtime distributions
+of backtrack search procedures has received considerable attention.
+We have shown that a good choice of variable and value orderings can
+have a dramatic impact on the runtime distribution.  A good
+combination can eliminate heavy-tailed behaviour from certain classes
+of problems, while a poor choice not only ensures that such behaviour
+is observed, but also that the nature of the insoluble subtrees
+encountered guarantees that this is the case.
+
+We believe our work provides motivation for more focused research on
+the interplay between variable and value selection during search.  We
+also believe that there are many directions that one can follow with
+respect to the utility of empirically studying optimal refutations of
+insoluble subtrees in relation to runtime distributions.  Of
+particular interest would be the creation of a benchmark set of
+insoluble problems for which we know the bound on the size of their
+minimum refutations.  We intend to explore these opportunities in more
+detail as part of our future work.
+
+\section*{Acknowledgments}
+
+This paper is an extended version of~\cite{HulubeiOSullivan:2005b}.
+This material is based on work supported by Science Foundation Ireland
+under Grant 00/PI.1/C075.  We would like to thank Tom Carchrae, Mark
+Hennessy, Barbara Smith and Marc van Dongen, as well as our reviewers
+for their comments and suggestions, and to John Morrison and the Boole
+Centre for Research in Informatics for providing access to their
+Beowulf cluster.  We thank Nic Wilson for suggesting that we consider
+caching when computing (quasi-)optimal refutations.
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}

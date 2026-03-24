@@ -1,0 +1,20 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+set logscale y
+set size 0.93, 0.8
+set xtics (1, 10, 100, 1000, "1e+4" 10000, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+set ytics (1, 0.1, 0.01, "1e-3" 0.001, "1e-4" 0.0001, "1e-5" 0.00001, "1e-6" 0.000001)
+set size ratio -1
+set xtics rotate by 90
+
+set xlabel "Shorter Refutation Size"
+set ylabel "Survival Function"
+set key right top Right noreverse
+plot [1:1e+7][0.0001:1]\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/min-domwdeg/mp-shorter-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3,\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/min-domdeg/mp-shorter-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/min-domain/mp-shorter-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/max-degree/mp-shorter-size-cdf.txt' title 'max-ddeg' with lines lw 3,\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/random/mp-shorter-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/rlfap/refutation-analysis/unrestricted/brelaz/mp-shorter-size-cdf.txt' title 'brelaz' with lines lw 3

@@ -1,0 +1,15 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+#set logscale y
+set xlabel 'Instance-based Effort (number of nodes)'
+set ylabel "Average Number of Mistakes per Instance"
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+set ytics ("0" 0, "1" 1, "2" 2, "3" 3, "4" 4, "5" 5, "6" 6, " 007" 7)
+
+plot [:1e+6][0:5]\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domain/actual-size-mistakes-average.txt' title 'min-domain + random' smooth bezier with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/actual-size-mistakes-average.txt' title 'min-dom/wdeg + random' smooth bezier with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/actual-size-mistakes-average.txt' title 'min-domain + min-conflicts' smooth bezier with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/actual-size-mistakes-average.txt' title 'min-dom/wdeg + min-conflicts' smooth bezier with lines lw 3

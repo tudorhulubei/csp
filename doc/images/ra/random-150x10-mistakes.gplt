@@ -1,0 +1,20 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set title ""
+#set logscale x
+#set logscale y
+set xlabel 'Number of Mistakes'
+set ylabel 'PDF'
+plot\
+    '~/Experiments/random/150x10/max-conflicts/min-domain/mistakes-pdf.txt' title 'min-domain + max-conflicts' with lines lt 1 lw 5,\
+    '~/Experiments/random/150x10/max-conflicts/brelaz/mistakes-pdf.txt' title 'brelaz + max-conflicts' with lines lt 2 lw 5,\
+    '~/Experiments/random/150x10/max-conflicts/min-domddeg/mistakes-pdf.txt' title 'min-dom/ddeg + max-conflicts' with lines lt 3 lw 5,\
+    '~/Experiments/random/150x10/max-conflicts/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + max-conflicts' with lines lt 4 lw 5,\
+    '~/Experiments/random/150x10/random/min-domain/mistakes-pdf.txt' title 'min-domain + random' with lines lt 1 lw 1,\
+    '~/Experiments/random/150x10/random/brelaz/mistakes-pdf.txt' title 'brelaz + random' with lines lt 2 lw 1,\
+    '~/Experiments/random/150x10/random/min-domddeg/mistakes-pdf.txt' title 'min-dom/ddeg + random' with lines lt 3 lw 1,\
+    '~/Experiments/random/150x10/random/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + random' with lines lt 4 lw 1,\
+    '~/Experiments/random/150x10/min-conflicts/min-domain/mistakes-pdf.txt' title 'min-domain + min-conflicts' with linespoints lt 1,\
+    '~/Experiments/random/150x10/min-conflicts/brelaz/mistakes-pdf.txt' title 'brelaz + min-conflicts' with linespoints lt 2,\
+    '~/Experiments/random/150x10/min-conflicts/min-domddeg/mistakes-pdf.txt' title 'min-dom/ddeg + min-conflicts' with linespoints lt 3,\
+    '~/Experiments/random/150x10/min-conflicts/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + min-conflicts' with linespoints lt 4

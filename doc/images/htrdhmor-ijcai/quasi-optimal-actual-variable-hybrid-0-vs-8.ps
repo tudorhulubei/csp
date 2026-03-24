@@ -1,0 +1,3531 @@
+%!PS-Adobe-2.0
+%%Creator: gnuplot 4.0 patchlevel 0
+%%CreationDate: Sat Apr 22 18:01:22 2006
+%%DocumentFonts: (atend)
+%%BoundingBox: 50 50 402 395
+%%Orientation: Portrait
+%%Pages: (atend)
+%%EndComments
+/gnudict 256 dict def
+gnudict begin
+/Color false def
+/Solid false def
+/gnulinewidth 5.000 def
+/userlinewidth gnulinewidth def
+/vshift -26 def
+/dl {10.0 mul} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+/Rounded false def
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/N {newpath moveto} bind def
+/C {setrgbcolor} bind def
+/f {rlineto fill} bind def
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow { currentpoint stroke M
+  0 vshift R show } def
+/Rshow { currentpoint stroke M
+  dup stringwidth pop neg vshift R show } def
+/Cshow { currentpoint stroke M
+  dup stringwidth pop -2 div vshift R show } def
+/UP { dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def } def
+/DL { Color {setrgbcolor Solid {pop []} if 0 setdash }
+ {pop pop pop 0 setgray Solid {pop []} if 0 setdash} ifelse } def
+/BL { stroke userlinewidth 2 mul setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/AL { stroke userlinewidth 2 div setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/UL { dup gnulinewidth mul /userlinewidth exch def
+      dup 1 lt {pop 1} if 10 mul /udl exch def } def
+/PL { stroke userlinewidth setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/LTw { PL [] 1 setgray } def
+/LTb { BL [] 0 0 0 DL } def
+/LTa { AL [1 udl mul 2 udl mul] 0 setdash 0 0 0 setrgbcolor } def
+/LT0 { PL [] 1 0 0 DL } def
+/LT1 { PL [4 dl 2 dl] 0 1 0 DL } def
+/LT2 { PL [2 dl 3 dl] 0 0 1 DL } def
+/LT3 { PL [1 dl 1.5 dl] 1 0 1 DL } def
+/LT4 { PL [5 dl 2 dl 1 dl 2 dl] 0 1 1 DL } def
+/LT5 { PL [4 dl 3 dl 1 dl 3 dl] 1 1 0 DL } def
+/LT6 { PL [2 dl 2 dl 2 dl 4 dl] 0 0 0 DL } def
+/LT7 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 1 0.3 0 DL } def
+/LT8 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 0.5 0.5 0.5 DL } def
+/Pnt { stroke [] 0 setdash
+   gsave 1 setlinecap M 0 0 V stroke grestore } def
+/Dia { stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt } def
+/Pls { stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+  } def
+/Box { stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt } def
+/Crs { stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke } def
+/TriU { stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt  } def
+/Star { 2 copy Pls Crs } def
+/BoxF { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V  hpt2 0 V  0 vpt2 V
+  hpt2 neg 0 V  closepath fill } def
+/TriUF { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill } def
+/TriD { stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt  } def
+/TriDF { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill } def
+/Pent { stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt } def
+/PentF { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore } def
+/Circle { stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt } def
+/CircleF { stroke [] 0 setdash hpt 0 360 arc fill } def
+/C0 { BL [] 0 setdash 2 copy moveto vpt 90 450  arc } bind def
+/C1 { BL [] 0 setdash 2 copy        moveto
+       2 copy  vpt 0 90 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C2 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C3 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C4 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C5 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 90 arc
+       2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc } bind def
+/C6 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 90 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C7 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 0 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C8 { BL [] 0 setdash 2 copy moveto
+      2 copy vpt 270 360 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C9 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 270 450 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C10 { BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+       2 copy moveto
+       2 copy vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C11 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 270 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C12 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C13 { BL [] 0 setdash  2 copy moveto
+       2 copy  vpt 0 90 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C14 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 360 arc closepath fill
+               vpt 0 360 arc } bind def
+/C15 { BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/Rec   { newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+       neg 0 rlineto closepath } bind def
+/Square { dup Rec } bind def
+/Bsquare { vpt sub exch vpt sub exch vpt2 Square } bind def
+/S0 { BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare } bind def
+/S1 { BL [] 0 setdash 2 copy vpt Square fill Bsquare } bind def
+/S2 { BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S3 { BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare } bind def
+/S4 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S5 { BL [] 0 setdash 2 copy 2 copy vpt Square fill
+       exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S6 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S7 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+       2 copy vpt Square fill
+       Bsquare } bind def
+/S8 { BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare } bind def
+/S9 { BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S10 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+       Bsquare } bind def
+/S11 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+       Bsquare } bind def
+/S12 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare } bind def
+/S13 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy vpt Square fill Bsquare } bind def
+/S14 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S15 { BL [] 0 setdash 2 copy Bsquare fill Bsquare } bind def
+/D0 { gsave translate 45 rotate 0 0 S0 stroke grestore } bind def
+/D1 { gsave translate 45 rotate 0 0 S1 stroke grestore } bind def
+/D2 { gsave translate 45 rotate 0 0 S2 stroke grestore } bind def
+/D3 { gsave translate 45 rotate 0 0 S3 stroke grestore } bind def
+/D4 { gsave translate 45 rotate 0 0 S4 stroke grestore } bind def
+/D5 { gsave translate 45 rotate 0 0 S5 stroke grestore } bind def
+/D6 { gsave translate 45 rotate 0 0 S6 stroke grestore } bind def
+/D7 { gsave translate 45 rotate 0 0 S7 stroke grestore } bind def
+/D8 { gsave translate 45 rotate 0 0 S8 stroke grestore } bind def
+/D9 { gsave translate 45 rotate 0 0 S9 stroke grestore } bind def
+/D10 { gsave translate 45 rotate 0 0 S10 stroke grestore } bind def
+/D11 { gsave translate 45 rotate 0 0 S11 stroke grestore } bind def
+/D12 { gsave translate 45 rotate 0 0 S12 stroke grestore } bind def
+/D13 { gsave translate 45 rotate 0 0 S13 stroke grestore } bind def
+/D14 { gsave translate 45 rotate 0 0 S14 stroke grestore } bind def
+/D15 { gsave translate 45 rotate 0 0 S15 stroke grestore } bind def
+/DiaE { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke } def
+/BoxE { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke } def
+/TriUE { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke } def
+/TriDE { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke } def
+/PentE { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore } def
+/CircE { stroke [] 0 setdash 
+  hpt 0 360 arc stroke } def
+/Opaque { gsave closepath 1 setgray fill grestore 0 setgray closepath } def
+/DiaW { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke } def
+/BoxW { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke } def
+/TriUW { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke } def
+/TriDW { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke } def
+/PentW { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore } def
+/CircW { stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke } def
+/BoxFill { gsave Rec 1 setgray fill grestore } def
+/BoxColFill {
+  gsave Rec
+  /Fillden exch def
+  currentrgbcolor
+  /ColB exch def /ColG exch def /ColR exch def
+  /ColR ColR Fillden mul Fillden sub 1 add def
+  /ColG ColG Fillden mul Fillden sub 1 add def
+  /ColB ColB Fillden mul Fillden sub 1 add def
+  ColR ColG ColB setrgbcolor
+  fill grestore } def
+%
+% PostScript Level 1 Pattern Fill routine
+% Usage: x y w h s a XX PatternFill
+%	x,y = lower left corner of box to be filled
+%	w,h = width and height of box
+%	  a = angle in degrees between lines and x-axis
+%	 XX = 0/1 for no/yes cross-hatch
+%
+/PatternFill { gsave /PFa [ 9 2 roll ] def
+    PFa 0 get PFa 2 get 2 div add PFa 1 get PFa 3 get 2 div add translate
+    PFa 2 get -2 div PFa 3 get -2 div PFa 2 get PFa 3 get Rec
+    gsave 1 setgray fill grestore clip
+    currentlinewidth 0.5 mul setlinewidth
+    /PFs PFa 2 get dup mul PFa 3 get dup mul add sqrt def
+    0 0 M PFa 5 get rotate PFs -2 div dup translate
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 M 0 PFs V } for
+    0 PFa 6 get ne {
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 2 1 roll M PFs 0 V } for
+    } if
+    stroke grestore } def
+%
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+end
+%%EndProlog
+%%Page: 1 1
+gnudict begin
+gsave
+50 50 translate
+0.100 0.100 scale
+0 setgray
+newpath
+(sans-serif) findfont 80 scalefont setfont
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 3288 M
+1472 0 V
+1.000 UL
+LTb
+408 3288 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 3043 M
+449 0 V
+975 0 R
+48 0 V
+1.000 UL
+LTb
+408 3043 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(0.1) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 2797 M
+1472 0 V
+1.000 UL
+LTb
+408 2797 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(0.01) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 2552 M
+1472 0 V
+1.000 UL
+LTb
+408 2552 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1e-3) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 2307 M
+1472 0 V
+1.000 UL
+LTb
+408 2307 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1e-4) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 2061 M
+1472 0 V
+1.000 UL
+LTb
+408 2061 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1e-5) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 1816 M
+1472 0 V
+1.000 UL
+LTb
+408 1816 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1e-6) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1880 1816 M
+0 1472 V
+1.000 UL
+LTb
+1880 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1635 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1635 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1389 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1389 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1144 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1144 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+899 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+899 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+653 1816 M
+0 1472 V
+1.000 UL
+LTb
+653 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 1816 M
+0 1472 V
+1.000 UL
+LTb
+408 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTb
+408 1816 M
+1472 0 V
+0 1472 V
+-1472 0 V
+0 -1472 V
+LTb
+80 2552 M
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(min-domain) Cshow
+grestore
+grestore
+LTb
+1144 3408 M
+gsave 0 setgray
+(hybrid=0) Cshow
+grestore
+1.000 UP
+1.000 UL
+LT0
+LTb
+1481 3185 M
+gsave 0 setgray
+(max-conflicts) Rshow
+grestore
+LT0
+1529 3185 M
+255 0 V
+408 3180 M
+74 -52 V
+43 -41 V
+31 -31 V
+23 -20 V
+20 -17 V
+16 -20 V
+15 -15 V
+12 -12 V
+11 -10 V
+10 -11 V
+10 -10 V
+8 -8 V
+8 -8 V
+8 -9 V
+6 -7 V
+7 -7 V
+6 -6 V
+6 -7 V
+5 -5 V
+5 -5 V
+5 -5 V
+5 -6 V
+5 -3 V
+4 -6 V
+4 -3 V
+4 -5 V
+4 -3 V
+4 -3 V
+3 -5 V
+4 -7 V
+3 -5 V
+4 -4 V
+3 -5 V
+3 -4 V
+3 -4 V
+3 -2 V
+3 -3 V
+2 -2 V
+3 -3 V
+3 -3 V
+2 -1 V
+3 -3 V
+2 -2 V
+3 -3 V
+2 -2 V
+2 -3 V
+2 -2 V
+3 -2 V
+2 -1 V
+2 -1 V
+2 -3 V
+2 -3 V
+2 0 V
+2 -2 V
+2 -2 V
+2 -3 V
+2 -1 V
+1 -2 V
+2 0 V
+2 -2 V
+2 -1 V
+1 -2 V
+2 -4 V
+2 -1 V
+1 -2 V
+2 -2 V
+2 -1 V
+1 -3 V
+2 -2 V
+1 -2 V
+2 -2 V
+1 -1 V
+2 -2 V
+1 -2 V
+1 0 V
+2 -2 V
+1 -1 V
+2 -1 V
+1 -2 V
+1 0 V
+2 -1 V
+1 -2 V
+1 -1 V
+1 0 V
+2 -1 V
+1 -3 V
+1 -2 V
+1 -2 V
+1 -2 V
+2 -1 V
+1 -1 V
+1 0 V
+1 -2 V
+1 0 V
+2 -1 V
+2 -1 V
+1 -1 V
+1 -3 V
+3 -1 V
+1 -1 V
+2 0 V
+2 -2 V
+stroke
+907 2699 M
+2 -1 V
+1 0 V
+1 -2 V
+1 -1 V
+1 0 V
+1 -1 V
+4 0 V
+1 -2 V
+1 -1 V
+1 0 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 0 V
+2 -1 V
+1 -1 V
+1 -1 V
+1 0 V
+0 -1 V
+1 -1 V
+3 -1 V
+3 -1 V
+1 -1 V
+1 0 V
+2 -1 V
+1 -1 V
+4 0 V
+2 -1 V
+3 -1 V
+1 -1 V
+3 -1 V
+5 0 V
+3 -1 V
+2 -1 V
+2 0 V
+3 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+4 -1 V
+4 -1 V
+1 -1 V
+2 -1 V
+2 -2 V
+1 -1 V
+4 -1 V
+0 -2 V
+2 0 V
+3 -1 V
+1 -2 V
+0 -1 V
+11 -1 V
+1 0 V
+2 -1 V
+0 -1 V
+4 -1 V
+2 -1 V
+4 -1 V
+2 -1 V
+1 -1 V
+1 -1 V
+0 -1 V
+1 0 V
+4 -1 V
+0 -1 V
+1 -1 V
+1 -1 V
+1 -1 V
+5 -1 V
+0 -1 V
+5 -1 V
+2 -1 V
+4 -1 V
+2 -1 V
+1 -1 V
+3 -2 V
+2 -1 V
+2 -2 V
+4 -1 V
+1 -1 V
+9 -1 V
+7 -1 V
+1 -1 V
+1 -1 V
+0 -3 V
+9 -1 V
+0 -1 V
+3 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+3 -1 V
+0 -2 V
+6 -1 V
+4 -1 V
+5 -2 V
+8 -1 V
+0 -1 V
+11 -2 V
+1 -1 V
+5 -1 V
+stroke
+1143 2593 M
+3 -2 V
+1 -1 V
+4 -2 V
+5 -1 V
+2 -2 V
+11 -1 V
+8 -2 V
+2 -2 V
+1 -1 V
+5 -2 V
+2 -2 V
+5 -1 V
+4 -2 V
+6 -2 V
+1 -2 V
+6 -1 V
+3 -2 V
+7 -2 V
+4 -2 V
+3 -2 V
+4 -2 V
+5 -2 V
+4 -2 V
+2 -2 V
+0 -2 V
+0 -3 V
+2 -2 V
+8 -2 V
+2 -2 V
+6 -3 V
+2 -2 V
+4 -3 V
+2 -2 V
+1 -3 V
+6 -3 V
+17 -2 V
+3 -3 V
+1 -3 V
+1 -3 V
+3 -3 V
+4 -4 V
+8 -3 V
+6 -3 V
+7 -4 V
+1 -3 V
+8 -4 V
+5 -4 V
+1 -4 V
+3 -4 V
+10 -4 V
+9 -5 V
+13 -5 V
+11 -5 V
+23 -5 V
+0 -5 V
+7 -6 V
+10 -6 V
+2 -7 V
+2 -7 V
+7 -7 V
+30 -8 V
+4 -8 V
+9 -10 V
+15 -10 V
+9 -11 V
+10 -13 V
+39 -14 V
+4 -16 V
+37 -20 V
+1 -23 V
+7 -31 V
+17 -43 V
+101 -74 V
+1.000 UL
+LT1
+LTb
+1481 3105 M
+gsave 0 setgray
+(random) Rshow
+grestore
+LT1
+1529 3105 M
+255 0 V
+408 3089 M
+74 -40 V
+43 -43 V
+31 -20 V
+23 -17 V
+20 -14 V
+16 -22 V
+15 -10 V
+12 -10 V
+11 -9 V
+10 -13 V
+10 -8 V
+8 -9 V
+8 -6 V
+8 -8 V
+6 -5 V
+7 -7 V
+6 -3 V
+6 -7 V
+5 -5 V
+5 -6 V
+5 -4 V
+5 -5 V
+5 -3 V
+4 -4 V
+4 -5 V
+4 -4 V
+4 -3 V
+4 -5 V
+3 -3 V
+4 -6 V
+3 -4 V
+4 -4 V
+3 -2 V
+3 -2 V
+3 -3 V
+3 -3 V
+3 -2 V
+2 -3 V
+3 -3 V
+3 -2 V
+2 -2 V
+3 -3 V
+2 -2 V
+3 -3 V
+2 -2 V
+2 -3 V
+2 -2 V
+3 -4 V
+2 -2 V
+2 -2 V
+2 0 V
+2 -4 V
+2 -1 V
+2 -2 V
+2 -1 V
+2 -1 V
+2 -3 V
+1 -2 V
+2 -1 V
+2 -2 V
+2 -1 V
+1 -1 V
+2 -1 V
+2 0 V
+1 -2 V
+2 -2 V
+2 -2 V
+1 -2 V
+2 -2 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 -2 V
+1 -1 V
+2 -1 V
+3 -1 V
+1 -1 V
+1 0 V
+2 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+2 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+2 -2 V
+3 -2 V
+3 0 V
+2 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+2 -1 V
+1 -1 V
+1 0 V
+1 -3 V
+1 0 V
+1 -1 V
+1 -1 V
+stroke
+908 2664 M
+1 0 V
+1 -1 V
+2 0 V
+1 -1 V
+1 -1 V
+2 0 V
+1 -1 V
+2 -2 V
+2 0 V
+1 -1 V
+1 -2 V
+4 -1 V
+4 0 V
+1 -1 V
+3 -1 V
+1 0 V
+2 -1 V
+1 -1 V
+1 0 V
+1 -1 V
+1 -1 V
+1 0 V
+2 -2 V
+0 -1 V
+3 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+3 -1 V
+0 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+6 -2 V
+4 -1 V
+1 -1 V
+1 0 V
+1 -1 V
+1 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+3 -1 V
+2 0 V
+4 -1 V
+3 -1 V
+1 -1 V
+3 -4 V
+3 -1 V
+7 -1 V
+0 -1 V
+2 -1 V
+1 -1 V
+3 -1 V
+7 -1 V
+2 -1 V
+4 -1 V
+1 -1 V
+3 -2 V
+0 -1 V
+2 -1 V
+3 -1 V
+2 -1 V
+1 -1 V
+4 -2 V
+2 -1 V
+0 -2 V
+4 -1 V
+9 -1 V
+1 -2 V
+2 -1 V
+2 -1 V
+2 -1 V
+2 -2 V
+6 -1 V
+0 -1 V
+5 -1 V
+3 -2 V
+1 -1 V
+0 -1 V
+8 -2 V
+1 -1 V
+5 -2 V
+1 -1 V
+3 -1 V
+13 -2 V
+2 -1 V
+8 -2 V
+9 -1 V
+2 -2 V
+4 -2 V
+1 -1 V
+10 -2 V
+3 -1 V
+3 -2 V
+1 -2 V
+2 -2 V
+8 -1 V
+6 -2 V
+6 -2 V
+5 -2 V
+1 -2 V
+4 -2 V
+stroke
+1181 2539 M
+3 -2 V
+1 -2 V
+2 -2 V
+6 -2 V
+3 -2 V
+2 -2 V
+6 -2 V
+2 -2 V
+1 -3 V
+1 -2 V
+1 -2 V
+2 -3 V
+9 -2 V
+2 -3 V
+10 -3 V
+5 -2 V
+3 -3 V
+5 -3 V
+4 -3 V
+8 -3 V
+1 -3 V
+6 -3 V
+8 -3 V
+11 -4 V
+12 -3 V
+8 -4 V
+10 -4 V
+3 -3 V
+9 -4 V
+13 -5 V
+3 -4 V
+10 -5 V
+3 -4 V
+2 -5 V
+2 -5 V
+12 -6 V
+5 -6 V
+2 -6 V
+12 -6 V
+9 -7 V
+6 -7 V
+63 -8 V
+6 -9 V
+14 -9 V
+39 -10 V
+1 -12 V
+26 -12 V
+114 -14 V
+21 -17 V
+1 -19 V
+69 -24 V
+34 -31 V
+52 -43 V
+36 -12 V
+1.000 UL
+LT2
+LTb
+1481 3025 M
+gsave 0 setgray
+(min-conflicts) Rshow
+grestore
+LT2
+1529 3025 M
+255 0 V
+408 2946 M
+74 -4 V
+43 -49 V
+31 -4 V
+23 -22 V
+20 -2 V
+16 -27 V
+15 -3 V
+12 -14 V
+11 -3 V
+10 -18 V
+10 -2 V
+8 -9 V
+8 -2 V
+8 -13 V
+6 0 V
+7 -10 V
+6 -2 V
+6 -8 V
+5 -1 V
+5 -6 V
+5 -2 V
+5 -6 V
+5 -1 V
+4 -6 V
+4 -1 V
+4 -6 V
+4 -1 V
+4 -5 V
+3 -1 V
+4 -6 V
+3 -1 V
+4 -4 V
+3 -2 V
+3 -6 V
+3 0 V
+3 -4 V
+3 -2 V
+2 -4 V
+3 0 V
+3 -5 V
+2 0 V
+3 -5 V
+2 -1 V
+3 -3 V
+2 -1 V
+2 -5 V
+2 -1 V
+3 -2 V
+2 -1 V
+2 -3 V
+2 0 V
+2 -1 V
+2 -1 V
+2 -4 V
+2 -1 V
+2 -3 V
+2 -2 V
+1 -4 V
+2 0 V
+2 -4 V
+3 -2 V
+4 -2 V
+1 -2 V
+2 -3 V
+3 -5 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 0 V
+2 -1 V
+1 -3 V
+3 -1 V
+3 -2 V
+2 -2 V
+2 0 V
+1 -1 V
+1 -2 V
+1 -1 V
+2 -1 V
+3 -1 V
+1 -1 V
+2 0 V
+2 -2 V
+2 -2 V
+1 -1 V
+1 -1 V
+2 -2 V
+1 0 V
+2 -1 V
+2 -2 V
+2 -1 V
+4 -2 V
+1 -1 V
+1 0 V
+3 -2 V
+1 0 V
+0 -1 V
+3 -3 V
+2 -2 V
+5 -1 V
+2 -1 V
+1 -1 V
+stroke
+927 2583 M
+0 -1 V
+2 -1 V
+1 -1 V
+1 -1 V
+5 -1 V
+1 -1 V
+4 0 V
+2 -1 V
+2 -2 V
+2 -1 V
+0 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 -1 V
+0 -2 V
+3 -1 V
+1 -2 V
+2 -2 V
+1 -1 V
+1 -2 V
+3 -1 V
+6 -1 V
+1 -1 V
+0 -2 V
+2 -1 V
+3 -1 V
+1 -2 V
+1 -3 V
+3 -1 V
+3 -1 V
+2 -1 V
+0 -1 V
+1 -2 V
+2 -1 V
+1 -1 V
+1 -1 V
+3 -3 V
+1 -1 V
+3 -1 V
+2 -2 V
+0 -1 V
+3 -1 V
+0 -3 V
+2 -2 V
+2 -1 V
+1 -3 V
+1 -1 V
+7 -2 V
+1 -2 V
+9 -1 V
+6 -2 V
+0 -1 V
+1 -2 V
+1 -2 V
+5 -1 V
+1 -2 V
+1 -2 V
+0 -3 V
+3 -2 V
+3 -2 V
+1 -2 V
+1 -2 V
+5 -2 V
+7 -2 V
+2 -2 V
+4 -2 V
+1 -2 V
+1 -2 V
+3 -2 V
+0 -2 V
+2 -3 V
+10 -2 V
+3 -5 V
+2 -2 V
+3 -3 V
+2 -3 V
+1 -2 V
+7 -3 V
+0 -3 V
+1 -3 V
+5 -3 V
+1 -3 V
+8 -3 V
+7 -3 V
+6 -4 V
+8 -3 V
+8 -4 V
+2 -4 V
+6 -4 V
+5 -4 V
+5 -4 V
+8 -4 V
+4 -5 V
+1 -4 V
+7 -5 V
+10 -5 V
+9 -6 V
+8 -6 V
+7 -6 V
+2 -6 V
+3 -7 V
+stroke
+1226 2350 M
+5 -7 V
+2 -8 V
+6 -9 V
+4 -9 V
+4 -10 V
+0 -12 V
+47 -12 V
+8 -14 V
+75 -17 V
+199 -19 V
+9 -24 V
+64 -31 V
+84 -43 V
+52 -74 V
+1.000 UL
+LTb
+408 1816 M
+1472 0 V
+0 1472 V
+-1472 0 V
+0 -1472 V
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 3288 M
+1472 0 V
+1.000 UL
+LTb
+2001 3288 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 3043 M
+449 0 V
+975 0 R
+48 0 V
+1.000 UL
+LTb
+2001 3043 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 2797 M
+1472 0 V
+1.000 UL
+LTb
+2001 2797 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 2552 M
+1472 0 V
+1.000 UL
+LTb
+2001 2552 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 2307 M
+1472 0 V
+1.000 UL
+LTb
+2001 2307 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 2061 M
+1472 0 V
+1.000 UL
+LTb
+2001 2061 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 1816 M
+1472 0 V
+1.000 UL
+LTb
+2001 1816 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+3473 1816 M
+0 1472 V
+1.000 UL
+LTb
+3473 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+3228 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+3228 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2982 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2982 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2737 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2737 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2492 1816 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2492 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2246 1816 M
+0 1472 V
+1.000 UL
+LTb
+2246 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 1816 M
+0 1472 V
+1.000 UL
+LTb
+2001 1816 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1489 R
+gsave 0 setgray
+() Cshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTb
+2001 1816 M
+1472 0 V
+0 1472 V
+-1472 0 V
+0 -1472 V
+LTb
+2737 3408 M
+gsave 0 setgray
+(hybrid=8) Cshow
+grestore
+1.000 UP
+1.000 UL
+LT0
+LTb
+3074 3185 M
+gsave 0 setgray
+(max-conflicts) Rshow
+grestore
+LT0
+3122 3185 M
+255 0 V
+2001 3048 M
+74 -58 V
+43 -50 V
+31 -21 V
+23 -17 V
+20 -24 V
+16 -24 V
+15 -13 V
+12 -9 V
+11 -9 V
+10 -14 V
+10 -10 V
+8 -11 V
+8 -7 V
+8 -11 V
+6 -4 V
+7 -9 V
+6 -5 V
+6 -7 V
+5 -3 V
+5 -5 V
+5 -5 V
+5 -5 V
+5 -5 V
+4 -4 V
+4 -3 V
+4 -5 V
+4 -2 V
+4 -4 V
+3 -11 V
+4 -8 V
+3 -3 V
+4 -6 V
+3 -2 V
+3 -4 V
+3 -3 V
+3 -5 V
+3 -1 V
+2 -4 V
+3 -4 V
+3 -5 V
+2 -3 V
+3 -5 V
+2 -2 V
+3 -2 V
+2 -1 V
+2 -3 V
+2 -2 V
+3 -1 V
+2 -3 V
+2 -1 V
+2 -1 V
+2 -4 V
+2 0 V
+2 -5 V
+2 -1 V
+2 -1 V
+2 -1 V
+1 -1 V
+2 -3 V
+2 -1 V
+2 -4 V
+1 -2 V
+2 0 V
+2 -3 V
+1 -1 V
+2 0 V
+2 -2 V
+1 -1 V
+2 -4 V
+1 -1 V
+2 -2 V
+1 -1 V
+2 -3 V
+1 -1 V
+3 -1 V
+1 -2 V
+2 -2 V
+1 -1 V
+1 -4 V
+3 -2 V
+4 -1 V
+3 -4 V
+1 -1 V
+4 -2 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+3 -3 V
+2 -1 V
+2 -1 V
+1 -1 V
+2 -2 V
+1 -3 V
+1 -2 V
+1 -2 V
+1 -1 V
+2 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+2 -2 V
+stroke
+2511 2535 M
+5 -3 V
+4 -2 V
+0 -3 V
+4 -1 V
+1 -6 V
+1 -2 V
+1 -1 V
+1 -1 V
+0 -2 V
+1 -3 V
+4 -3 V
+2 -2 V
+1 -2 V
+6 -1 V
+0 -4 V
+2 -3 V
+1 -4 V
+1 -2 V
+1 -2 V
+2 -2 V
+5 -2 V
+12 -2 V
+0 -2 V
+4 -2 V
+3 -4 V
+0 -2 V
+2 -3 V
+9 -2 V
+10 -2 V
+0 -3 V
+2 -2 V
+5 -3 V
+4 -3 V
+3 -2 V
+9 -3 V
+1 -3 V
+24 -3 V
+5 -3 V
+14 -3 V
+2 -3 V
+2 -3 V
+16 -4 V
+1 -3 V
+15 -4 V
+13 -4 V
+0 -4 V
+10 -4 V
+1 -4 V
+3 -4 V
+11 -5 V
+15 -4 V
+4 -5 V
+6 -5 V
+5 -6 V
+2 -6 V
+3 -6 V
+5 -6 V
+2 -7 V
+11 -7 V
+12 -8 V
+12 -9 V
+20 -9 V
+27 -10 V
+42 -12 V
+90 -12 V
+4 -14 V
+10 -17 V
+10 -19 V
+2 -24 V
+35 -31 V
+23 -43 V
+99 -74 V
+1.000 UL
+LT1
+LTb
+3074 3105 M
+gsave 0 setgray
+(random) Rshow
+grestore
+LT1
+3122 3105 M
+255 0 V
+2001 2950 M
+74 -26 V
+43 -58 V
+31 -11 V
+23 -19 V
+20 -14 V
+16 -26 V
+15 -6 V
+12 -12 V
+11 -7 V
+10 -17 V
+10 -6 V
+8 -9 V
+8 -7 V
+8 -9 V
+6 -5 V
+7 -10 V
+6 -4 V
+6 -7 V
+5 -6 V
+5 -8 V
+5 -3 V
+5 -10 V
+5 -2 V
+4 -6 V
+4 -1 V
+4 -7 V
+4 -5 V
+4 -3 V
+3 -4 V
+4 -7 V
+3 -1 V
+4 -4 V
+3 -3 V
+3 -4 V
+3 -3 V
+3 -4 V
+3 -3 V
+2 -3 V
+3 -4 V
+3 -4 V
+5 -4 V
+2 -1 V
+3 -3 V
+2 -2 V
+2 -5 V
+2 -1 V
+3 -4 V
+2 -5 V
+2 -3 V
+2 -3 V
+2 -4 V
+2 -3 V
+2 -6 V
+4 -4 V
+2 -1 V
+1 -3 V
+2 -2 V
+2 -1 V
+2 -3 V
+1 -4 V
+2 -2 V
+5 -5 V
+2 -1 V
+1 -5 V
+2 -1 V
+3 -5 V
+1 -4 V
+2 -1 V
+1 -2 V
+4 -2 V
+2 -3 V
+2 -5 V
+2 -1 V
+1 -4 V
+5 -1 V
+9 -2 V
+1 -2 V
+1 -2 V
+6 -2 V
+1 -2 V
+3 -2 V
+1 -2 V
+4 -2 V
+4 -4 V
+5 -2 V
+3 -2 V
+4 -2 V
+6 -3 V
+3 -2 V
+1 -2 V
+7 -3 V
+4 -5 V
+1 -3 V
+1 -2 V
+0 -3 V
+13 -3 V
+1 -3 V
+2 -3 V
+13 -3 V
+0 -3 V
+10 -3 V
+6 -4 V
+stroke
+2587 2427 M
+1 -3 V
+6 -4 V
+9 -4 V
+9 -4 V
+3 -4 V
+1 -4 V
+3 -4 V
+18 -9 V
+11 -5 V
+1 -5 V
+1 -6 V
+3 -6 V
+6 -6 V
+27 -6 V
+15 -7 V
+2 -7 V
+9 -8 V
+10 -9 V
+23 -9 V
+8 -10 V
+2 -12 V
+1 -12 V
+47 -14 V
+13 -17 V
+27 -19 V
+1 -24 V
+50 -31 V
+38 -43 V
+6 -74 V
+1.000 UL
+LT2
+LTb
+3074 3025 M
+gsave 0 setgray
+(min-conflicts) Rshow
+grestore
+LT2
+3122 3025 M
+255 0 V
+2001 2828 M
+74 -3 V
+43 -58 V
+31 -3 V
+23 -21 V
+20 -2 V
+16 -28 V
+15 -2 V
+12 -16 V
+11 -1 V
+10 -13 V
+10 -2 V
+8 -9 V
+8 -3 V
+8 -13 V
+6 0 V
+7 -7 V
+6 -1 V
+6 -10 V
+10 -6 V
+5 -2 V
+5 -6 V
+9 -5 V
+4 -2 V
+4 -5 V
+4 0 V
+4 -5 V
+7 -6 V
+3 -2 V
+4 -7 V
+6 -4 V
+3 0 V
+3 -3 V
+3 -1 V
+2 -11 V
+6 -3 V
+2 -2 V
+3 -4 V
+2 -1 V
+3 -6 V
+4 -3 V
+2 -1 V
+7 -1 V
+4 -7 V
+4 -1 V
+2 -1 V
+2 -3 V
+3 -3 V
+7 -3 V
+2 -1 V
+5 -1 V
+6 -3 V
+6 -3 V
+7 -1 V
+4 -2 V
+2 -1 V
+3 -4 V
+7 -4 V
+2 -1 V
+1 -2 V
+1 -3 V
+4 -2 V
+7 -1 V
+3 -2 V
+5 -3 V
+2 -2 V
+1 -2 V
+8 -4 V
+1 -2 V
+10 -2 V
+2 -2 V
+5 -2 V
+4 -2 V
+8 -2 V
+1 -2 V
+3 -2 V
+2 -2 V
+4 -3 V
+1 -2 V
+4 -2 V
+2 -3 V
+4 -2 V
+0 -3 V
+10 -3 V
+1 -2 V
+4 -3 V
+5 -3 V
+9 -3 V
+1 -3 V
+2 -3 V
+1 -3 V
+17 -3 V
+6 -7 V
+1 -4 V
+1 -4 V
+3 -4 V
+3 -4 V
+8 -4 V
+5 -4 V
+3 -5 V
+2 -4 V
+14 -5 V
+7 -5 V
+stroke
+2672 2381 M
+1 -6 V
+7 -6 V
+4 -6 V
+2 -6 V
+5 -7 V
+0 -7 V
+2 -8 V
+4 -9 V
+3 -9 V
+12 -10 V
+0 -12 V
+5 -12 V
+65 -14 V
+12 -17 V
+34 -19 V
+23 -24 V
+58 -31 V
+57 -43 V
+250 -74 V
+1.000 UL
+LTb
+2001 1816 M
+1472 0 V
+0 1472 V
+-1472 0 V
+0 -1472 V
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 1712 M
+1472 0 V
+1.000 UL
+LTb
+408 1712 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(1) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 1467 M
+449 0 V
+975 0 R
+48 0 V
+1.000 UL
+LTb
+408 1467 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(0.1) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 1221 M
+1472 0 V
+1.000 UL
+LTb
+408 1221 M
+63 0 V
+1409 0 R
+-63 0 V
+-1457 0 R
+gsave 0 setgray
+(0.01) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 976 M
+1472 0 V
+1.000 UL
+LTb
+408 976 M
+63 0 V
+1409 0 R
+-63 0 V
+360 976 M
+gsave 0 setgray
+(1e-3) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 731 M
+1472 0 V
+1.000 UL
+LTb
+408 731 M
+63 0 V
+1409 0 R
+-63 0 V
+360 731 M
+gsave 0 setgray
+(1e-4) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 485 M
+1472 0 V
+1.000 UL
+LTb
+408 485 M
+63 0 V
+1409 0 R
+-63 0 V
+360 485 M
+gsave 0 setgray
+(1e-5) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 240 M
+1472 0 V
+1.000 UL
+LTb
+408 240 M
+63 0 V
+1409 0 R
+-63 0 V
+360 240 M
+gsave 0 setgray
+(1e-6) Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1880 240 M
+0 1472 V
+1.000 UL
+LTb
+1880 240 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1457 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+6) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1635 240 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1635 240 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1457 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+5) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1389 240 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1389 240 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1457 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+4) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+1144 240 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+1144 240 M
+0 63 V
+0 1409 R
+0 -63 V
+0 -1457 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 1000) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+899 240 M
+0 1169 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+899 240 M
+0 63 V
+0 1409 R
+0 -63 V
+899 192 M
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 100) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+653 240 M
+0 1472 V
+1.000 UL
+LTb
+653 240 M
+0 63 V
+0 1409 R
+0 -63 V
+653 192 M
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 10) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+408 240 M
+0 1472 V
+1.000 UL
+LTb
+408 240 M
+0 63 V
+0 1409 R
+0 -63 V
+408 192 M
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 1) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTb
+408 240 M
+1472 0 V
+0 1472 V
+-1472 0 V
+408 240 L
+LTb
+80 976 M
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(min-dom/wdeg) Cshow
+grestore
+grestore
+1.000 UP
+1.000 UL
+LT0
+LTb
+1481 1609 M
+gsave 0 setgray
+(max-conflicts) Rshow
+grestore
+LT0
+1529 1609 M
+255 0 V
+408 1607 M
+74 -44 V
+43 -32 V
+31 -20 V
+23 -16 V
+20 -13 V
+16 -15 V
+15 -12 V
+12 -12 V
+11 -9 V
+10 -11 V
+10 -10 V
+8 -9 V
+8 -9 V
+8 -8 V
+6 -7 V
+7 -8 V
+6 -7 V
+6 -7 V
+5 -6 V
+5 -7 V
+5 -6 V
+5 -5 V
+5 -6 V
+4 -6 V
+4 -6 V
+4 -7 V
+4 -4 V
+4 -5 V
+3 -6 V
+4 -5 V
+3 -4 V
+4 -5 V
+3 -3 V
+3 -4 V
+3 -5 V
+3 -4 V
+3 -4 V
+2 -4 V
+3 -3 V
+3 -3 V
+2 -3 V
+3 -5 V
+2 -3 V
+3 -2 V
+2 -1 V
+2 -3 V
+2 -4 V
+3 -2 V
+2 -2 V
+2 -3 V
+2 -3 V
+2 -2 V
+2 -3 V
+2 -1 V
+2 -3 V
+2 -3 V
+2 -3 V
+1 -4 V
+2 -2 V
+2 -3 V
+2 -2 V
+1 -2 V
+2 -3 V
+2 -2 V
+1 -1 V
+2 -2 V
+2 -2 V
+1 -1 V
+2 -3 V
+1 -3 V
+2 -2 V
+1 -3 V
+2 -2 V
+1 -2 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -2 V
+1 -1 V
+1 -3 V
+2 -2 V
+1 -1 V
+1 -2 V
+1 -2 V
+2 -1 V
+1 0 V
+1 -2 V
+1 0 V
+1 -2 V
+2 0 V
+1 -2 V
+1 -1 V
+1 -1 V
+3 -1 V
+2 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+2 -1 V
+1 -1 V
+2 -2 V
+1 -2 V
+stroke
+908 1129 M
+1 -2 V
+1 -2 V
+1 -3 V
+1 0 V
+2 -3 V
+0 -2 V
+3 -1 V
+2 -1 V
+2 -3 V
+1 -1 V
+1 -2 V
+1 -2 V
+1 -1 V
+1 -3 V
+1 -1 V
+0 -1 V
+2 -1 V
+2 -1 V
+0 -2 V
+1 -1 V
+1 -1 V
+2 -1 V
+0 -4 V
+2 -1 V
+1 -1 V
+0 -1 V
+1 -1 V
+1 -1 V
+0 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+0 -2 V
+2 -1 V
+0 -1 V
+1 -3 V
+1 -1 V
+2 -1 V
+3 -2 V
+1 -1 V
+1 -1 V
+1 -2 V
+0 -1 V
+2 -1 V
+1 -2 V
+2 -1 V
+0 -2 V
+5 -3 V
+2 -1 V
+2 -2 V
+1 -1 V
+3 -2 V
+0 -3 V
+2 -2 V
+1 -1 V
+4 -2 V
+1 -2 V
+2 -1 V
+2 -2 V
+0 -2 V
+1 -2 V
+1 -2 V
+1 -1 V
+0 -2 V
+3 -2 V
+1 -4 V
+1 -2 V
+0 -2 V
+2 -5 V
+0 -2 V
+1 -5 V
+2 -2 V
+0 -3 V
+5 -2 V
+0 -3 V
+1 -2 V
+3 -3 V
+0 -3 V
+2 -3 V
+1 -2 V
+7 -3 V
+5 -4 V
+2 -3 V
+3 -3 V
+1 -3 V
+2 -4 V
+3 -4 V
+2 -3 V
+10 -8 V
+8 -4 V
+1 -5 V
+0 -4 V
+5 -5 V
+0 -5 V
+12 -5 V
+6 -6 V
+20 -5 V
+4 -6 V
+12 -7 V
+9 -7 V
+3 -7 V
+29 -8 V
+14 -9 V
+16 -9 V
+stroke
+1184 855 M
+2 -10 V
+5 -11 V
+15 -13 V
+26 -14 V
+37 -16 V
+7 -20 V
+10 -24 V
+297 -30 V
+50 -43 V
+114 -74 V
+1.000 UL
+LT1
+LTb
+1481 1529 M
+gsave 0 setgray
+(random) Rshow
+grestore
+LT1
+1529 1529 M
+255 0 V
+408 1551 M
+74 -29 V
+43 -28 V
+31 -15 V
+23 -14 V
+20 -11 V
+16 -15 V
+15 -9 V
+12 -9 V
+11 -8 V
+10 -11 V
+10 -6 V
+8 -7 V
+8 -6 V
+8 -8 V
+6 -6 V
+7 -6 V
+6 -5 V
+6 -5 V
+5 -5 V
+5 -6 V
+5 -5 V
+5 -5 V
+5 -4 V
+4 -3 V
+4 -4 V
+4 -4 V
+4 -4 V
+4 -3 V
+3 -3 V
+4 -4 V
+3 -4 V
+4 -3 V
+3 -3 V
+3 -4 V
+3 -3 V
+3 -2 V
+3 -2 V
+2 -3 V
+3 -1 V
+3 -3 V
+2 -4 V
+3 -2 V
+2 -2 V
+3 -3 V
+2 -2 V
+2 -2 V
+2 -2 V
+3 -4 V
+2 -4 V
+2 -2 V
+2 -2 V
+2 -3 V
+2 -3 V
+2 -1 V
+2 -2 V
+2 -3 V
+2 -1 V
+1 -2 V
+2 -1 V
+2 -2 V
+2 -3 V
+1 -1 V
+2 -3 V
+2 -3 V
+1 -1 V
+2 -1 V
+2 0 V
+1 -1 V
+2 -4 V
+1 -1 V
+2 -2 V
+1 -1 V
+2 -3 V
+1 -1 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -2 V
+1 -1 V
+1 -1 V
+2 -1 V
+1 -1 V
+1 -3 V
+1 -2 V
+2 -1 V
+1 -3 V
+1 0 V
+1 -1 V
+1 0 V
+2 -1 V
+1 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+2 -1 V
+1 -2 V
+1 -2 V
+1 -1 V
+1 -2 V
+1 -1 V
+stroke
+902 1166 M
+1 -2 V
+1 0 V
+1 -1 V
+1 -2 V
+2 -1 V
+1 -1 V
+1 -1 V
+1 0 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 0 V
+1 -2 V
+1 -1 V
+1 0 V
+1 -2 V
+1 -2 V
+1 -2 V
+1 -2 V
+0 -2 V
+1 -2 V
+1 -2 V
+1 -1 V
+2 -3 V
+1 -2 V
+1 -1 V
+2 -1 V
+0 -1 V
+1 -3 V
+1 -1 V
+2 -1 V
+0 -2 V
+3 -1 V
+1 -2 V
+1 -1 V
+2 -1 V
+1 -2 V
+2 -2 V
+1 -1 V
+1 -2 V
+0 -1 V
+2 -1 V
+1 -1 V
+1 -1 V
+2 -2 V
+1 -1 V
+2 -1 V
+0 -1 V
+1 -1 V
+1 -1 V
+2 -1 V
+0 -1 V
+1 -1 V
+1 -2 V
+0 -1 V
+3 -1 V
+3 -1 V
+0 -2 V
+1 -1 V
+0 -3 V
+1 -2 V
+1 -1 V
+2 -3 V
+0 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+0 -1 V
+2 -2 V
+1 -1 V
+2 -2 V
+1 -2 V
+3 -2 V
+0 -1 V
+1 -2 V
+0 -1 V
+1 -2 V
+1 -1 V
+0 -2 V
+1 -2 V
+2 -1 V
+1 -2 V
+2 -3 V
+2 -2 V
+0 -2 V
+2 -2 V
+1 -1 V
+3 -2 V
+2 -2 V
+3 -2 V
+9 -2 V
+1 -2 V
+4 -2 V
+0 -2 V
+1 -2 V
+2 -2 V
+2 -3 V
+1 -2 V
+3 -2 V
+1 -2 V
+1 -3 V
+1 -2 V
+5 -3 V
+2 -2 V
+stroke
+1040 1003 M
+5 -3 V
+5 -3 V
+1 -2 V
+1 -3 V
+1 -3 V
+1 -3 V
+5 -3 V
+16 -3 V
+9 -4 V
+8 -3 V
+2 -4 V
+0 -3 V
+3 -4 V
+8 -4 V
+3 -4 V
+5 -4 V
+0 -4 V
+2 -5 V
+9 -5 V
+1 -5 V
+8 -5 V
+0 -5 V
+9 -6 V
+1 -6 V
+2 -7 V
+24 -6 V
+17 -8 V
+6 -8 V
+35 -8 V
+3 -10 V
+7 -10 V
+36 -11 V
+6 -12 V
+45 -15 V
+58 -16 V
+3 -20 V
+114 -23 V
+38 -31 V
+13 -43 V
+2 -74 V
+1.000 UL
+LT2
+LTb
+1481 1449 M
+gsave 0 setgray
+(min-conflicts) Rshow
+grestore
+LT2
+1529 1449 M
+255 0 V
+408 1446 M
+74 -2 V
+43 -32 V
+31 -2 V
+23 -12 V
+20 -3 V
+16 -17 V
+15 -2 V
+12 -7 V
+11 -3 V
+10 -6 V
+10 -1 V
+8 -5 V
+8 -4 V
+8 -4 V
+6 -3 V
+7 -2 V
+6 -4 V
+6 -2 V
+5 -3 V
+5 -4 V
+5 -3 V
+5 -2 V
+5 -2 V
+4 -5 V
+4 -1 V
+4 -3 V
+4 -3 V
+4 -3 V
+3 -1 V
+4 -3 V
+3 -3 V
+4 -2 V
+3 -1 V
+3 -2 V
+3 -2 V
+3 -1 V
+3 -3 V
+2 -3 V
+3 -2 V
+3 -2 V
+2 -1 V
+3 -2 V
+2 -2 V
+3 -1 V
+2 -2 V
+2 -2 V
+2 -2 V
+3 -1 V
+2 -1 V
+2 -1 V
+2 -1 V
+2 -1 V
+2 -3 V
+2 -1 V
+2 0 V
+2 -1 V
+2 -4 V
+1 -2 V
+2 -2 V
+2 -2 V
+2 0 V
+1 -3 V
+2 -1 V
+2 -1 V
+1 -2 V
+2 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 -1 V
+2 -1 V
+1 0 V
+2 -2 V
+1 -2 V
+1 -1 V
+2 0 V
+1 -1 V
+2 -1 V
+1 -1 V
+1 -2 V
+2 -2 V
+1 0 V
+1 -3 V
+1 -1 V
+3 -1 V
+2 -3 V
+1 -1 V
+2 -1 V
+2 -1 V
+1 -3 V
+1 -1 V
+2 0 V
+2 -1 V
+1 -1 V
+1 -1 V
+2 -2 V
+2 -1 V
+2 0 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 0 V
+stroke
+909 1200 M
+1 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+5 0 V
+2 -1 V
+1 -2 V
+1 -2 V
+1 0 V
+1 -1 V
+1 0 V
+1 -1 V
+0 -1 V
+1 0 V
+1 -2 V
+1 -1 V
+1 -1 V
+1 -2 V
+1 0 V
+1 -1 V
+1 -1 V
+0 -2 V
+1 -1 V
+4 -1 V
+0 -1 V
+1 -1 V
+1 -1 V
+1 -2 V
+1 -1 V
+1 0 V
+3 -1 V
+1 -1 V
+0 -1 V
+1 -1 V
+1 -2 V
+0 -1 V
+2 0 V
+0 -3 V
+3 -1 V
+1 -2 V
+1 -3 V
+0 -1 V
+2 -3 V
+2 -1 V
+1 -1 V
+1 -1 V
+1 -3 V
+1 -1 V
+0 -1 V
+2 -1 V
+0 -1 V
+2 -1 V
+3 -1 V
+1 -1 V
+1 -1 V
+2 -2 V
+1 -2 V
+1 -1 V
+2 -1 V
+1 -2 V
+1 -2 V
+0 -2 V
+1 -1 V
+2 -1 V
+5 -1 V
+0 -2 V
+1 -1 V
+1 -1 V
+1 -1 V
+1 -1 V
+2 -2 V
+3 -1 V
+2 -1 V
+1 -3 V
+3 -1 V
+4 -2 V
+3 -1 V
+4 -3 V
+1 -3 V
+3 -1 V
+0 -2 V
+1 -1 V
+2 -2 V
+1 -2 V
+3 -1 V
+5 -2 V
+3 -1 V
+1 -2 V
+3 -2 V
+1 -2 V
+1 -1 V
+5 -2 V
+4 -2 V
+1 -2 V
+6 -2 V
+2 -2 V
+0 -4 V
+1 -2 V
+1 -4 V
+1 -2 V
+1 -2 V
+2 -2 V
+5 -3 V
+stroke
+1071 1047 M
+2 -2 V
+1 -2 V
+0 -3 V
+2 -2 V
+0 -3 V
+1 -5 V
+0 -3 V
+1 -3 V
+8 -3 V
+1 -6 V
+2 -3 V
+0 -3 V
+1 -4 V
+1 -3 V
+0 -4 V
+1 -4 V
+4 -3 V
+1 -4 V
+5 -5 V
+0 -4 V
+6 -5 V
+3 -4 V
+12 -5 V
+2 -5 V
+3 -6 V
+2 -6 V
+9 -6 V
+1 -6 V
+3 -7 V
+1 -7 V
+2 -8 V
+4 -9 V
+3 -9 V
+5 -10 V
+1 -11 V
+8 -13 V
+5 -14 V
+6 -17 V
+10 -19 V
+6 -24 V
+25 -31 V
+47 -43 V
+22 -74 V
+1.000 UL
+LTb
+408 240 M
+1472 0 V
+0 1472 V
+-1472 0 V
+408 240 L
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 1711 M
+1471 0 V
+1.000 UL
+LTb
+2001 1711 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 1466 M
+448 0 V
+975 0 R
+48 0 V
+1.000 UL
+LTb
+2001 1466 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 1221 M
+1471 0 V
+1.000 UL
+LTb
+2001 1221 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 976 M
+1471 0 V
+1.000 UL
+LTb
+2001 976 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 730 M
+1471 0 V
+1.000 UL
+LTb
+2001 730 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 485 M
+1471 0 V
+1.000 UL
+LTb
+2001 485 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 240 M
+1471 0 V
+1.000 UL
+LTb
+2001 240 M
+63 0 V
+1408 0 R
+-63 0 V
+-1456 0 R
+gsave 0 setgray
+() Rshow
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+3472 240 M
+0 1471 V
+1.000 UL
+LTb
+3472 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+6) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+3227 240 M
+0 1168 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+3227 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+5) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2982 240 M
+0 1168 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2982 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+(1e+4) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2737 240 M
+0 1168 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2737 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 1000) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2491 240 M
+0 1168 V
+0 240 R
+0 63 V
+1.000 UL
+LTb
+2491 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 100) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2246 240 M
+0 1471 V
+1.000 UL
+LTb
+2246 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 10) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTa
+2001 240 M
+0 1471 V
+1.000 UL
+LTb
+2001 240 M
+0 63 V
+0 1408 R
+0 -63 V
+0 -1456 R
+gsave 0 setgray
+currentpoint gsave translate 90 rotate 0 0 M
+( 1) Rshow
+grestore
+grestore
+1.000 UL
+LTb
+1.000 UL
+LTb
+2001 240 M
+1471 0 V
+0 1471 V
+-1471 0 V
+0 -1471 V
+1.000 UP
+1.000 UL
+LT0
+LTb
+3073 1608 M
+gsave 0 setgray
+(max-conflicts) Rshow
+grestore
+LT0
+3121 1608 M
+255 0 V
+2001 1402 M
+74 -61 V
+43 -50 V
+31 -16 V
+23 -7 V
+20 -71 V
+16 -44 V
+14 -15 V
+13 -10 V
+11 -8 V
+10 -10 V
+10 -15 V
+8 -12 V
+8 -7 V
+7 -11 V
+7 -5 V
+7 -11 V
+6 -2 V
+6 -7 V
+5 -3 V
+5 -4 V
+5 -2 V
+5 -3 V
+4 -1 V
+5 -2 V
+4 -2 V
+4 -3 V
+4 -1 V
+4 0 V
+3 -61 V
+4 -19 V
+3 -3 V
+3 -10 V
+3 -1 V
+4 -2 V
+3 -2 V
+2 -3 V
+6 -2 V
+5 -2 V
+8 -2 V
+2 -4 V
+5 -2 V
+4 -2 V
+5 -2 V
+2 -2 V
+4 -3 V
+7 -2 V
+7 -2 V
+12 -3 V
+1 -7 V
+2 -2 V
+4 -3 V
+9 -11 V
+12 -3 V
+1 -3 V
+6 -4 V
+14 -3 V
+12 -40 V
+1 -21 V
+30 -43 V
+1 -10 V
+27 -10 V
+104 -11 V
+2 -12 V
+1 -15 V
+0 -16 V
+0 -19 V
+1 -55 V
+4 -43 V
+1.000 UL
+LT1
+LTb
+3073 1528 M
+gsave 0 setgray
+(random) Rshow
+grestore
+LT1
+3121 1528 M
+255 0 V
+2001 1223 M
+74 -27 V
+43 -92 V
+31 -12 V
+23 -18 V
+20 -45 V
+16 -33 V
+14 -5 V
+13 -11 V
+11 -11 V
+10 -16 V
+10 -12 V
+8 -13 V
+8 -5 V
+7 -17 V
+7 -2 V
+7 -18 V
+12 -3 V
+5 -32 V
+5 -15 V
+5 -12 V
+5 -10 V
+4 -5 V
+5 -22 V
+12 -7 V
+4 -6 V
+3 -34 V
+4 -21 V
+6 -12 V
+7 -15 V
+31 -16 V
+38 -19 V
+4 -24 V
+25 -31 V
+35 -117 V
+1.000 UL
+LT2
+LTb
+3073 1448 M
+gsave 0 setgray
+(min-conflicts) Rshow
+grestore
+LT2
+3121 1448 M
+255 0 V
+2001 992 M
+74 -29 V
+43 -127 V
+31 -12 V
+23 -37 V
+20 -13 V
+16 -24 V
+27 -20 V
+11 -11 V
+10 -27 V
+18 -59 V
+15 -31 V
+14 -117 V
+1.000 UL
+LTb
+2001 240 M
+1471 0 V
+0 1471 V
+-1471 0 V
+0 -1471 V
+1.000 UP
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: sans-serif
+%%Pages: 1

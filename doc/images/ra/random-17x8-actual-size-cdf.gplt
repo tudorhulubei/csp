@@ -1,0 +1,17 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 11
+set logscale x
+set logscale y
+set size 0.81, 0.7
+set size ratio -1
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8, "1e+9" 1e+9)
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+
+set xlabel 'Effort (number of nodes)'
+set ylabel 'Survival Function'
+plot [:1e+7][0.00008:1.2]\
+    '~/Experiments/random/17x8/heatmaps/random/0.840000-0.093750/actual-size-cdf.txt' title 'random; D=0.84, T=0.093750' with linespoints lt 7 lw 3,\
+    '~/Experiments/random/17x8/heatmaps/random/0.840000-0.250000/actual-size-cdf.txt' title 'random; D=0.84, T=0.250000' with lines lt 1 lw 3,\
+    '~/Experiments/random/17x8/heatmaps/min-domwdeg/0.840000-0.093750/actual-size-cdf.txt' title 'min-dom/wdeg; D=0.84, T=0.093750' with lines lt 2 lw 3,\
+    '~/Experiments/random/17x8/heatmaps/min-domwdeg/0.840000-0.250000/actual-size-cdf.txt' title 'min-dom/wdeg; D=0.84, T=0.250000' with lines lt 3 lw 3

@@ -1,0 +1,24 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set title ""
+#set logscale x
+#set logscale y
+set xlabel 'Number of Mistakes'
+set ylabel 'PDF'
+
+# The spaces in front of 0.9 are for proper alignment in the thesis with the plot underneath.
+set ytics ("0" 0, "0.1" 0.1, "0.2" 0.2, "0.3" 0.3, "0.4" 0.4, "0.5" 0.5, "0.6" 0.6, "0.7" 0.7, "0.8" 0.8, "  0.9" 0.9, "1" 1)
+
+plot [][0:1]\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domain/mistakes-pdf.txt' title 'min-domain + max-conflicts' with lines,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/brelaz/mistakes-pdf.txt' title 'brelaz + max-conflicts' with lines,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domdeg/mistakes-pdf.txt' title 'min-dom/ddeg + max-conflicts' with lines,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + max-conflicts' with lines,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domain/mistakes-pdf.txt' title 'min-domain + random' with linespoints,\
+    '~/Experiments/qwh/10/heavy-tails/random/brelaz/mistakes-pdf.txt' title 'brelaz + random' with linespoints,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domdeg/mistakes-pdf.txt' title 'min-dom/ddeg + random' with linespoints,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + random' with linespoints,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/mistakes-pdf.txt' title 'min-domain + min-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/brelaz/mistakes-pdf.txt' title 'brelaz + min-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domdeg/mistakes-pdf.txt' title 'min-dom/ddeg + min-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg + min-conflicts' with lines lw 3

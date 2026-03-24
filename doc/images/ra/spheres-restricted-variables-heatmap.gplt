@@ -1,0 +1,50 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook" 9
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set size 1, 0.7
+set multiplot
+set size 0.57, 0.45
+set logscale cb
+
+
+set xtics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70)
+set ytics ("0" 0, "50" 50, "100" 100, "150" 150, "200" 200)
+
+unset colorbox
+set ylabel "Uninstantiated variables\n"
+set title "max-ddeg"
+set origin 0, 0.3
+splot [][220:0]\
+    'spheres/restricted/max-degree/variables-heatmap.txt' notitle with pm3d
+
+set xtics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70)
+set ytics ("" 0, "" 50, "" 100, "" 150, "" 200)
+set colorbox
+set title "brelaz"
+set origin 0.44, 0.3
+unset ylabel
+splot [][220:0]\
+    'spheres/restricted/brelaz/variables-heatmap.txt' notitle with pm3d
+
+set xlabel "Actual refutation variables"
+
+set xtics ("0" 0, "10" 10, "20" 20, "30" 30, "40" 40, "50" 50, "60" 60, "70" 70)
+set ytics ("0" 0, "50" 50, "100" 100, "150" 150, "200" 200)
+unset colorbox
+set title "min-dom/ddeg"
+set origin 0, -0.03
+set ylabel "Uninstantiated variables\n"
+splot [][220:0]\
+    'spheres/restricted/min-domdeg/variables-heatmap.txt' notitle with pm3d
+
+set xtics ("0" 0, "10" 10, "20" 20, "30" 30, "40" 40, "50" 50, "60" 60, "70" 70)
+set ytics ("" 0, "" 50, "" 100, "" 150, "" 200)
+unset colorbox
+set title "min-dom/wdeg"
+set origin 0.44, -0.03
+unset ylabel
+splot [][220:0]\
+    'spheres/restricted/min-domwdeg/variables-heatmap.txt' notitle with pm3d

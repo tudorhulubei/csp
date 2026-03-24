@@ -1,0 +1,37 @@
+-*-outline-*-
+
+
+*				The CSP Library
+*				===============
+
+** Requirements
+   ------------
+
+*** A Unix system, preferably Linux, or Windows.  Linux is the only
+    Unix system on which the library has been extensively tested.
+
+*** A recent version of the GNU C++ Compiler, i.e. >= 3.2.
+    See ftp://ftp.gnu.org/pub/gnu/gcc.
+
+** Contents
+   --------
+
+*** doc/
+	The CSP Library documentation in various formats (texinfo,
+	info, ps, pdf, html).
+
+*** src/
+	The C++ header files making up the CSP Library.
+
+*** examples/
+	The source of some examples using the CSP Library.  Run `make
+	tests' to execute all the tests (this will take a very long
+	time), or look in the Makefile.am file to see the name of all
+	the individual test targets that you can run separately.  To
+	view the options available to each example program run it with
+	the --help flag.
+
+** Bugs
+   ----
+
+*** Please report bugs and suggestions to tudor@hulubei.net.

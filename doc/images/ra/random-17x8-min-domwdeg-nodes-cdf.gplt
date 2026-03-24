@@ -1,0 +1,23 @@
+set grid
+set size 1, 0.9
+set size ratio -1
+set terminal postscript eps color landscape "Century Schoolbook"
+#set title "Cumulative Distribution Function\n(backtracking + random variable ordering)"
+set logscale x
+set logscale y
+set xlabel "Number of Nodes"
+set ylabel "Survival Function"
+set xtics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8, "1e+9" 1e+9)
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, 0.01, 0.1, 1)
+plot [1:1e+9][1e-6:1]\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.015625/actual-size-cdf.txt' title 'D=0.84, T=0.015625' with lines lw 6,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.031250/actual-size-cdf.txt' title 'D=0.84, T=0.031250' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.046875/actual-size-cdf.txt' title 'D=0.84, T=0.046875' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.062500/actual-size-cdf.txt' title 'D=0.84, T=0.062500' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.078125/actual-size-cdf.txt' title 'D=0.84, T=0.078125' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.093750/actual-size-cdf.txt' title 'D=0.84, T=0.093750' with lines lw 6,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.109375/actual-size-cdf.txt' title 'D=0.84, T=0.109375' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.187500/actual-size-cdf.txt' title 'D=0.84, T=0.187500' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.203125/actual-size-cdf.txt' title 'D=0.84, T=0.203125' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.234375/actual-size-cdf.txt' title 'D=0.84, T=0.234375' with lines lw 2,\
+    'random/17x8/heavy-tails/min-domwdeg/0.840000-0.250000/actual-size-cdf.txt' title 'D=0.84, T=0.250000' with lines lw 6

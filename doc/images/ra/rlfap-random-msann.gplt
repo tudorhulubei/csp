@@ -1,0 +1,6 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+#set xtics rotate
+set ytics (1, 10, 100, 1000, "10000" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set logscale y
+plot [0:1200][1:1e+7] 'rlfap/refutation-analysis/unrestricted/random/msann-scattered.txt' title 'random' with points

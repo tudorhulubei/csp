@@ -1,0 +1,4781 @@
+%!PS-Adobe-2.0 EPSF-2.0
+%%Creator: gnuplot 4.0 patchlevel 0
+%%CreationDate: Fri Apr 20 15:31:16 2007
+%%DocumentFonts: (atend)
+%%BoundingBox: 50 50 410 302
+%%Orientation: Portrait
+%%EndComments
+/gnudict 256 dict def
+gnudict begin
+/Color true def
+/Solid false def
+/gnulinewidth 5.000 def
+/userlinewidth gnulinewidth def
+/vshift -46 def
+/dl {10.0 mul} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+/Rounded false def
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/N {newpath moveto} bind def
+/C {setrgbcolor} bind def
+/f {rlineto fill} bind def
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow { currentpoint stroke M
+  0 vshift R show } def
+/Rshow { currentpoint stroke M
+  dup stringwidth pop neg vshift R show } def
+/Cshow { currentpoint stroke M
+  dup stringwidth pop -2 div vshift R show } def
+/UP { dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def } def
+/DL { Color {setrgbcolor Solid {pop []} if 0 setdash }
+ {pop pop pop 0 setgray Solid {pop []} if 0 setdash} ifelse } def
+/BL { stroke userlinewidth 2 mul setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/AL { stroke userlinewidth 2 div setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/UL { dup gnulinewidth mul /userlinewidth exch def
+      dup 1 lt {pop 1} if 10 mul /udl exch def } def
+/PL { stroke userlinewidth setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/LTw { PL [] 1 setgray } def
+/LTb { BL [] 0 0 0 DL } def
+/LTa { AL [1 udl mul 2 udl mul] 0 setdash 0 0 0 setrgbcolor } def
+/LT0 { PL [] 1 0 0 DL } def
+/LT1 { PL [4 dl 2 dl] 0 1 0 DL } def
+/LT2 { PL [2 dl 3 dl] 0 0 1 DL } def
+/LT3 { PL [1 dl 1.5 dl] 1 0 1 DL } def
+/LT4 { PL [5 dl 2 dl 1 dl 2 dl] 0 1 1 DL } def
+/LT5 { PL [4 dl 3 dl 1 dl 3 dl] 1 1 0 DL } def
+/LT6 { PL [2 dl 2 dl 2 dl 4 dl] 0 0 0 DL } def
+/LT7 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 1 0.3 0 DL } def
+/LT8 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 0.5 0.5 0.5 DL } def
+/Pnt { stroke [] 0 setdash
+   gsave 1 setlinecap M 0 0 V stroke grestore } def
+/Dia { stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt } def
+/Pls { stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+  } def
+/Box { stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt } def
+/Crs { stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke } def
+/TriU { stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt  } def
+/Star { 2 copy Pls Crs } def
+/BoxF { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V  hpt2 0 V  0 vpt2 V
+  hpt2 neg 0 V  closepath fill } def
+/TriUF { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill } def
+/TriD { stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt  } def
+/TriDF { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill } def
+/Pent { stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt } def
+/PentF { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore } def
+/Circle { stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt } def
+/CircleF { stroke [] 0 setdash hpt 0 360 arc fill } def
+/C0 { BL [] 0 setdash 2 copy moveto vpt 90 450  arc } bind def
+/C1 { BL [] 0 setdash 2 copy        moveto
+       2 copy  vpt 0 90 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C2 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C3 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C4 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C5 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 90 arc
+       2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc } bind def
+/C6 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 90 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C7 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 0 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C8 { BL [] 0 setdash 2 copy moveto
+      2 copy vpt 270 360 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C9 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 270 450 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C10 { BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+       2 copy moveto
+       2 copy vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C11 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 270 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C12 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C13 { BL [] 0 setdash  2 copy moveto
+       2 copy  vpt 0 90 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C14 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 360 arc closepath fill
+               vpt 0 360 arc } bind def
+/C15 { BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/Rec   { newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+       neg 0 rlineto closepath } bind def
+/Square { dup Rec } bind def
+/Bsquare { vpt sub exch vpt sub exch vpt2 Square } bind def
+/S0 { BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare } bind def
+/S1 { BL [] 0 setdash 2 copy vpt Square fill Bsquare } bind def
+/S2 { BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S3 { BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare } bind def
+/S4 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S5 { BL [] 0 setdash 2 copy 2 copy vpt Square fill
+       exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S6 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S7 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+       2 copy vpt Square fill
+       Bsquare } bind def
+/S8 { BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare } bind def
+/S9 { BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S10 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+       Bsquare } bind def
+/S11 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+       Bsquare } bind def
+/S12 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare } bind def
+/S13 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy vpt Square fill Bsquare } bind def
+/S14 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S15 { BL [] 0 setdash 2 copy Bsquare fill Bsquare } bind def
+/D0 { gsave translate 45 rotate 0 0 S0 stroke grestore } bind def
+/D1 { gsave translate 45 rotate 0 0 S1 stroke grestore } bind def
+/D2 { gsave translate 45 rotate 0 0 S2 stroke grestore } bind def
+/D3 { gsave translate 45 rotate 0 0 S3 stroke grestore } bind def
+/D4 { gsave translate 45 rotate 0 0 S4 stroke grestore } bind def
+/D5 { gsave translate 45 rotate 0 0 S5 stroke grestore } bind def
+/D6 { gsave translate 45 rotate 0 0 S6 stroke grestore } bind def
+/D7 { gsave translate 45 rotate 0 0 S7 stroke grestore } bind def
+/D8 { gsave translate 45 rotate 0 0 S8 stroke grestore } bind def
+/D9 { gsave translate 45 rotate 0 0 S9 stroke grestore } bind def
+/D10 { gsave translate 45 rotate 0 0 S10 stroke grestore } bind def
+/D11 { gsave translate 45 rotate 0 0 S11 stroke grestore } bind def
+/D12 { gsave translate 45 rotate 0 0 S12 stroke grestore } bind def
+/D13 { gsave translate 45 rotate 0 0 S13 stroke grestore } bind def
+/D14 { gsave translate 45 rotate 0 0 S14 stroke grestore } bind def
+/D15 { gsave translate 45 rotate 0 0 S15 stroke grestore } bind def
+/DiaE { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke } def
+/BoxE { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke } def
+/TriUE { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke } def
+/TriDE { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke } def
+/PentE { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore } def
+/CircE { stroke [] 0 setdash 
+  hpt 0 360 arc stroke } def
+/Opaque { gsave closepath 1 setgray fill grestore 0 setgray closepath } def
+/DiaW { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke } def
+/BoxW { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke } def
+/TriUW { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke } def
+/TriDW { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke } def
+/PentW { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore } def
+/CircW { stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke } def
+/BoxFill { gsave Rec 1 setgray fill grestore } def
+/BoxColFill {
+  gsave Rec
+  /Fillden exch def
+  currentrgbcolor
+  /ColB exch def /ColG exch def /ColR exch def
+  /ColR ColR Fillden mul Fillden sub 1 add def
+  /ColG ColG Fillden mul Fillden sub 1 add def
+  /ColB ColB Fillden mul Fillden sub 1 add def
+  ColR ColG ColB setrgbcolor
+  fill grestore } def
+%
+% PostScript Level 1 Pattern Fill routine
+% Usage: x y w h s a XX PatternFill
+%	x,y = lower left corner of box to be filled
+%	w,h = width and height of box
+%	  a = angle in degrees between lines and x-axis
+%	 XX = 0/1 for no/yes cross-hatch
+%
+/PatternFill { gsave /PFa [ 9 2 roll ] def
+    PFa 0 get PFa 2 get 2 div add PFa 1 get PFa 3 get 2 div add translate
+    PFa 2 get -2 div PFa 3 get -2 div PFa 2 get PFa 3 get Rec
+    gsave 1 setgray fill grestore clip
+    currentlinewidth 0.5 mul setlinewidth
+    /PFs PFa 2 get dup mul PFa 3 get dup mul add sqrt def
+    0 0 M PFa 5 get rotate PFs -2 div dup translate
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 M 0 PFs V } for
+    0 PFa 6 get ne {
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 2 1 roll M PFs 0 V } for
+    } if
+    stroke grestore } def
+%
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+end
+%%EndProlog
+gnudict begin
+gsave
+50 50 translate
+0.050 0.050 scale
+0 setgray
+newpath
+(Century Schoolbook) findfont 140 scalefont setfont
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 2503 M
+2920 0 V
+1.000 UL
+LTb
+658 2503 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 2133 M
+2920 0 V
+1.000 UL
+LTb
+658 2133 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 1762 M
+2920 0 V
+1.000 UL
+LTb
+658 1762 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 1392 M
+2920 0 V
+1.000 UL
+LTb
+658 1392 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 1021 M
+2920 0 V
+1.000 UL
+LTb
+658 1021 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 651 M
+2920 0 V
+1.000 UL
+LTb
+658 651 M
+63 0 V
+2857 0 R
+-63 0 V
+574 651 M
+( 10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 280 M
+2920 0 V
+1.000 UL
+LTb
+658 280 M
+63 0 V
+2857 0 R
+-63 0 V
+574 280 M
+( 1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 280 M
+0 2223 V
+1.000 UL
+LTb
+658 280 M
+0 63 V
+0 2160 R
+0 -63 V
+658 140 M
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+1145 280 M
+0 2223 V
+1.000 UL
+LTb
+1145 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 2) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+1631 280 M
+0 2223 V
+1.000 UL
+LTb
+1631 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 4) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+2118 280 M
+0 2223 V
+1.000 UL
+LTb
+2118 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 6) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+2605 280 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+2605 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 8) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+3091 280 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+3091 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+3578 280 M
+0 2223 V
+1.000 UL
+LTb
+3578 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 12) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+658 280 M
+2920 0 V
+0 2223 V
+-2920 0 V
+658 280 L
+1.000 UP
+1.000 UP
+1.000 UL
+LT0
+LTb
+2927 2370 M
+(max-ddeg) Rshow
+LT0
+901 280 Pls
+1388 457 Pls
+1388 539 Pls
+1388 593 Pls
+1388 634 Pls
+1388 666 Pls
+1388 693 Pls
+1388 716 Pls
+1388 736 Pls
+1388 754 Pls
+1388 770 Pls
+1388 785 Pls
+1388 798 Pls
+1388 810 Pls
+1388 822 Pls
+1388 833 Pls
+1388 843 Pls
+1388 852 Pls
+1388 861 Pls
+1388 869 Pls
+1388 878 Pls
+1388 885 Pls
+1388 893 Pls
+1388 900 Pls
+1388 906 Pls
+1388 913 Pls
+1388 919 Pls
+1388 925 Pls
+1388 931 Pls
+1388 936 Pls
+1388 941 Pls
+1388 947 Pls
+1388 952 Pls
+1388 957 Pls
+1388 961 Pls
+1388 966 Pls
+1388 970 Pls
+1388 975 Pls
+1388 979 Pls
+1388 983 Pls
+1388 987 Pls
+1388 991 Pls
+1388 995 Pls
+1388 999 Pls
+1388 1002 Pls
+1388 1006 Pls
+1388 1009 Pls
+1388 1013 Pls
+1388 1016 Pls
+1388 1019 Pls
+1388 1023 Pls
+1388 1026 Pls
+1388 1029 Pls
+1388 1032 Pls
+1388 1035 Pls
+1388 1038 Pls
+1388 1041 Pls
+1388 1043 Pls
+1388 1046 Pls
+1388 1049 Pls
+1388 1052 Pls
+1388 1054 Pls
+1388 1057 Pls
+1388 1059 Pls
+1388 1062 Pls
+1388 1064 Pls
+1388 1067 Pls
+1388 1069 Pls
+1388 1072 Pls
+1388 1074 Pls
+1388 1076 Pls
+1388 1079 Pls
+1388 1081 Pls
+1388 1083 Pls
+1388 1085 Pls
+1388 1087 Pls
+1388 1089 Pls
+1388 1092 Pls
+1388 1094 Pls
+1388 1096 Pls
+1388 1098 Pls
+1388 1100 Pls
+1388 1102 Pls
+1388 1104 Pls
+1388 1105 Pls
+1388 1107 Pls
+1388 1109 Pls
+1388 1111 Pls
+1388 1113 Pls
+1388 1115 Pls
+1388 1116 Pls
+1388 1118 Pls
+1388 1120 Pls
+1388 1122 Pls
+1388 1123 Pls
+1388 1125 Pls
+1388 1127 Pls
+1388 1128 Pls
+1388 1130 Pls
+1388 1132 Pls
+1388 1133 Pls
+1388 1135 Pls
+1388 1137 Pls
+1388 1138 Pls
+1388 1140 Pls
+1388 1141 Pls
+1388 1143 Pls
+1388 1144 Pls
+1388 1146 Pls
+1875 1146 Pls
+1875 1147 Pls
+1875 1149 Pls
+1875 1150 Pls
+1875 1151 Pls
+1875 1153 Pls
+1875 1154 Pls
+1875 1156 Pls
+1875 1157 Pls
+1875 1158 Pls
+1875 1160 Pls
+1875 1161 Pls
+1875 1163 Pls
+1875 1164 Pls
+1875 1165 Pls
+1875 1166 Pls
+1875 1168 Pls
+1875 1169 Pls
+1875 1170 Pls
+1875 1172 Pls
+1875 1173 Pls
+1875 1174 Pls
+1875 1175 Pls
+1875 1177 Pls
+1875 1178 Pls
+1875 1179 Pls
+1875 1180 Pls
+1875 1181 Pls
+1875 1183 Pls
+1875 1184 Pls
+1875 1185 Pls
+1875 1186 Pls
+1875 1187 Pls
+1875 1188 Pls
+1875 1190 Pls
+1875 1191 Pls
+1875 1192 Pls
+1875 1193 Pls
+1875 1194 Pls
+1875 1195 Pls
+1875 1196 Pls
+1875 1197 Pls
+1875 1198 Pls
+1875 1199 Pls
+1875 1200 Pls
+1875 1201 Pls
+1875 1203 Pls
+1875 1204 Pls
+1875 1205 Pls
+1875 1206 Pls
+1875 1207 Pls
+1875 1208 Pls
+1875 1209 Pls
+1875 1210 Pls
+1875 1211 Pls
+1875 1212 Pls
+1875 1213 Pls
+1875 1214 Pls
+1875 1215 Pls
+1875 1216 Pls
+1875 1216 Pls
+1875 1217 Pls
+1875 1218 Pls
+1875 1219 Pls
+1875 1220 Pls
+1875 1221 Pls
+1875 1222 Pls
+1875 1223 Pls
+1875 1224 Pls
+1875 1225 Pls
+1875 1226 Pls
+1875 1227 Pls
+1875 1228 Pls
+1875 1228 Pls
+1875 1229 Pls
+1875 1230 Pls
+1875 1231 Pls
+1875 1232 Pls
+1875 1233 Pls
+1875 1234 Pls
+1875 1235 Pls
+1875 1235 Pls
+1875 1236 Pls
+1875 1237 Pls
+1875 1238 Pls
+1875 1239 Pls
+1875 1240 Pls
+1875 1240 Pls
+1875 1241 Pls
+1875 1242 Pls
+1875 1243 Pls
+1875 1244 Pls
+1875 1244 Pls
+1875 1245 Pls
+1875 1246 Pls
+1875 1247 Pls
+1875 1248 Pls
+1875 1248 Pls
+1875 1249 Pls
+1875 1250 Pls
+1875 1251 Pls
+1875 1252 Pls
+1875 1252 Pls
+1875 1253 Pls
+1875 1254 Pls
+1875 1255 Pls
+1875 1255 Pls
+1875 1256 Pls
+1875 1257 Pls
+1875 1258 Pls
+1875 1258 Pls
+1875 1259 Pls
+1875 1260 Pls
+1875 1260 Pls
+1875 1261 Pls
+1875 1262 Pls
+1875 1263 Pls
+1875 1263 Pls
+1875 1264 Pls
+1875 1265 Pls
+2361 1265 Pls
+2361 1265 Pls
+2361 1266 Pls
+2361 1267 Pls
+2361 1268 Pls
+2361 1268 Pls
+2361 1269 Pls
+2361 1270 Pls
+2361 1270 Pls
+2361 1271 Pls
+2361 1272 Pls
+2361 1272 Pls
+2361 1273 Pls
+2361 1274 Pls
+2361 1274 Pls
+2361 1275 Pls
+2361 1276 Pls
+2361 1276 Pls
+2361 1277 Pls
+2361 1278 Pls
+2361 1278 Pls
+2361 1279 Pls
+2361 1280 Pls
+2361 1280 Pls
+2361 1281 Pls
+2361 1282 Pls
+2361 1282 Pls
+2361 1283 Pls
+2361 1283 Pls
+2361 1284 Pls
+2361 1285 Pls
+2361 1285 Pls
+2361 1286 Pls
+2361 1287 Pls
+2361 1287 Pls
+2361 1288 Pls
+2361 1288 Pls
+2361 1289 Pls
+2361 1290 Pls
+2361 1290 Pls
+2361 1291 Pls
+2361 1291 Pls
+2361 1292 Pls
+2361 1293 Pls
+2361 1293 Pls
+2361 1294 Pls
+2361 1294 Pls
+2361 1295 Pls
+2361 1296 Pls
+2361 1296 Pls
+2361 1297 Pls
+2361 1297 Pls
+2361 1298 Pls
+2361 1298 Pls
+2361 1299 Pls
+2361 1300 Pls
+2361 1300 Pls
+2361 1301 Pls
+2361 1301 Pls
+2361 1302 Pls
+2361 1302 Pls
+2361 1303 Pls
+2361 1304 Pls
+2361 1304 Pls
+2361 1305 Pls
+2361 1305 Pls
+2361 1306 Pls
+2361 1306 Pls
+2361 1307 Pls
+2361 1307 Pls
+2361 1308 Pls
+2361 1308 Pls
+2361 1309 Pls
+2361 1310 Pls
+2361 1310 Pls
+2361 1311 Pls
+2361 1311 Pls
+2361 1312 Pls
+2361 1312 Pls
+2361 1313 Pls
+2361 1313 Pls
+2361 1314 Pls
+2361 1314 Pls
+2361 1315 Pls
+2361 1315 Pls
+2361 1316 Pls
+2361 1316 Pls
+2361 1317 Pls
+2361 1317 Pls
+2361 1318 Pls
+2361 1318 Pls
+2361 1319 Pls
+2361 1319 Pls
+2361 1320 Pls
+2361 1320 Pls
+2361 1321 Pls
+2361 1321 Pls
+2361 1322 Pls
+2361 1322 Pls
+2361 1323 Pls
+2361 1323 Pls
+2361 1324 Pls
+2361 1324 Pls
+2361 1325 Pls
+2361 1325 Pls
+2361 1326 Pls
+2361 1326 Pls
+2361 1327 Pls
+2361 1327 Pls
+2361 1328 Pls
+2361 1328 Pls
+2361 1329 Pls
+2361 1330 Pls
+2361 1330 Pls
+2361 1331 Pls
+2361 1331 Pls
+2361 1332 Pls
+2361 1332 Pls
+2361 1332 Pls
+2361 1333 Pls
+2361 1333 Pls
+2361 1334 Pls
+2361 1334 Pls
+2361 1335 Pls
+2361 1336 Pls
+2361 1336 Pls
+2361 1337 Pls
+2361 1337 Pls
+2361 1338 Pls
+2361 1338 Pls
+2361 1338 Pls
+2361 1339 Pls
+2361 1339 Pls
+2361 1340 Pls
+2361 1340 Pls
+2361 1341 Pls
+2361 1341 Pls
+2361 1342 Pls
+2361 1342 Pls
+2361 1342 Pls
+2361 1343 Pls
+2361 1343 Pls
+2361 1344 Pls
+2361 1344 Pls
+2361 1345 Pls
+2361 1345 Pls
+2361 1345 Pls
+2361 1346 Pls
+2361 1346 Pls
+2361 1347 Pls
+2361 1347 Pls
+2361 1348 Pls
+2361 1348 Pls
+2361 1349 Pls
+2361 1349 Pls
+2361 1350 Pls
+2361 1350 Pls
+2361 1351 Pls
+2361 1351 Pls
+2361 1352 Pls
+2361 1353 Pls
+2361 1353 Pls
+2361 1353 Pls
+2361 1354 Pls
+2361 1354 Pls
+2361 1355 Pls
+2361 1355 Pls
+2361 1355 Pls
+2361 1356 Pls
+2361 1356 Pls
+2361 1357 Pls
+2361 1357 Pls
+2361 1358 Pls
+2361 1358 Pls
+2361 1359 Pls
+2361 1359 Pls
+2361 1360 Pls
+2361 1360 Pls
+2361 1361 Pls
+2361 1361 Pls
+2361 1361 Pls
+2361 1362 Pls
+2361 1362 Pls
+2361 1363 Pls
+2361 1363 Pls
+2361 1364 Pls
+2361 1364 Pls
+2361 1364 Pls
+2361 1365 Pls
+2361 1365 Pls
+2361 1366 Pls
+2361 1366 Pls
+2361 1366 Pls
+2361 1367 Pls
+2361 1368 Pls
+2361 1368 Pls
+2361 1369 Pls
+2361 1369 Pls
+2361 1369 Pls
+2361 1370 Pls
+2361 1370 Pls
+2361 1370 Pls
+2361 1371 Pls
+2361 1371 Pls
+2361 1371 Pls
+2361 1372 Pls
+2361 1373 Pls
+2361 1373 Pls
+2361 1373 Pls
+2361 1374 Pls
+2361 1374 Pls
+2361 1375 Pls
+2361 1375 Pls
+2361 1375 Pls
+2361 1376 Pls
+2361 1376 Pls
+2361 1377 Pls
+2361 1377 Pls
+2361 1377 Pls
+2361 1378 Pls
+2361 1378 Pls
+2361 1378 Pls
+2361 1379 Pls
+2361 1379 Pls
+2361 1379 Pls
+2361 1380 Pls
+2361 1380 Pls
+2361 1381 Pls
+2361 1381 Pls
+2361 1381 Pls
+2361 1382 Pls
+2361 1382 Pls
+2361 1383 Pls
+2361 1384 Pls
+2361 1384 Pls
+2361 1385 Pls
+2361 1385 Pls
+2361 1385 Pls
+2361 1386 Pls
+2361 1386 Pls
+2361 1386 Pls
+2361 1387 Pls
+2361 1387 Pls
+2361 1387 Pls
+2361 1388 Pls
+2361 1388 Pls
+2361 1388 Pls
+2361 1389 Pls
+2361 1389 Pls
+2361 1389 Pls
+2361 1390 Pls
+2361 1390 Pls
+2361 1390 Pls
+2361 1391 Pls
+2361 1391 Pls
+2361 1391 Pls
+2361 1392 Pls
+2361 1392 Pls
+2361 1392 Pls
+2361 1393 Pls
+2361 1393 Pls
+2361 1393 Pls
+2361 1394 Pls
+2361 1394 Pls
+2361 1394 Pls
+2361 1395 Pls
+2361 1395 Pls
+2361 1395 Pls
+2361 1395 Pls
+2361 1396 Pls
+2361 1396 Pls
+2361 1397 Pls
+2361 1397 Pls
+2361 1397 Pls
+2361 1398 Pls
+2361 1398 Pls
+2361 1399 Pls
+2361 1399 Pls
+2361 1400 Pls
+2361 1400 Pls
+2361 1400 Pls
+2361 1401 Pls
+2361 1401 Pls
+2361 1402 Pls
+2361 1402 Pls
+2361 1402 Pls
+2361 1403 Pls
+2361 1403 Pls
+2361 1403 Pls
+2361 1404 Pls
+2361 1404 Pls
+2361 1405 Pls
+2361 1405 Pls
+2361 1405 Pls
+2361 1406 Pls
+2361 1406 Pls
+2361 1406 Pls
+2361 1406 Pls
+2361 1407 Pls
+2361 1408 Pls
+2361 1408 Pls
+2361 1408 Pls
+2361 1409 Pls
+2361 1409 Pls
+2361 1410 Pls
+2361 1410 Pls
+2361 1411 Pls
+2361 1411 Pls
+2361 1412 Pls
+2361 1412 Pls
+2361 1412 Pls
+2361 1413 Pls
+2361 1413 Pls
+2361 1414 Pls
+2361 1414 Pls
+2361 1414 Pls
+2361 1415 Pls
+2361 1416 Pls
+2361 1416 Pls
+2361 1416 Pls
+2361 1417 Pls
+2361 1418 Pls
+2361 1418 Pls
+2361 1419 Pls
+2361 1419 Pls
+2361 1419 Pls
+2361 1420 Pls
+2361 1421 Pls
+2361 1421 Pls
+2361 1421 Pls
+2361 1422 Pls
+2361 1423 Pls
+2361 1423 Pls
+2361 1424 Pls
+2361 1424 Pls
+2361 1424 Pls
+2361 1425 Pls
+2361 1425 Pls
+2361 1425 Pls
+2361 1426 Pls
+2361 1427 Pls
+2361 1427 Pls
+2361 1428 Pls
+2361 1428 Pls
+2361 1429 Pls
+2361 1430 Pls
+2361 1430 Pls
+2361 1430 Pls
+2361 1431 Pls
+2361 1431 Pls
+2361 1431 Pls
+2361 1432 Pls
+2361 1432 Pls
+2361 1432 Pls
+2361 1433 Pls
+2361 1434 Pls
+2361 1434 Pls
+2361 1435 Pls
+2361 1435 Pls
+2361 1435 Pls
+2361 1436 Pls
+2361 1436 Pls
+2361 1437 Pls
+2361 1437 Pls
+2361 1437 Pls
+2361 1438 Pls
+2361 1438 Pls
+2361 1438 Pls
+2361 1439 Pls
+2361 1440 Pls
+2361 1440 Pls
+2361 1440 Pls
+2361 1441 Pls
+2361 1441 Pls
+2361 1442 Pls
+2361 1442 Pls
+2361 1443 Pls
+2361 1443 Pls
+2361 1443 Pls
+2361 1444 Pls
+2361 1444 Pls
+2361 1444 Pls
+2361 1444 Pls
+2361 1445 Pls
+2361 1446 Pls
+2361 1446 Pls
+2361 1447 Pls
+2361 1448 Pls
+2361 1449 Pls
+2361 1450 Pls
+2361 1450 Pls
+2361 1450 Pls
+2361 1450 Pls
+2361 1452 Pls
+2361 1452 Pls
+2361 1452 Pls
+2361 1452 Pls
+2361 1453 Pls
+2361 1453 Pls
+2361 1454 Pls
+2361 1455 Pls
+2361 1455 Pls
+2361 1457 Pls
+2361 1457 Pls
+2361 1458 Pls
+2361 1459 Pls
+2361 1459 Pls
+2361 1459 Pls
+2361 1459 Pls
+2361 1460 Pls
+2361 1461 Pls
+2361 1461 Pls
+2361 1461 Pls
+2361 1462 Pls
+2361 1462 Pls
+2361 1464 Pls
+2361 1464 Pls
+2361 1464 Pls
+2361 1465 Pls
+2361 1465 Pls
+2361 1466 Pls
+2361 1466 Pls
+2361 1466 Pls
+2361 1467 Pls
+2361 1467 Pls
+2361 1468 Pls
+2361 1469 Pls
+2361 1469 Pls
+2361 1469 Pls
+2361 1471 Pls
+2361 1472 Pls
+2361 1472 Pls
+2361 1473 Pls
+2361 1473 Pls
+2361 1474 Pls
+2361 1474 Pls
+2361 1474 Pls
+2361 1475 Pls
+2361 1475 Pls
+2361 1475 Pls
+2361 1475 Pls
+2361 1476 Pls
+2361 1476 Pls
+2361 1477 Pls
+2361 1477 Pls
+2361 1477 Pls
+2361 1478 Pls
+2361 1478 Pls
+2361 1478 Pls
+2361 1479 Pls
+2361 1479 Pls
+2361 1480 Pls
+2361 1481 Pls
+2361 1481 Pls
+2361 1481 Pls
+2361 1482 Pls
+2361 1483 Pls
+2361 1484 Pls
+2361 1485 Pls
+2361 1486 Pls
+2361 1486 Pls
+2361 1487 Pls
+2361 1487 Pls
+2361 1488 Pls
+2361 1489 Pls
+2361 1489 Pls
+2361 1490 Pls
+2361 1493 Pls
+2361 1494 Pls
+2361 1495 Pls
+2361 1496 Pls
+2361 1496 Pls
+2361 1498 Pls
+2361 1498 Pls
+2361 1499 Pls
+2361 1500 Pls
+2361 1501 Pls
+2361 1501 Pls
+2361 1502 Pls
+2361 1502 Pls
+2361 1503 Pls
+2361 1503 Pls
+2361 1504 Pls
+2361 1504 Pls
+2361 1504 Pls
+2361 1504 Pls
+2361 1504 Pls
+2361 1505 Pls
+2361 1506 Pls
+2361 1507 Pls
+2361 1509 Pls
+2361 1510 Pls
+2361 1511 Pls
+2361 1511 Pls
+2361 1511 Pls
+2361 1512 Pls
+2361 1512 Pls
+2361 1513 Pls
+2361 1514 Pls
+2361 1515 Pls
+2361 1516 Pls
+2361 1516 Pls
+2361 1516 Pls
+2361 1517 Pls
+2361 1517 Pls
+2361 1517 Pls
+2361 1518 Pls
+2361 1518 Pls
+2361 1520 Pls
+2361 1520 Pls
+2361 1521 Pls
+2361 1521 Pls
+2361 1522 Pls
+2361 1522 Pls
+2361 1524 Pls
+2361 1525 Pls
+2361 1526 Pls
+2361 1527 Pls
+2361 1527 Pls
+2361 1529 Pls
+2361 1529 Pls
+2361 1529 Pls
+2361 1529 Pls
+2361 1533 Pls
+2361 1533 Pls
+2361 1533 Pls
+2361 1534 Pls
+2361 1535 Pls
+2361 1535 Pls
+2361 1536 Pls
+2361 1536 Pls
+2361 1536 Pls
+2361 1538 Pls
+2361 1539 Pls
+2361 1539 Pls
+2361 1540 Pls
+2361 1541 Pls
+2361 1541 Pls
+2361 1541 Pls
+2361 1542 Pls
+2361 1542 Pls
+2361 1543 Pls
+2361 1543 Pls
+2361 1544 Pls
+2361 1546 Pls
+2361 1546 Pls
+2361 1548 Pls
+2361 1551 Pls
+2361 1551 Pls
+2361 1551 Pls
+2361 1552 Pls
+2361 1553 Pls
+2361 1555 Pls
+2361 1555 Pls
+2361 1556 Pls
+2361 1559 Pls
+2361 1560 Pls
+2361 1560 Pls
+2361 1560 Pls
+2361 1561 Pls
+2361 1562 Pls
+2361 1562 Pls
+2361 1562 Pls
+2361 1564 Pls
+2361 1565 Pls
+2361 1565 Pls
+2361 1570 Pls
+2361 1571 Pls
+2361 1572 Pls
+2361 1572 Pls
+2361 1574 Pls
+2361 1577 Pls
+2361 1579 Pls
+2361 1580 Pls
+2361 1580 Pls
+2361 1580 Pls
+2361 1583 Pls
+2361 1586 Pls
+2361 1589 Pls
+2361 1590 Pls
+2361 1591 Pls
+2361 1591 Pls
+2361 1594 Pls
+2361 1595 Pls
+2361 1597 Pls
+2361 1602 Pls
+2361 1604 Pls
+2361 1605 Pls
+2361 1613 Pls
+2361 1614 Pls
+2361 1616 Pls
+2361 1617 Pls
+2361 1622 Pls
+2361 1629 Pls
+2361 1638 Pls
+2361 1638 Pls
+2361 1640 Pls
+2361 1643 Pls
+2361 1648 Pls
+2361 1651 Pls
+2361 1652 Pls
+2361 1661 Pls
+2361 1661 Pls
+2361 1661 Pls
+2361 1662 Pls
+2361 1663 Pls
+2361 1664 Pls
+2361 1664 Pls
+2361 1666 Pls
+2361 1667 Pls
+2361 1669 Pls
+2361 1676 Pls
+2361 1677 Pls
+2361 1681 Pls
+2361 1682 Pls
+2361 1689 Pls
+2361 1697 Pls
+2361 1710 Pls
+2361 1722 Pls
+2361 1727 Pls
+2361 1753 Pls
+2361 1757 Pls
+2361 1761 Pls
+2361 1774 Pls
+2361 1777 Pls
+2361 1779 Pls
+2361 1788 Pls
+2361 1834 Pls
+2361 1850 Pls
+2361 1882 Pls
+3335 1912 Pls
+3335 2071 Pls
+3210 2370 Pls
+1.000 UL
+LTb
+658 280 M
+2920 0 V
+0 2223 V
+-2920 0 V
+658 280 L
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 5023 M
+2920 0 V
+1.000 UL
+LTb
+658 5023 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 4653 M
+2920 0 V
+1.000 UL
+LTb
+658 4653 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 4282 M
+2920 0 V
+1.000 UL
+LTb
+658 4282 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 3912 M
+2920 0 V
+1.000 UL
+LTb
+658 3912 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 3541 M
+2920 0 V
+1.000 UL
+LTb
+658 3541 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 3171 M
+2920 0 V
+1.000 UL
+LTb
+658 3171 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 2800 M
+2920 0 V
+1.000 UL
+LTb
+658 2800 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+658 2800 M
+0 2223 V
+1.000 UL
+LTb
+658 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+1145 2800 M
+0 2223 V
+1.000 UL
+LTb
+1145 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 2) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+1631 2800 M
+0 2223 V
+1.000 UL
+LTb
+1631 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 4) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+2118 2800 M
+0 2223 V
+1.000 UL
+LTb
+2118 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 6) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+2605 2800 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+2605 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 8) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+3091 2800 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+3091 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+3578 2800 M
+0 2223 V
+1.000 UL
+LTb
+3578 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 12) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+658 2800 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+1.000 UP
+1.000 UL
+LT0
+LTb
+2927 4890 M
+(brelaz) Rshow
+LT0
+901 2800 Pls
+1388 2977 Pls
+1388 3059 Pls
+1388 3113 Pls
+1388 3154 Pls
+1388 3186 Pls
+1388 3213 Pls
+1388 3236 Pls
+1388 3256 Pls
+1388 3274 Pls
+1388 3290 Pls
+1388 3305 Pls
+1388 3318 Pls
+1388 3330 Pls
+1388 3342 Pls
+1388 3353 Pls
+1388 3363 Pls
+1388 3372 Pls
+1388 3381 Pls
+1388 3389 Pls
+1388 3398 Pls
+1388 3405 Pls
+1388 3413 Pls
+1388 3420 Pls
+1388 3426 Pls
+1388 3433 Pls
+1388 3439 Pls
+1388 3445 Pls
+1388 3451 Pls
+1388 3456 Pls
+1388 3461 Pls
+1388 3467 Pls
+1388 3472 Pls
+1388 3477 Pls
+1388 3481 Pls
+1388 3486 Pls
+1388 3490 Pls
+1388 3495 Pls
+1388 3499 Pls
+1388 3503 Pls
+1388 3507 Pls
+1388 3511 Pls
+1388 3515 Pls
+1388 3519 Pls
+1388 3522 Pls
+1388 3526 Pls
+1388 3529 Pls
+1388 3533 Pls
+1388 3536 Pls
+1388 3539 Pls
+1388 3543 Pls
+1388 3546 Pls
+1388 3549 Pls
+1388 3552 Pls
+1388 3555 Pls
+1388 3558 Pls
+1388 3561 Pls
+1388 3563 Pls
+1388 3566 Pls
+1388 3569 Pls
+1388 3572 Pls
+1388 3574 Pls
+1388 3577 Pls
+1388 3579 Pls
+1388 3582 Pls
+1388 3584 Pls
+1388 3587 Pls
+1388 3589 Pls
+1388 3592 Pls
+1388 3594 Pls
+1388 3596 Pls
+1388 3599 Pls
+1388 3601 Pls
+1388 3603 Pls
+1388 3605 Pls
+1388 3607 Pls
+1388 3609 Pls
+1388 3612 Pls
+1388 3614 Pls
+1388 3616 Pls
+1388 3618 Pls
+1388 3620 Pls
+1388 3622 Pls
+1388 3624 Pls
+1388 3625 Pls
+1388 3627 Pls
+1388 3629 Pls
+1388 3631 Pls
+1388 3633 Pls
+1388 3635 Pls
+1388 3636 Pls
+1388 3638 Pls
+1388 3640 Pls
+1388 3642 Pls
+1388 3643 Pls
+1388 3645 Pls
+1388 3647 Pls
+1388 3648 Pls
+1388 3650 Pls
+1388 3652 Pls
+1388 3653 Pls
+1388 3655 Pls
+1388 3657 Pls
+1388 3658 Pls
+1388 3660 Pls
+1388 3661 Pls
+1388 3663 Pls
+1388 3664 Pls
+1388 3666 Pls
+1388 3667 Pls
+1388 3669 Pls
+1388 3670 Pls
+1875 3670 Pls
+1875 3671 Pls
+1875 3673 Pls
+1875 3674 Pls
+1875 3676 Pls
+1875 3677 Pls
+1875 3678 Pls
+1875 3680 Pls
+1875 3681 Pls
+1875 3683 Pls
+1875 3684 Pls
+1875 3685 Pls
+1875 3686 Pls
+1875 3688 Pls
+1875 3689 Pls
+1875 3690 Pls
+1875 3692 Pls
+1875 3693 Pls
+1875 3694 Pls
+1875 3695 Pls
+1875 3697 Pls
+1875 3698 Pls
+1875 3699 Pls
+1875 3700 Pls
+1875 3701 Pls
+1875 3703 Pls
+1875 3704 Pls
+1875 3705 Pls
+1875 3706 Pls
+1875 3707 Pls
+1875 3708 Pls
+1875 3710 Pls
+1875 3711 Pls
+1875 3712 Pls
+1875 3713 Pls
+1875 3714 Pls
+1875 3715 Pls
+1875 3716 Pls
+1875 3717 Pls
+1875 3718 Pls
+1875 3719 Pls
+1875 3720 Pls
+1875 3721 Pls
+1875 3723 Pls
+1875 3724 Pls
+1875 3725 Pls
+1875 3726 Pls
+1875 3727 Pls
+1875 3728 Pls
+1875 3729 Pls
+1875 3730 Pls
+1875 3731 Pls
+1875 3732 Pls
+1875 3733 Pls
+1875 3734 Pls
+1875 3735 Pls
+1875 3736 Pls
+1875 3736 Pls
+1875 3737 Pls
+1875 3738 Pls
+1875 3739 Pls
+1875 3740 Pls
+1875 3741 Pls
+1875 3742 Pls
+1875 3743 Pls
+1875 3744 Pls
+1875 3745 Pls
+1875 3746 Pls
+1875 3747 Pls
+1875 3748 Pls
+1875 3748 Pls
+1875 3749 Pls
+1875 3750 Pls
+1875 3751 Pls
+1875 3752 Pls
+1875 3753 Pls
+1875 3754 Pls
+1875 3755 Pls
+1875 3755 Pls
+1875 3756 Pls
+1875 3757 Pls
+1875 3758 Pls
+1875 3759 Pls
+1875 3760 Pls
+1875 3760 Pls
+1875 3761 Pls
+1875 3762 Pls
+1875 3763 Pls
+1875 3764 Pls
+1875 3764 Pls
+1875 3765 Pls
+1875 3766 Pls
+1875 3767 Pls
+1875 3768 Pls
+1875 3768 Pls
+1875 3769 Pls
+1875 3770 Pls
+1875 3771 Pls
+1875 3772 Pls
+1875 3772 Pls
+1875 3773 Pls
+1875 3774 Pls
+1875 3775 Pls
+1875 3775 Pls
+1875 3776 Pls
+1875 3777 Pls
+1875 3778 Pls
+1875 3778 Pls
+1875 3779 Pls
+1875 3780 Pls
+1875 3780 Pls
+1875 3781 Pls
+1875 3782 Pls
+1875 3783 Pls
+1875 3783 Pls
+1875 3784 Pls
+1875 3785 Pls
+1875 3785 Pls
+1875 3786 Pls
+1875 3787 Pls
+1875 3788 Pls
+1875 3788 Pls
+1875 3789 Pls
+1875 3790 Pls
+1875 3790 Pls
+2361 3790 Pls
+2361 3791 Pls
+2361 3792 Pls
+2361 3792 Pls
+2361 3793 Pls
+2361 3794 Pls
+2361 3794 Pls
+2361 3795 Pls
+2361 3796 Pls
+2361 3796 Pls
+2361 3797 Pls
+2361 3798 Pls
+2361 3798 Pls
+2361 3799 Pls
+2361 3800 Pls
+2361 3800 Pls
+2361 3801 Pls
+2361 3802 Pls
+2361 3802 Pls
+2361 3803 Pls
+2361 3803 Pls
+2361 3804 Pls
+2361 3805 Pls
+2361 3805 Pls
+2361 3806 Pls
+2361 3807 Pls
+2361 3807 Pls
+2361 3808 Pls
+2361 3808 Pls
+2361 3809 Pls
+2361 3810 Pls
+2361 3810 Pls
+2361 3811 Pls
+2361 3811 Pls
+2361 3812 Pls
+2361 3813 Pls
+2361 3813 Pls
+2361 3814 Pls
+2361 3814 Pls
+2361 3815 Pls
+2361 3816 Pls
+2361 3816 Pls
+2361 3817 Pls
+2361 3817 Pls
+2361 3818 Pls
+2361 3818 Pls
+2361 3819 Pls
+2361 3820 Pls
+2361 3820 Pls
+2361 3821 Pls
+2361 3821 Pls
+2361 3822 Pls
+2361 3822 Pls
+2361 3823 Pls
+2361 3824 Pls
+2361 3824 Pls
+2361 3825 Pls
+2361 3825 Pls
+2361 3826 Pls
+2361 3826 Pls
+2361 3827 Pls
+2361 3827 Pls
+2361 3828 Pls
+2361 3828 Pls
+2361 3829 Pls
+2361 3830 Pls
+2361 3830 Pls
+2361 3831 Pls
+2361 3831 Pls
+2361 3832 Pls
+2361 3832 Pls
+2361 3833 Pls
+2361 3833 Pls
+2361 3834 Pls
+2361 3834 Pls
+2361 3835 Pls
+2361 3835 Pls
+2361 3836 Pls
+2361 3836 Pls
+2361 3837 Pls
+2361 3837 Pls
+2361 3838 Pls
+2361 3838 Pls
+2361 3839 Pls
+2361 3839 Pls
+2361 3840 Pls
+2361 3840 Pls
+2361 3841 Pls
+2361 3841 Pls
+2361 3842 Pls
+2361 3842 Pls
+2361 3843 Pls
+2361 3843 Pls
+2361 3844 Pls
+2361 3844 Pls
+2361 3845 Pls
+2361 3845 Pls
+2361 3846 Pls
+2361 3846 Pls
+2361 3847 Pls
+2361 3847 Pls
+2361 3848 Pls
+2361 3848 Pls
+2361 3849 Pls
+2361 3849 Pls
+2361 3850 Pls
+2361 3850 Pls
+2361 3851 Pls
+2361 3851 Pls
+2361 3852 Pls
+2361 3852 Pls
+2361 3852 Pls
+2361 3853 Pls
+2361 3853 Pls
+2361 3854 Pls
+2361 3854 Pls
+2361 3855 Pls
+2361 3855 Pls
+2361 3856 Pls
+2361 3856 Pls
+2361 3857 Pls
+2361 3857 Pls
+2361 3858 Pls
+2361 3858 Pls
+2361 3858 Pls
+2361 3859 Pls
+2361 3859 Pls
+2361 3860 Pls
+2361 3860 Pls
+2361 3861 Pls
+2361 3861 Pls
+2361 3862 Pls
+2361 3862 Pls
+2361 3862 Pls
+2361 3863 Pls
+2361 3863 Pls
+2361 3864 Pls
+2361 3864 Pls
+2361 3865 Pls
+2361 3865 Pls
+2361 3865 Pls
+2361 3866 Pls
+2361 3866 Pls
+2361 3867 Pls
+2361 3867 Pls
+2361 3868 Pls
+2361 3868 Pls
+2361 3868 Pls
+2361 3869 Pls
+2361 3869 Pls
+2361 3870 Pls
+2361 3870 Pls
+2361 3870 Pls
+2361 3871 Pls
+2361 3871 Pls
+2361 3872 Pls
+2361 3872 Pls
+2361 3873 Pls
+2361 3873 Pls
+2361 3873 Pls
+2361 3874 Pls
+2361 3874 Pls
+2361 3875 Pls
+2361 3875 Pls
+2361 3875 Pls
+2361 3876 Pls
+2361 3876 Pls
+2361 3877 Pls
+2361 3877 Pls
+2361 3877 Pls
+2361 3878 Pls
+2361 3878 Pls
+2361 3879 Pls
+2361 3879 Pls
+2361 3879 Pls
+2361 3880 Pls
+2361 3880 Pls
+2361 3881 Pls
+2361 3881 Pls
+2361 3881 Pls
+2361 3882 Pls
+2361 3882 Pls
+2361 3882 Pls
+2361 3883 Pls
+2361 3883 Pls
+2361 3884 Pls
+2361 3884 Pls
+2361 3884 Pls
+2361 3885 Pls
+2361 3885 Pls
+2361 3886 Pls
+2361 3886 Pls
+2361 3886 Pls
+2361 3887 Pls
+2361 3887 Pls
+2361 3887 Pls
+2361 3888 Pls
+2361 3888 Pls
+2361 3889 Pls
+2361 3889 Pls
+2361 3889 Pls
+2361 3890 Pls
+2361 3890 Pls
+2361 3890 Pls
+2361 3891 Pls
+2361 3891 Pls
+2361 3891 Pls
+2361 3892 Pls
+2361 3892 Pls
+2361 3893 Pls
+2361 3893 Pls
+2361 3894 Pls
+2361 3894 Pls
+2361 3895 Pls
+2361 3895 Pls
+2361 3895 Pls
+2361 3896 Pls
+2361 3896 Pls
+2361 3897 Pls
+2361 3897 Pls
+2361 3897 Pls
+2361 3898 Pls
+2361 3898 Pls
+2361 3898 Pls
+2361 3899 Pls
+2361 3899 Pls
+2361 3899 Pls
+2361 3900 Pls
+2361 3900 Pls
+2361 3900 Pls
+2361 3901 Pls
+2361 3901 Pls
+2361 3901 Pls
+2361 3902 Pls
+2361 3902 Pls
+2361 3902 Pls
+2361 3903 Pls
+2361 3903 Pls
+2361 3903 Pls
+2361 3904 Pls
+2361 3904 Pls
+2361 3904 Pls
+2361 3905 Pls
+2361 3905 Pls
+2361 3906 Pls
+2361 3906 Pls
+2361 3906 Pls
+2361 3907 Pls
+2361 3907 Pls
+2361 3908 Pls
+2361 3908 Pls
+2361 3909 Pls
+2361 3909 Pls
+2361 3909 Pls
+2361 3910 Pls
+2361 3910 Pls
+2361 3911 Pls
+2361 3911 Pls
+2361 3911 Pls
+2361 3912 Pls
+2361 3912 Pls
+2361 3912 Pls
+2361 3913 Pls
+2361 3914 Pls
+2361 3914 Pls
+2361 3914 Pls
+2361 3915 Pls
+2361 3915 Pls
+2361 3915 Pls
+2361 3916 Pls
+2361 3916 Pls
+2361 3917 Pls
+2361 3918 Pls
+2361 3918 Pls
+2361 3919 Pls
+2361 3919 Pls
+2361 3920 Pls
+2361 3920 Pls
+2361 3920 Pls
+2361 3921 Pls
+2361 3922 Pls
+2361 3922 Pls
+2361 3923 Pls
+2361 3923 Pls
+2361 3923 Pls
+2361 3924 Pls
+2361 3924 Pls
+2361 3924 Pls
+2361 3925 Pls
+2361 3925 Pls
+2361 3926 Pls
+2361 3926 Pls
+2361 3926 Pls
+2361 3926 Pls
+2361 3927 Pls
+2361 3927 Pls
+2361 3928 Pls
+2361 3928 Pls
+2361 3928 Pls
+2361 3928 Pls
+2361 3929 Pls
+2361 3929 Pls
+2361 3929 Pls
+2361 3930 Pls
+2361 3930 Pls
+2361 3930 Pls
+2361 3931 Pls
+2361 3931 Pls
+2361 3932 Pls
+2361 3932 Pls
+2361 3932 Pls
+2361 3933 Pls
+2361 3933 Pls
+2361 3934 Pls
+2361 3934 Pls
+2361 3934 Pls
+2361 3935 Pls
+2361 3935 Pls
+2361 3935 Pls
+2361 3936 Pls
+2361 3936 Pls
+2361 3936 Pls
+2361 3937 Pls
+2361 3937 Pls
+2361 3937 Pls
+2361 3938 Pls
+2361 3938 Pls
+2361 3938 Pls
+2361 3939 Pls
+2361 3939 Pls
+2361 3939 Pls
+2361 3939 Pls
+2361 3940 Pls
+2361 3940 Pls
+2361 3941 Pls
+2361 3941 Pls
+2361 3941 Pls
+2361 3942 Pls
+2361 3942 Pls
+2361 3942 Pls
+2361 3943 Pls
+2361 3943 Pls
+2361 3944 Pls
+2361 3944 Pls
+2361 3944 Pls
+2361 3945 Pls
+2361 3946 Pls
+2361 3946 Pls
+2361 3947 Pls
+2361 3947 Pls
+2361 3948 Pls
+2361 3948 Pls
+2361 3949 Pls
+2361 3949 Pls
+2361 3949 Pls
+2361 3950 Pls
+2361 3950 Pls
+2361 3950 Pls
+2361 3951 Pls
+2361 3951 Pls
+2361 3951 Pls
+2361 3952 Pls
+2361 3952 Pls
+2361 3952 Pls
+2361 3953 Pls
+2361 3953 Pls
+2361 3953 Pls
+2361 3954 Pls
+2361 3954 Pls
+2361 3954 Pls
+2361 3955 Pls
+2361 3955 Pls
+2361 3956 Pls
+2361 3956 Pls
+2361 3956 Pls
+2361 3956 Pls
+2361 3957 Pls
+2361 3957 Pls
+2361 3958 Pls
+2361 3958 Pls
+2361 3958 Pls
+2361 3959 Pls
+2361 3959 Pls
+2361 3960 Pls
+2361 3960 Pls
+2361 3960 Pls
+2361 3961 Pls
+2361 3961 Pls
+2361 3962 Pls
+2361 3962 Pls
+2361 3962 Pls
+2361 3962 Pls
+2361 3963 Pls
+2361 3963 Pls
+2361 3963 Pls
+2361 3964 Pls
+2361 3964 Pls
+2361 3964 Pls
+2361 3965 Pls
+2361 3966 Pls
+2361 3966 Pls
+2361 3966 Pls
+2361 3967 Pls
+2361 3968 Pls
+2361 3968 Pls
+2361 3968 Pls
+2361 3969 Pls
+2361 3970 Pls
+2361 3971 Pls
+2361 3971 Pls
+2361 3972 Pls
+2361 3972 Pls
+2361 3973 Pls
+2361 3974 Pls
+2361 3975 Pls
+2361 3976 Pls
+2361 3976 Pls
+2361 3976 Pls
+2361 3976 Pls
+2361 3977 Pls
+2361 3977 Pls
+2361 3978 Pls
+2361 3978 Pls
+2361 3979 Pls
+2361 3980 Pls
+2361 3980 Pls
+2361 3980 Pls
+2361 3982 Pls
+2361 3984 Pls
+2361 3984 Pls
+2361 3985 Pls
+2361 3985 Pls
+2361 3986 Pls
+2361 3987 Pls
+2361 3987 Pls
+2361 3988 Pls
+2361 3988 Pls
+2361 3990 Pls
+2361 3990 Pls
+2361 3990 Pls
+2361 3991 Pls
+2361 3991 Pls
+2361 3993 Pls
+2361 3993 Pls
+2361 3993 Pls
+2361 3994 Pls
+2361 3995 Pls
+2361 3996 Pls
+2361 3996 Pls
+2361 3997 Pls
+2361 3997 Pls
+2361 3997 Pls
+2361 3998 Pls
+2361 3998 Pls
+2361 3998 Pls
+2361 3999 Pls
+2361 4000 Pls
+2361 4000 Pls
+2361 4001 Pls
+2361 4001 Pls
+2361 4001 Pls
+2361 4002 Pls
+2361 4003 Pls
+2361 4003 Pls
+2361 4004 Pls
+2361 4004 Pls
+2361 4005 Pls
+2361 4005 Pls
+2361 4005 Pls
+2361 4006 Pls
+2361 4007 Pls
+2361 4007 Pls
+2361 4008 Pls
+2361 4008 Pls
+2361 4010 Pls
+2361 4011 Pls
+2361 4011 Pls
+2361 4011 Pls
+2361 4012 Pls
+2361 4012 Pls
+2361 4013 Pls
+2361 4014 Pls
+2361 4015 Pls
+2361 4015 Pls
+2361 4015 Pls
+2361 4015 Pls
+2361 4016 Pls
+2361 4016 Pls
+2361 4017 Pls
+2361 4017 Pls
+2361 4017 Pls
+2361 4018 Pls
+2361 4019 Pls
+2361 4019 Pls
+2361 4021 Pls
+2361 4021 Pls
+2361 4021 Pls
+2361 4022 Pls
+2361 4022 Pls
+2361 4024 Pls
+2361 4024 Pls
+2361 4024 Pls
+2361 4025 Pls
+2361 4026 Pls
+2361 4027 Pls
+2361 4027 Pls
+2361 4027 Pls
+2361 4028 Pls
+2361 4028 Pls
+2361 4029 Pls
+2361 4029 Pls
+2361 4029 Pls
+2361 4030 Pls
+2361 4030 Pls
+2361 4030 Pls
+2361 4030 Pls
+2361 4031 Pls
+2361 4031 Pls
+2361 4032 Pls
+2361 4034 Pls
+2361 4034 Pls
+2361 4035 Pls
+2361 4035 Pls
+2361 4036 Pls
+2361 4037 Pls
+2361 4037 Pls
+2361 4038 Pls
+2361 4040 Pls
+2361 4040 Pls
+2361 4041 Pls
+2361 4042 Pls
+2361 4042 Pls
+2361 4043 Pls
+2361 4043 Pls
+2361 4043 Pls
+2361 4045 Pls
+2361 4046 Pls
+2361 4047 Pls
+2361 4048 Pls
+2361 4048 Pls
+2361 4048 Pls
+2361 4049 Pls
+2361 4050 Pls
+2361 4050 Pls
+2361 4051 Pls
+2361 4052 Pls
+2361 4052 Pls
+2361 4052 Pls
+2361 4052 Pls
+2361 4052 Pls
+2361 4053 Pls
+2361 4054 Pls
+2361 4054 Pls
+2361 4055 Pls
+2361 4057 Pls
+2361 4058 Pls
+2361 4059 Pls
+2361 4059 Pls
+2361 4060 Pls
+2361 4060 Pls
+2361 4061 Pls
+2361 4062 Pls
+2361 4062 Pls
+2361 4063 Pls
+2361 4066 Pls
+2361 4067 Pls
+2361 4067 Pls
+2361 4068 Pls
+2361 4069 Pls
+2361 4070 Pls
+2361 4071 Pls
+2361 4072 Pls
+2361 4072 Pls
+2361 4073 Pls
+2361 4073 Pls
+2361 4074 Pls
+2361 4075 Pls
+2361 4075 Pls
+2361 4075 Pls
+2361 4076 Pls
+2361 4078 Pls
+2361 4081 Pls
+2361 4082 Pls
+2361 4082 Pls
+2361 4083 Pls
+2361 4083 Pls
+2361 4085 Pls
+2361 4085 Pls
+2361 4086 Pls
+2361 4088 Pls
+2361 4089 Pls
+2361 4089 Pls
+2361 4091 Pls
+2361 4091 Pls
+2361 4092 Pls
+2361 4093 Pls
+2361 4093 Pls
+2361 4093 Pls
+2361 4095 Pls
+2361 4095 Pls
+2361 4095 Pls
+2361 4096 Pls
+2361 4098 Pls
+2361 4098 Pls
+2361 4101 Pls
+2361 4102 Pls
+2361 4104 Pls
+2361 4110 Pls
+2361 4112 Pls
+2361 4114 Pls
+2361 4115 Pls
+2361 4121 Pls
+2361 4121 Pls
+2361 4122 Pls
+2361 4122 Pls
+2361 4122 Pls
+2361 4126 Pls
+2361 4127 Pls
+2361 4127 Pls
+2361 4131 Pls
+2361 4132 Pls
+2361 4132 Pls
+2361 4135 Pls
+2361 4135 Pls
+2361 4136 Pls
+2361 4138 Pls
+2361 4139 Pls
+2361 4140 Pls
+2361 4141 Pls
+2361 4143 Pls
+2361 4144 Pls
+2361 4144 Pls
+2361 4145 Pls
+2361 4145 Pls
+2361 4145 Pls
+2361 4146 Pls
+2361 4154 Pls
+2361 4155 Pls
+2361 4155 Pls
+2361 4158 Pls
+2361 4158 Pls
+2361 4159 Pls
+2361 4160 Pls
+2361 4160 Pls
+2361 4162 Pls
+2361 4163 Pls
+2361 4167 Pls
+2361 4169 Pls
+2361 4173 Pls
+2361 4173 Pls
+2361 4174 Pls
+2361 4187 Pls
+2361 4190 Pls
+2361 4191 Pls
+2361 4197 Pls
+2361 4197 Pls
+2361 4198 Pls
+2361 4206 Pls
+2361 4208 Pls
+2361 4209 Pls
+2361 4212 Pls
+2361 4219 Pls
+2361 4224 Pls
+2361 4225 Pls
+2361 4227 Pls
+2361 4253 Pls
+2361 4255 Pls
+2361 4265 Pls
+2361 4267 Pls
+2361 4273 Pls
+2361 4276 Pls
+2361 4277 Pls
+2361 4288 Pls
+2361 4290 Pls
+2361 4295 Pls
+2361 4301 Pls
+2361 4301 Pls
+2361 4308 Pls
+2361 4318 Pls
+2361 4343 Pls
+2361 4346 Pls
+2361 4365 Pls
+2361 4382 Pls
+2361 4382 Pls
+2361 4396 Pls
+2361 4397 Pls
+2361 4414 Pls
+2361 4435 Pls
+2361 4493 Pls
+3335 4540 Pls
+3335 4599 Pls
+3335 4670 Pls
+3335 4774 Pls
+3210 4890 Pls
+1.000 UL
+LTb
+658 2800 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 2503 M
+2920 0 V
+1.000 UL
+LTb
+4258 2503 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 2133 M
+2920 0 V
+1.000 UL
+LTb
+4258 2133 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 1762 M
+2920 0 V
+1.000 UL
+LTb
+4258 1762 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 1392 M
+2920 0 V
+1.000 UL
+LTb
+4258 1392 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 1021 M
+2920 0 V
+1.000 UL
+LTb
+4258 1021 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 651 M
+2920 0 V
+1.000 UL
+LTb
+4258 651 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 280 M
+2920 0 V
+1.000 UL
+LTb
+4258 280 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 280 M
+0 2223 V
+1.000 UL
+LTb
+4258 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4745 280 M
+0 2223 V
+1.000 UL
+LTb
+4745 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 2) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+5231 280 M
+0 2223 V
+1.000 UL
+LTb
+5231 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 4) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+5718 280 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+5718 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 6) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+6205 280 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+6205 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 8) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+6691 280 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+6691 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+7178 280 M
+0 2223 V
+1.000 UL
+LTb
+7178 280 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 12) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4258 280 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+1.000 UP
+1.000 UL
+LT0
+LTb
+6527 2370 M
+(min-dom/wdeg) Rshow
+LT0
+4501 280 Pls
+4988 457 Pls
+4988 539 Pls
+4988 593 Pls
+4988 634 Pls
+4988 666 Pls
+4988 693 Pls
+4988 716 Pls
+4988 736 Pls
+4988 754 Pls
+4988 770 Pls
+4988 785 Pls
+4988 798 Pls
+4988 810 Pls
+4988 822 Pls
+4988 833 Pls
+4988 843 Pls
+4988 852 Pls
+4988 861 Pls
+4988 869 Pls
+4988 878 Pls
+4988 885 Pls
+4988 893 Pls
+4988 900 Pls
+4988 906 Pls
+4988 913 Pls
+4988 919 Pls
+4988 925 Pls
+4988 931 Pls
+4988 936 Pls
+4988 941 Pls
+4988 947 Pls
+4988 952 Pls
+4988 957 Pls
+4988 961 Pls
+4988 966 Pls
+4988 970 Pls
+4988 975 Pls
+4988 979 Pls
+4988 983 Pls
+4988 987 Pls
+4988 991 Pls
+4988 995 Pls
+4988 999 Pls
+4988 1002 Pls
+4988 1006 Pls
+4988 1009 Pls
+4988 1013 Pls
+4988 1016 Pls
+4988 1019 Pls
+4988 1023 Pls
+4988 1026 Pls
+4988 1029 Pls
+4988 1032 Pls
+4988 1035 Pls
+4988 1038 Pls
+4988 1041 Pls
+4988 1043 Pls
+4988 1046 Pls
+4988 1049 Pls
+4988 1052 Pls
+4988 1054 Pls
+4988 1057 Pls
+4988 1059 Pls
+4988 1062 Pls
+4988 1064 Pls
+4988 1067 Pls
+4988 1069 Pls
+4988 1072 Pls
+4988 1074 Pls
+4988 1076 Pls
+4988 1079 Pls
+4988 1081 Pls
+4988 1083 Pls
+4988 1085 Pls
+4988 1087 Pls
+4988 1089 Pls
+4988 1092 Pls
+4988 1094 Pls
+4988 1096 Pls
+4988 1098 Pls
+4988 1100 Pls
+4988 1102 Pls
+4988 1104 Pls
+4988 1105 Pls
+4988 1107 Pls
+4988 1109 Pls
+4988 1111 Pls
+4988 1113 Pls
+4988 1115 Pls
+4988 1116 Pls
+4988 1118 Pls
+4988 1120 Pls
+4988 1122 Pls
+4988 1123 Pls
+4988 1125 Pls
+4988 1127 Pls
+4988 1128 Pls
+4988 1130 Pls
+4988 1132 Pls
+4988 1133 Pls
+4988 1135 Pls
+4988 1137 Pls
+4988 1138 Pls
+4988 1140 Pls
+4988 1141 Pls
+4988 1143 Pls
+4988 1144 Pls
+4988 1146 Pls
+4988 1147 Pls
+4988 1149 Pls
+5475 1149 Pls
+5475 1150 Pls
+5475 1151 Pls
+5475 1153 Pls
+5475 1154 Pls
+5475 1156 Pls
+5475 1157 Pls
+5475 1158 Pls
+5475 1160 Pls
+5475 1161 Pls
+5475 1163 Pls
+5475 1164 Pls
+5475 1165 Pls
+5475 1166 Pls
+5475 1168 Pls
+5475 1169 Pls
+5475 1170 Pls
+5475 1172 Pls
+5475 1173 Pls
+5475 1174 Pls
+5475 1175 Pls
+5475 1177 Pls
+5475 1178 Pls
+5475 1179 Pls
+5475 1180 Pls
+5475 1181 Pls
+5475 1183 Pls
+5475 1184 Pls
+5475 1185 Pls
+5475 1186 Pls
+5475 1187 Pls
+5475 1188 Pls
+5475 1190 Pls
+5475 1191 Pls
+5475 1192 Pls
+5475 1193 Pls
+5475 1194 Pls
+5475 1195 Pls
+5475 1196 Pls
+5475 1197 Pls
+5475 1198 Pls
+5475 1199 Pls
+5475 1200 Pls
+5475 1201 Pls
+5475 1203 Pls
+5475 1204 Pls
+5475 1205 Pls
+5475 1206 Pls
+5475 1207 Pls
+5475 1208 Pls
+5475 1209 Pls
+5475 1210 Pls
+5475 1211 Pls
+5475 1212 Pls
+5475 1213 Pls
+5475 1214 Pls
+5475 1215 Pls
+5475 1216 Pls
+5475 1216 Pls
+5475 1217 Pls
+5475 1218 Pls
+5475 1219 Pls
+5475 1220 Pls
+5475 1221 Pls
+5475 1222 Pls
+5475 1223 Pls
+5475 1224 Pls
+5475 1225 Pls
+5475 1226 Pls
+5475 1227 Pls
+5475 1228 Pls
+5475 1228 Pls
+5475 1229 Pls
+5475 1230 Pls
+5475 1231 Pls
+5475 1232 Pls
+5475 1233 Pls
+5475 1234 Pls
+5475 1235 Pls
+5475 1235 Pls
+5475 1236 Pls
+5475 1237 Pls
+5475 1238 Pls
+5475 1239 Pls
+5475 1240 Pls
+5475 1240 Pls
+5475 1241 Pls
+5475 1242 Pls
+5475 1243 Pls
+5475 1244 Pls
+5475 1244 Pls
+5475 1245 Pls
+5475 1246 Pls
+5475 1247 Pls
+5475 1248 Pls
+5475 1248 Pls
+5475 1249 Pls
+5475 1250 Pls
+5475 1251 Pls
+5475 1252 Pls
+5475 1252 Pls
+5475 1253 Pls
+5475 1254 Pls
+5475 1255 Pls
+5475 1255 Pls
+5475 1256 Pls
+5475 1257 Pls
+5475 1258 Pls
+5475 1258 Pls
+5475 1259 Pls
+5475 1260 Pls
+5475 1260 Pls
+5475 1261 Pls
+5475 1262 Pls
+5475 1263 Pls
+5475 1263 Pls
+5961 1263 Pls
+5961 1264 Pls
+5961 1265 Pls
+5961 1265 Pls
+5961 1266 Pls
+5961 1267 Pls
+5961 1268 Pls
+5961 1268 Pls
+5961 1269 Pls
+5961 1270 Pls
+5961 1270 Pls
+5961 1271 Pls
+5961 1272 Pls
+5961 1272 Pls
+5961 1273 Pls
+5961 1274 Pls
+5961 1274 Pls
+5961 1275 Pls
+5961 1276 Pls
+5961 1276 Pls
+5961 1277 Pls
+5961 1278 Pls
+5961 1278 Pls
+5961 1279 Pls
+5961 1280 Pls
+5961 1280 Pls
+5961 1281 Pls
+5961 1282 Pls
+5961 1282 Pls
+5961 1283 Pls
+5961 1283 Pls
+5961 1284 Pls
+5961 1285 Pls
+5961 1285 Pls
+5961 1286 Pls
+5961 1287 Pls
+5961 1287 Pls
+5961 1288 Pls
+5961 1288 Pls
+5961 1289 Pls
+5961 1290 Pls
+5961 1290 Pls
+5961 1291 Pls
+5961 1291 Pls
+5961 1292 Pls
+5961 1293 Pls
+5961 1293 Pls
+5961 1294 Pls
+5961 1294 Pls
+5961 1295 Pls
+5961 1296 Pls
+5961 1296 Pls
+5961 1297 Pls
+5961 1297 Pls
+5961 1298 Pls
+5961 1298 Pls
+5961 1299 Pls
+5961 1300 Pls
+5961 1300 Pls
+5961 1301 Pls
+5961 1301 Pls
+5961 1302 Pls
+5961 1302 Pls
+5961 1303 Pls
+5961 1304 Pls
+5961 1304 Pls
+5961 1305 Pls
+5961 1305 Pls
+5961 1306 Pls
+5961 1306 Pls
+5961 1307 Pls
+5961 1307 Pls
+5961 1308 Pls
+5961 1308 Pls
+5961 1309 Pls
+5961 1310 Pls
+5961 1310 Pls
+5961 1311 Pls
+5961 1311 Pls
+5961 1312 Pls
+5961 1312 Pls
+5961 1313 Pls
+5961 1313 Pls
+5961 1314 Pls
+5961 1314 Pls
+5961 1315 Pls
+5961 1315 Pls
+5961 1316 Pls
+5961 1316 Pls
+5961 1317 Pls
+5961 1317 Pls
+5961 1318 Pls
+5961 1318 Pls
+5961 1319 Pls
+5961 1319 Pls
+5961 1320 Pls
+5961 1320 Pls
+5961 1321 Pls
+5961 1321 Pls
+5961 1322 Pls
+5961 1322 Pls
+5961 1323 Pls
+5961 1323 Pls
+5961 1324 Pls
+5961 1324 Pls
+5961 1325 Pls
+5961 1325 Pls
+5961 1326 Pls
+5961 1326 Pls
+5961 1327 Pls
+5961 1327 Pls
+5961 1328 Pls
+5961 1328 Pls
+5961 1329 Pls
+5961 1329 Pls
+5961 1330 Pls
+5961 1330 Pls
+5961 1331 Pls
+5961 1331 Pls
+5961 1332 Pls
+5961 1332 Pls
+5961 1332 Pls
+5961 1333 Pls
+5961 1333 Pls
+5961 1334 Pls
+5961 1334 Pls
+5961 1335 Pls
+5961 1335 Pls
+5961 1336 Pls
+5961 1336 Pls
+5961 1337 Pls
+5961 1337 Pls
+5961 1338 Pls
+5961 1338 Pls
+5961 1338 Pls
+5961 1339 Pls
+5961 1340 Pls
+5961 1340 Pls
+5961 1341 Pls
+5961 1341 Pls
+5961 1342 Pls
+5961 1342 Pls
+5961 1342 Pls
+5961 1343 Pls
+5961 1343 Pls
+5961 1344 Pls
+5961 1344 Pls
+5961 1345 Pls
+5961 1345 Pls
+5961 1345 Pls
+5961 1346 Pls
+5961 1346 Pls
+5961 1347 Pls
+5961 1347 Pls
+5961 1348 Pls
+5961 1348 Pls
+5961 1348 Pls
+5961 1349 Pls
+5961 1349 Pls
+5961 1350 Pls
+5961 1350 Pls
+5961 1350 Pls
+5961 1351 Pls
+5961 1351 Pls
+5961 1352 Pls
+5961 1352 Pls
+5961 1353 Pls
+5961 1353 Pls
+5961 1354 Pls
+5961 1354 Pls
+5961 1355 Pls
+5961 1355 Pls
+5961 1355 Pls
+5961 1356 Pls
+5961 1356 Pls
+5961 1357 Pls
+5961 1357 Pls
+5961 1358 Pls
+5961 1358 Pls
+5961 1359 Pls
+5961 1359 Pls
+5961 1360 Pls
+5961 1360 Pls
+5961 1361 Pls
+5961 1361 Pls
+5961 1361 Pls
+5961 1362 Pls
+5961 1362 Pls
+5961 1362 Pls
+5961 1363 Pls
+5961 1364 Pls
+5961 1364 Pls
+5961 1365 Pls
+5961 1365 Pls
+5961 1366 Pls
+5961 1366 Pls
+5961 1367 Pls
+5961 1367 Pls
+5961 1367 Pls
+5961 1368 Pls
+5961 1368 Pls
+5961 1369 Pls
+5961 1369 Pls
+5961 1369 Pls
+5961 1370 Pls
+5961 1370 Pls
+5961 1370 Pls
+5961 1371 Pls
+5961 1372 Pls
+5961 1372 Pls
+5961 1373 Pls
+5961 1373 Pls
+5961 1373 Pls
+5961 1374 Pls
+5961 1374 Pls
+5961 1375 Pls
+5961 1375 Pls
+5961 1375 Pls
+5961 1376 Pls
+5961 1376 Pls
+5961 1377 Pls
+5961 1377 Pls
+5961 1377 Pls
+5961 1378 Pls
+5961 1378 Pls
+5961 1378 Pls
+5961 1379 Pls
+5961 1379 Pls
+5961 1379 Pls
+5961 1380 Pls
+5961 1380 Pls
+5961 1380 Pls
+5961 1381 Pls
+5961 1381 Pls
+5961 1382 Pls
+5961 1382 Pls
+5961 1383 Pls
+5961 1383 Pls
+5961 1383 Pls
+5961 1384 Pls
+5961 1384 Pls
+5961 1384 Pls
+5961 1385 Pls
+5961 1385 Pls
+5961 1385 Pls
+5961 1386 Pls
+5961 1386 Pls
+5961 1386 Pls
+5961 1387 Pls
+5961 1387 Pls
+5961 1387 Pls
+5961 1388 Pls
+5961 1388 Pls
+5961 1389 Pls
+5961 1389 Pls
+5961 1389 Pls
+5961 1390 Pls
+5961 1390 Pls
+5961 1391 Pls
+5961 1391 Pls
+5961 1392 Pls
+5961 1392 Pls
+5961 1392 Pls
+5961 1393 Pls
+5961 1393 Pls
+5961 1393 Pls
+5961 1394 Pls
+5961 1394 Pls
+5961 1394 Pls
+5961 1395 Pls
+5961 1395 Pls
+5961 1396 Pls
+5961 1396 Pls
+5961 1396 Pls
+5961 1397 Pls
+5961 1397 Pls
+5961 1397 Pls
+5961 1398 Pls
+5961 1398 Pls
+5961 1398 Pls
+5961 1399 Pls
+5961 1400 Pls
+5961 1401 Pls
+5961 1401 Pls
+5961 1401 Pls
+5961 1402 Pls
+5961 1402 Pls
+5961 1403 Pls
+5961 1403 Pls
+5961 1404 Pls
+5961 1404 Pls
+5961 1404 Pls
+5961 1405 Pls
+5961 1405 Pls
+5961 1405 Pls
+5961 1406 Pls
+5961 1406 Pls
+5961 1406 Pls
+5961 1407 Pls
+5961 1407 Pls
+5961 1408 Pls
+5961 1408 Pls
+5961 1408 Pls
+5961 1408 Pls
+5961 1409 Pls
+5961 1409 Pls
+5961 1409 Pls
+5961 1410 Pls
+5961 1410 Pls
+5961 1410 Pls
+5961 1410 Pls
+5961 1411 Pls
+5961 1411 Pls
+5961 1411 Pls
+5961 1412 Pls
+5961 1412 Pls
+5961 1412 Pls
+5961 1412 Pls
+5961 1414 Pls
+5961 1415 Pls
+5961 1416 Pls
+5961 1416 Pls
+5961 1416 Pls
+5961 1417 Pls
+5961 1417 Pls
+5961 1418 Pls
+5961 1418 Pls
+5961 1418 Pls
+5961 1419 Pls
+5961 1419 Pls
+5961 1419 Pls
+5961 1419 Pls
+5961 1420 Pls
+5961 1420 Pls
+5961 1421 Pls
+5961 1421 Pls
+5961 1421 Pls
+5961 1422 Pls
+5961 1422 Pls
+5961 1422 Pls
+5961 1423 Pls
+5961 1423 Pls
+5961 1423 Pls
+5961 1424 Pls
+5961 1424 Pls
+5961 1424 Pls
+5961 1424 Pls
+5961 1425 Pls
+5961 1426 Pls
+5961 1426 Pls
+5961 1427 Pls
+5961 1427 Pls
+5961 1427 Pls
+5961 1428 Pls
+5961 1428 Pls
+5961 1429 Pls
+5961 1429 Pls
+5961 1430 Pls
+5961 1430 Pls
+5961 1430 Pls
+5961 1431 Pls
+5961 1431 Pls
+5961 1431 Pls
+5961 1432 Pls
+5961 1432 Pls
+5961 1432 Pls
+5961 1433 Pls
+5961 1433 Pls
+5961 1434 Pls
+5961 1434 Pls
+5961 1435 Pls
+5961 1435 Pls
+5961 1435 Pls
+5961 1436 Pls
+5961 1436 Pls
+5961 1437 Pls
+5961 1437 Pls
+5961 1438 Pls
+5961 1439 Pls
+5961 1440 Pls
+5961 1440 Pls
+5961 1440 Pls
+5961 1440 Pls
+5961 1441 Pls
+5961 1441 Pls
+5961 1441 Pls
+5961 1443 Pls
+5961 1444 Pls
+5961 1444 Pls
+5961 1445 Pls
+5961 1445 Pls
+5961 1446 Pls
+5961 1446 Pls
+5961 1447 Pls
+5961 1447 Pls
+5961 1447 Pls
+5961 1448 Pls
+5961 1448 Pls
+5961 1450 Pls
+5961 1451 Pls
+5961 1452 Pls
+5961 1452 Pls
+5961 1452 Pls
+5961 1453 Pls
+5961 1453 Pls
+5961 1453 Pls
+5961 1454 Pls
+5961 1454 Pls
+5961 1455 Pls
+5961 1455 Pls
+5961 1455 Pls
+5961 1456 Pls
+5961 1457 Pls
+5961 1457 Pls
+5961 1457 Pls
+5961 1458 Pls
+5961 1458 Pls
+5961 1459 Pls
+5961 1459 Pls
+5961 1459 Pls
+5961 1459 Pls
+5961 1460 Pls
+5961 1462 Pls
+5961 1463 Pls
+5961 1463 Pls
+5961 1463 Pls
+5961 1464 Pls
+5961 1464 Pls
+5961 1464 Pls
+5961 1465 Pls
+5961 1466 Pls
+5961 1466 Pls
+5961 1467 Pls
+5961 1467 Pls
+5961 1468 Pls
+5961 1468 Pls
+5961 1468 Pls
+5961 1469 Pls
+5961 1469 Pls
+5961 1469 Pls
+5961 1470 Pls
+5961 1470 Pls
+5961 1470 Pls
+5961 1473 Pls
+5961 1474 Pls
+5961 1474 Pls
+5961 1475 Pls
+5961 1475 Pls
+5961 1475 Pls
+5961 1478 Pls
+5961 1478 Pls
+5961 1478 Pls
+5961 1478 Pls
+5961 1478 Pls
+5961 1479 Pls
+5961 1479 Pls
+5961 1480 Pls
+5961 1481 Pls
+5961 1481 Pls
+5961 1481 Pls
+5961 1481 Pls
+5961 1482 Pls
+5961 1483 Pls
+5961 1484 Pls
+5961 1485 Pls
+5961 1485 Pls
+5961 1487 Pls
+5961 1487 Pls
+5961 1488 Pls
+5961 1488 Pls
+5961 1489 Pls
+5961 1489 Pls
+5961 1491 Pls
+5961 1491 Pls
+5961 1492 Pls
+5961 1493 Pls
+5961 1493 Pls
+5961 1495 Pls
+5961 1495 Pls
+5961 1495 Pls
+5961 1495 Pls
+5961 1495 Pls
+5961 1496 Pls
+5961 1496 Pls
+5961 1497 Pls
+5961 1500 Pls
+5961 1500 Pls
+5961 1501 Pls
+5961 1502 Pls
+5961 1503 Pls
+5961 1504 Pls
+5961 1504 Pls
+5961 1504 Pls
+5961 1505 Pls
+5961 1505 Pls
+5961 1506 Pls
+5961 1506 Pls
+5961 1511 Pls
+5961 1512 Pls
+5961 1514 Pls
+5961 1514 Pls
+5961 1515 Pls
+5961 1515 Pls
+5961 1516 Pls
+5961 1517 Pls
+5961 1518 Pls
+5961 1519 Pls
+5961 1519 Pls
+5961 1519 Pls
+5961 1522 Pls
+5961 1522 Pls
+5961 1522 Pls
+5961 1523 Pls
+5961 1523 Pls
+5961 1523 Pls
+5961 1524 Pls
+5961 1524 Pls
+5961 1526 Pls
+5961 1527 Pls
+5961 1527 Pls
+5961 1527 Pls
+5961 1528 Pls
+5961 1528 Pls
+5961 1530 Pls
+5961 1531 Pls
+5961 1531 Pls
+5961 1531 Pls
+5961 1532 Pls
+5961 1533 Pls
+5961 1533 Pls
+5961 1534 Pls
+5961 1535 Pls
+5961 1535 Pls
+5961 1536 Pls
+5961 1536 Pls
+5961 1538 Pls
+5961 1541 Pls
+5961 1542 Pls
+5961 1542 Pls
+5961 1543 Pls
+5961 1543 Pls
+5961 1545 Pls
+5961 1546 Pls
+5961 1547 Pls
+5961 1548 Pls
+5961 1550 Pls
+5961 1551 Pls
+5961 1553 Pls
+5961 1553 Pls
+5961 1553 Pls
+5961 1554 Pls
+5961 1554 Pls
+5961 1555 Pls
+5961 1557 Pls
+5961 1558 Pls
+5961 1562 Pls
+5961 1562 Pls
+5961 1563 Pls
+5961 1564 Pls
+5961 1565 Pls
+5961 1569 Pls
+5961 1569 Pls
+5961 1570 Pls
+5961 1570 Pls
+5961 1571 Pls
+5961 1571 Pls
+5961 1574 Pls
+5961 1575 Pls
+5961 1575 Pls
+5961 1577 Pls
+5961 1577 Pls
+5961 1578 Pls
+5961 1578 Pls
+5961 1579 Pls
+5961 1582 Pls
+5961 1583 Pls
+5961 1585 Pls
+5961 1587 Pls
+5961 1587 Pls
+5961 1588 Pls
+5961 1589 Pls
+5961 1592 Pls
+5961 1594 Pls
+5961 1598 Pls
+5961 1599 Pls
+5961 1600 Pls
+5961 1600 Pls
+5961 1601 Pls
+5961 1604 Pls
+5961 1606 Pls
+5961 1607 Pls
+5961 1607 Pls
+5961 1608 Pls
+5961 1609 Pls
+5961 1610 Pls
+5961 1610 Pls
+5961 1611 Pls
+5961 1615 Pls
+5961 1616 Pls
+5961 1618 Pls
+5961 1621 Pls
+5961 1621 Pls
+5961 1624 Pls
+5961 1625 Pls
+5961 1626 Pls
+5961 1627 Pls
+5961 1631 Pls
+5961 1637 Pls
+5961 1637 Pls
+5961 1638 Pls
+5961 1644 Pls
+5961 1646 Pls
+5961 1647 Pls
+5961 1648 Pls
+5961 1649 Pls
+5961 1653 Pls
+5961 1658 Pls
+5961 1659 Pls
+5961 1660 Pls
+5961 1663 Pls
+5961 1664 Pls
+5961 1669 Pls
+5961 1670 Pls
+5961 1672 Pls
+5961 1673 Pls
+5961 1678 Pls
+5961 1681 Pls
+5961 1690 Pls
+5961 1690 Pls
+5961 1694 Pls
+5961 1700 Pls
+5961 1706 Pls
+5961 1707 Pls
+5961 1713 Pls
+5961 1721 Pls
+5961 1727 Pls
+5961 1737 Pls
+5961 1737 Pls
+5961 1743 Pls
+5961 1744 Pls
+5961 1760 Pls
+5961 1785 Pls
+5961 1786 Pls
+5961 1787 Pls
+5961 1796 Pls
+5961 1803 Pls
+5961 1803 Pls
+5961 1804 Pls
+5961 1827 Pls
+5961 1838 Pls
+5961 1842 Pls
+5961 1856 Pls
+5961 1872 Pls
+5961 1878 Pls
+5961 1878 Pls
+5961 1935 Pls
+6935 1958 Pls
+6935 2126 Pls
+6810 2370 Pls
+1.000 UL
+LTb
+4258 280 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 5023 M
+2920 0 V
+1.000 UL
+LTb
+4258 5023 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 4653 M
+2920 0 V
+1.000 UL
+LTb
+4258 4653 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 4282 M
+2920 0 V
+1.000 UL
+LTb
+4258 4282 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 3912 M
+2920 0 V
+1.000 UL
+LTb
+4258 3912 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 3541 M
+2920 0 V
+1.000 UL
+LTb
+4258 3541 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 3171 M
+2920 0 V
+1.000 UL
+LTb
+4258 3171 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 2800 M
+2920 0 V
+1.000 UL
+LTb
+4258 2800 M
+63 0 V
+2857 0 R
+-63 0 V
+-2941 0 R
+( 1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4258 2800 M
+0 2223 V
+1.000 UL
+LTb
+4258 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+4745 2800 M
+0 2223 V
+1.000 UL
+LTb
+4745 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 2) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+5231 2800 M
+0 2223 V
+1.000 UL
+LTb
+5231 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 4) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+5718 2800 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+5718 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 6) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+6205 2800 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+6205 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 8) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+6691 2800 M
+0 2020 V
+0 140 R
+0 63 V
+1.000 UL
+LTb
+6691 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTa
+7178 2800 M
+0 2223 V
+1.000 UL
+LTb
+7178 2800 M
+0 63 V
+0 2160 R
+0 -63 V
+0 -2300 R
+( 12) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4258 2800 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+1.000 UP
+1.000 UL
+LT0
+LTb
+6527 4890 M
+(min-dom/ddeg) Rshow
+LT0
+4501 2800 Pls
+4988 2977 Pls
+4988 3059 Pls
+4988 3113 Pls
+4988 3154 Pls
+4988 3186 Pls
+4988 3213 Pls
+4988 3236 Pls
+4988 3256 Pls
+4988 3274 Pls
+4988 3290 Pls
+4988 3305 Pls
+4988 3318 Pls
+4988 3330 Pls
+4988 3342 Pls
+4988 3353 Pls
+4988 3363 Pls
+4988 3372 Pls
+4988 3381 Pls
+4988 3389 Pls
+4988 3398 Pls
+4988 3405 Pls
+4988 3413 Pls
+4988 3420 Pls
+4988 3426 Pls
+4988 3433 Pls
+4988 3439 Pls
+4988 3445 Pls
+4988 3451 Pls
+4988 3456 Pls
+4988 3461 Pls
+4988 3467 Pls
+4988 3472 Pls
+4988 3477 Pls
+4988 3481 Pls
+4988 3486 Pls
+4988 3490 Pls
+4988 3495 Pls
+4988 3499 Pls
+4988 3503 Pls
+4988 3507 Pls
+4988 3511 Pls
+4988 3515 Pls
+4988 3519 Pls
+4988 3522 Pls
+4988 3526 Pls
+4988 3529 Pls
+4988 3533 Pls
+4988 3536 Pls
+4988 3539 Pls
+4988 3543 Pls
+4988 3546 Pls
+4988 3549 Pls
+4988 3552 Pls
+4988 3555 Pls
+4988 3558 Pls
+4988 3561 Pls
+4988 3563 Pls
+4988 3566 Pls
+4988 3569 Pls
+4988 3572 Pls
+4988 3574 Pls
+4988 3577 Pls
+4988 3579 Pls
+4988 3582 Pls
+4988 3584 Pls
+4988 3587 Pls
+4988 3589 Pls
+4988 3592 Pls
+4988 3594 Pls
+4988 3596 Pls
+4988 3599 Pls
+4988 3601 Pls
+4988 3603 Pls
+4988 3605 Pls
+4988 3607 Pls
+4988 3609 Pls
+4988 3612 Pls
+4988 3614 Pls
+4988 3616 Pls
+4988 3618 Pls
+4988 3620 Pls
+4988 3622 Pls
+4988 3624 Pls
+4988 3625 Pls
+4988 3627 Pls
+4988 3629 Pls
+4988 3631 Pls
+4988 3633 Pls
+4988 3635 Pls
+4988 3636 Pls
+4988 3638 Pls
+4988 3640 Pls
+4988 3642 Pls
+4988 3643 Pls
+4988 3645 Pls
+4988 3647 Pls
+4988 3648 Pls
+4988 3650 Pls
+4988 3652 Pls
+4988 3653 Pls
+4988 3655 Pls
+4988 3657 Pls
+4988 3658 Pls
+4988 3660 Pls
+4988 3661 Pls
+4988 3663 Pls
+4988 3664 Pls
+5475 3664 Pls
+5475 3666 Pls
+5475 3667 Pls
+5475 3669 Pls
+5475 3670 Pls
+5475 3671 Pls
+5475 3673 Pls
+5475 3674 Pls
+5475 3676 Pls
+5475 3677 Pls
+5475 3678 Pls
+5475 3680 Pls
+5475 3681 Pls
+5475 3683 Pls
+5475 3684 Pls
+5475 3685 Pls
+5475 3686 Pls
+5475 3688 Pls
+5475 3689 Pls
+5475 3690 Pls
+5475 3692 Pls
+5475 3693 Pls
+5475 3694 Pls
+5475 3695 Pls
+5475 3697 Pls
+5475 3698 Pls
+5475 3699 Pls
+5475 3700 Pls
+5475 3701 Pls
+5475 3703 Pls
+5475 3704 Pls
+5475 3705 Pls
+5475 3706 Pls
+5475 3707 Pls
+5475 3708 Pls
+5475 3710 Pls
+5475 3711 Pls
+5475 3712 Pls
+5475 3713 Pls
+5475 3714 Pls
+5475 3715 Pls
+5475 3716 Pls
+5475 3717 Pls
+5475 3718 Pls
+5475 3719 Pls
+5475 3720 Pls
+5475 3721 Pls
+5475 3723 Pls
+5475 3724 Pls
+5475 3725 Pls
+5475 3726 Pls
+5475 3727 Pls
+5475 3728 Pls
+5475 3729 Pls
+5475 3730 Pls
+5475 3731 Pls
+5475 3732 Pls
+5475 3733 Pls
+5475 3734 Pls
+5475 3735 Pls
+5475 3736 Pls
+5475 3736 Pls
+5475 3737 Pls
+5475 3738 Pls
+5475 3739 Pls
+5475 3740 Pls
+5475 3741 Pls
+5475 3742 Pls
+5475 3743 Pls
+5475 3744 Pls
+5475 3745 Pls
+5475 3746 Pls
+5475 3747 Pls
+5475 3748 Pls
+5475 3748 Pls
+5475 3749 Pls
+5475 3750 Pls
+5475 3751 Pls
+5475 3752 Pls
+5475 3753 Pls
+5475 3754 Pls
+5475 3755 Pls
+5475 3755 Pls
+5475 3756 Pls
+5475 3757 Pls
+5475 3758 Pls
+5475 3759 Pls
+5475 3760 Pls
+5475 3760 Pls
+5475 3761 Pls
+5475 3762 Pls
+5475 3763 Pls
+5475 3764 Pls
+5475 3764 Pls
+5475 3765 Pls
+5475 3766 Pls
+5475 3767 Pls
+5475 3768 Pls
+5475 3768 Pls
+5475 3769 Pls
+5475 3770 Pls
+5475 3771 Pls
+5475 3772 Pls
+5475 3772 Pls
+5475 3773 Pls
+5475 3774 Pls
+5475 3775 Pls
+5475 3775 Pls
+5475 3776 Pls
+5475 3777 Pls
+5475 3778 Pls
+5475 3778 Pls
+5475 3779 Pls
+5475 3780 Pls
+5475 3780 Pls
+5475 3781 Pls
+5475 3782 Pls
+5961 3782 Pls
+5961 3783 Pls
+5961 3783 Pls
+5961 3784 Pls
+5961 3785 Pls
+5961 3785 Pls
+5961 3786 Pls
+5961 3787 Pls
+5961 3788 Pls
+5961 3788 Pls
+5961 3789 Pls
+5961 3790 Pls
+5961 3790 Pls
+5961 3791 Pls
+5961 3792 Pls
+5961 3792 Pls
+5961 3793 Pls
+5961 3794 Pls
+5961 3794 Pls
+5961 3795 Pls
+5961 3796 Pls
+5961 3796 Pls
+5961 3797 Pls
+5961 3798 Pls
+5961 3798 Pls
+5961 3799 Pls
+5961 3800 Pls
+5961 3800 Pls
+5961 3801 Pls
+5961 3802 Pls
+5961 3802 Pls
+5961 3803 Pls
+5961 3803 Pls
+5961 3804 Pls
+5961 3805 Pls
+5961 3805 Pls
+5961 3806 Pls
+5961 3807 Pls
+5961 3807 Pls
+5961 3808 Pls
+5961 3808 Pls
+5961 3809 Pls
+5961 3810 Pls
+5961 3810 Pls
+5961 3811 Pls
+5961 3811 Pls
+5961 3812 Pls
+5961 3813 Pls
+5961 3813 Pls
+5961 3814 Pls
+5961 3814 Pls
+5961 3815 Pls
+5961 3816 Pls
+5961 3816 Pls
+5961 3817 Pls
+5961 3817 Pls
+5961 3818 Pls
+5961 3818 Pls
+5961 3819 Pls
+5961 3820 Pls
+5961 3820 Pls
+5961 3821 Pls
+5961 3821 Pls
+5961 3822 Pls
+5961 3822 Pls
+5961 3823 Pls
+5961 3824 Pls
+5961 3824 Pls
+5961 3825 Pls
+5961 3825 Pls
+5961 3826 Pls
+5961 3826 Pls
+5961 3827 Pls
+5961 3827 Pls
+5961 3828 Pls
+5961 3828 Pls
+5961 3829 Pls
+5961 3830 Pls
+5961 3830 Pls
+5961 3831 Pls
+5961 3831 Pls
+5961 3832 Pls
+5961 3832 Pls
+5961 3833 Pls
+5961 3833 Pls
+5961 3834 Pls
+5961 3834 Pls
+5961 3835 Pls
+5961 3835 Pls
+5961 3836 Pls
+5961 3836 Pls
+5961 3837 Pls
+5961 3837 Pls
+5961 3838 Pls
+5961 3838 Pls
+5961 3839 Pls
+5961 3839 Pls
+5961 3840 Pls
+5961 3840 Pls
+5961 3841 Pls
+5961 3841 Pls
+5961 3842 Pls
+5961 3842 Pls
+5961 3843 Pls
+5961 3843 Pls
+5961 3844 Pls
+5961 3844 Pls
+5961 3845 Pls
+5961 3845 Pls
+5961 3846 Pls
+5961 3846 Pls
+5961 3847 Pls
+5961 3847 Pls
+5961 3848 Pls
+5961 3848 Pls
+5961 3849 Pls
+5961 3849 Pls
+5961 3850 Pls
+5961 3850 Pls
+5961 3851 Pls
+5961 3851 Pls
+5961 3852 Pls
+5961 3852 Pls
+5961 3852 Pls
+5961 3853 Pls
+5961 3853 Pls
+5961 3854 Pls
+5961 3854 Pls
+5961 3855 Pls
+5961 3855 Pls
+5961 3856 Pls
+5961 3856 Pls
+5961 3857 Pls
+5961 3857 Pls
+5961 3858 Pls
+5961 3858 Pls
+5961 3858 Pls
+5961 3859 Pls
+5961 3859 Pls
+5961 3860 Pls
+5961 3860 Pls
+5961 3861 Pls
+5961 3861 Pls
+5961 3862 Pls
+5961 3862 Pls
+5961 3862 Pls
+5961 3863 Pls
+5961 3863 Pls
+5961 3864 Pls
+5961 3864 Pls
+5961 3865 Pls
+5961 3865 Pls
+5961 3866 Pls
+5961 3866 Pls
+5961 3867 Pls
+5961 3867 Pls
+5961 3868 Pls
+5961 3868 Pls
+5961 3868 Pls
+5961 3869 Pls
+5961 3869 Pls
+5961 3870 Pls
+5961 3870 Pls
+5961 3870 Pls
+5961 3871 Pls
+5961 3871 Pls
+5961 3872 Pls
+5961 3872 Pls
+5961 3873 Pls
+5961 3873 Pls
+5961 3873 Pls
+5961 3874 Pls
+5961 3874 Pls
+5961 3875 Pls
+5961 3875 Pls
+5961 3876 Pls
+5961 3876 Pls
+5961 3877 Pls
+5961 3877 Pls
+5961 3877 Pls
+5961 3878 Pls
+5961 3878 Pls
+5961 3879 Pls
+5961 3879 Pls
+5961 3880 Pls
+5961 3880 Pls
+5961 3881 Pls
+5961 3881 Pls
+5961 3881 Pls
+5961 3882 Pls
+5961 3882 Pls
+5961 3882 Pls
+5961 3883 Pls
+5961 3883 Pls
+5961 3884 Pls
+5961 3884 Pls
+5961 3884 Pls
+5961 3885 Pls
+5961 3886 Pls
+5961 3886 Pls
+5961 3887 Pls
+5961 3887 Pls
+5961 3887 Pls
+5961 3888 Pls
+5961 3889 Pls
+5961 3889 Pls
+5961 3889 Pls
+5961 3890 Pls
+5961 3890 Pls
+5961 3890 Pls
+5961 3891 Pls
+5961 3891 Pls
+5961 3892 Pls
+5961 3892 Pls
+5961 3893 Pls
+5961 3893 Pls
+5961 3893 Pls
+5961 3894 Pls
+5961 3894 Pls
+5961 3894 Pls
+5961 3895 Pls
+5961 3895 Pls
+5961 3895 Pls
+5961 3896 Pls
+5961 3897 Pls
+5961 3897 Pls
+5961 3897 Pls
+5961 3898 Pls
+5961 3899 Pls
+5961 3899 Pls
+5961 3899 Pls
+5961 3900 Pls
+5961 3900 Pls
+5961 3901 Pls
+5961 3901 Pls
+5961 3901 Pls
+5961 3902 Pls
+5961 3902 Pls
+5961 3903 Pls
+5961 3903 Pls
+5961 3904 Pls
+5961 3904 Pls
+5961 3904 Pls
+5961 3905 Pls
+5961 3905 Pls
+5961 3905 Pls
+5961 3906 Pls
+5961 3906 Pls
+5961 3906 Pls
+5961 3907 Pls
+5961 3908 Pls
+5961 3909 Pls
+5961 3909 Pls
+5961 3909 Pls
+5961 3910 Pls
+5961 3910 Pls
+5961 3910 Pls
+5961 3911 Pls
+5961 3911 Pls
+5961 3912 Pls
+5961 3913 Pls
+5961 3913 Pls
+5961 3913 Pls
+5961 3914 Pls
+5961 3914 Pls
+5961 3915 Pls
+5961 3915 Pls
+5961 3915 Pls
+5961 3915 Pls
+5961 3916 Pls
+5961 3916 Pls
+5961 3917 Pls
+5961 3917 Pls
+5961 3918 Pls
+5961 3919 Pls
+5961 3920 Pls
+5961 3920 Pls
+5961 3920 Pls
+5961 3921 Pls
+5961 3921 Pls
+5961 3922 Pls
+5961 3922 Pls
+5961 3923 Pls
+5961 3923 Pls
+5961 3924 Pls
+5961 3924 Pls
+5961 3925 Pls
+5961 3925 Pls
+5961 3926 Pls
+5961 3926 Pls
+5961 3927 Pls
+5961 3927 Pls
+5961 3927 Pls
+5961 3928 Pls
+5961 3928 Pls
+5961 3929 Pls
+5961 3929 Pls
+5961 3930 Pls
+5961 3930 Pls
+5961 3930 Pls
+5961 3930 Pls
+5961 3931 Pls
+5961 3931 Pls
+5961 3932 Pls
+5961 3932 Pls
+5961 3932 Pls
+5961 3933 Pls
+5961 3933 Pls
+5961 3934 Pls
+5961 3934 Pls
+5961 3934 Pls
+5961 3935 Pls
+5961 3935 Pls
+5961 3935 Pls
+5961 3936 Pls
+5961 3936 Pls
+5961 3937 Pls
+5961 3937 Pls
+5961 3937 Pls
+5961 3938 Pls
+5961 3938 Pls
+5961 3938 Pls
+5961 3939 Pls
+5961 3939 Pls
+5961 3941 Pls
+5961 3941 Pls
+5961 3941 Pls
+5961 3942 Pls
+5961 3942 Pls
+5961 3942 Pls
+5961 3943 Pls
+5961 3943 Pls
+5961 3943 Pls
+5961 3944 Pls
+5961 3944 Pls
+5961 3944 Pls
+5961 3945 Pls
+5961 3945 Pls
+5961 3946 Pls
+5961 3946 Pls
+5961 3946 Pls
+5961 3947 Pls
+5961 3947 Pls
+5961 3947 Pls
+5961 3948 Pls
+5961 3949 Pls
+5961 3950 Pls
+5961 3950 Pls
+5961 3951 Pls
+5961 3951 Pls
+5961 3951 Pls
+5961 3953 Pls
+5961 3953 Pls
+5961 3953 Pls
+5961 3953 Pls
+5961 3954 Pls
+5961 3955 Pls
+5961 3955 Pls
+5961 3955 Pls
+5961 3956 Pls
+5961 3957 Pls
+5961 3957 Pls
+5961 3958 Pls
+5961 3958 Pls
+5961 3958 Pls
+5961 3959 Pls
+5961 3959 Pls
+5961 3959 Pls
+5961 3959 Pls
+5961 3960 Pls
+5961 3961 Pls
+5961 3961 Pls
+5961 3961 Pls
+5961 3961 Pls
+5961 3963 Pls
+5961 3963 Pls
+5961 3963 Pls
+5961 3963 Pls
+5961 3964 Pls
+5961 3964 Pls
+5961 3965 Pls
+5961 3965 Pls
+5961 3965 Pls
+5961 3965 Pls
+5961 3966 Pls
+5961 3966 Pls
+5961 3967 Pls
+5961 3967 Pls
+5961 3967 Pls
+5961 3968 Pls
+5961 3968 Pls
+5961 3968 Pls
+5961 3969 Pls
+5961 3969 Pls
+5961 3970 Pls
+5961 3970 Pls
+5961 3970 Pls
+5961 3971 Pls
+5961 3971 Pls
+5961 3972 Pls
+5961 3973 Pls
+5961 3974 Pls
+5961 3974 Pls
+5961 3974 Pls
+5961 3974 Pls
+5961 3974 Pls
+5961 3975 Pls
+5961 3975 Pls
+5961 3977 Pls
+5961 3977 Pls
+5961 3978 Pls
+5961 3979 Pls
+5961 3980 Pls
+5961 3981 Pls
+5961 3982 Pls
+5961 3983 Pls
+5961 3984 Pls
+5961 3984 Pls
+5961 3985 Pls
+5961 3985 Pls
+5961 3986 Pls
+5961 3986 Pls
+5961 3986 Pls
+5961 3987 Pls
+5961 3988 Pls
+5961 3989 Pls
+5961 3989 Pls
+5961 3989 Pls
+5961 3989 Pls
+5961 3990 Pls
+5961 3990 Pls
+5961 3990 Pls
+5961 3991 Pls
+5961 3991 Pls
+5961 3992 Pls
+5961 3992 Pls
+5961 3993 Pls
+5961 3994 Pls
+5961 3994 Pls
+5961 3995 Pls
+5961 3995 Pls
+5961 3996 Pls
+5961 3996 Pls
+5961 3997 Pls
+5961 3997 Pls
+5961 3997 Pls
+5961 3997 Pls
+5961 3998 Pls
+5961 3998 Pls
+5961 3999 Pls
+5961 4000 Pls
+5961 4000 Pls
+5961 4001 Pls
+5961 4001 Pls
+5961 4002 Pls
+5961 4002 Pls
+5961 4002 Pls
+5961 4003 Pls
+5961 4003 Pls
+5961 4003 Pls
+5961 4004 Pls
+5961 4004 Pls
+5961 4005 Pls
+5961 4006 Pls
+5961 4008 Pls
+5961 4008 Pls
+5961 4008 Pls
+5961 4008 Pls
+5961 4009 Pls
+5961 4010 Pls
+5961 4010 Pls
+5961 4010 Pls
+5961 4011 Pls
+5961 4011 Pls
+5961 4011 Pls
+5961 4013 Pls
+5961 4013 Pls
+5961 4014 Pls
+5961 4014 Pls
+5961 4017 Pls
+5961 4017 Pls
+5961 4017 Pls
+5961 4018 Pls
+5961 4018 Pls
+5961 4019 Pls
+5961 4021 Pls
+5961 4021 Pls
+5961 4021 Pls
+5961 4022 Pls
+5961 4022 Pls
+5961 4022 Pls
+5961 4023 Pls
+5961 4023 Pls
+5961 4023 Pls
+5961 4023 Pls
+5961 4025 Pls
+5961 4026 Pls
+5961 4026 Pls
+5961 4027 Pls
+5961 4028 Pls
+5961 4028 Pls
+5961 4029 Pls
+5961 4029 Pls
+5961 4030 Pls
+5961 4031 Pls
+5961 4032 Pls
+5961 4032 Pls
+5961 4032 Pls
+5961 4033 Pls
+5961 4034 Pls
+5961 4034 Pls
+5961 4036 Pls
+5961 4037 Pls
+5961 4038 Pls
+5961 4040 Pls
+5961 4040 Pls
+5961 4041 Pls
+5961 4042 Pls
+5961 4042 Pls
+5961 4042 Pls
+5961 4043 Pls
+5961 4044 Pls
+5961 4044 Pls
+5961 4045 Pls
+5961 4046 Pls
+5961 4048 Pls
+5961 4048 Pls
+5961 4048 Pls
+5961 4051 Pls
+5961 4051 Pls
+5961 4053 Pls
+5961 4053 Pls
+5961 4054 Pls
+5961 4054 Pls
+5961 4055 Pls
+5961 4056 Pls
+5961 4056 Pls
+5961 4057 Pls
+5961 4057 Pls
+5961 4058 Pls
+5961 4060 Pls
+5961 4063 Pls
+5961 4063 Pls
+5961 4064 Pls
+5961 4064 Pls
+5961 4066 Pls
+5961 4066 Pls
+5961 4068 Pls
+5961 4069 Pls
+5961 4072 Pls
+5961 4072 Pls
+5961 4076 Pls
+5961 4076 Pls
+5961 4077 Pls
+5961 4078 Pls
+5961 4078 Pls
+5961 4078 Pls
+5961 4079 Pls
+5961 4080 Pls
+5961 4081 Pls
+5961 4082 Pls
+5961 4083 Pls
+5961 4084 Pls
+5961 4085 Pls
+5961 4086 Pls
+5961 4087 Pls
+5961 4088 Pls
+5961 4090 Pls
+5961 4092 Pls
+5961 4092 Pls
+5961 4094 Pls
+5961 4094 Pls
+5961 4095 Pls
+5961 4096 Pls
+5961 4097 Pls
+5961 4098 Pls
+5961 4101 Pls
+5961 4101 Pls
+5961 4101 Pls
+5961 4104 Pls
+5961 4104 Pls
+5961 4104 Pls
+5961 4106 Pls
+5961 4106 Pls
+5961 4108 Pls
+5961 4109 Pls
+5961 4109 Pls
+5961 4109 Pls
+5961 4112 Pls
+5961 4113 Pls
+5961 4113 Pls
+5961 4117 Pls
+5961 4119 Pls
+5961 4120 Pls
+5961 4121 Pls
+5961 4121 Pls
+5961 4121 Pls
+5961 4122 Pls
+5961 4124 Pls
+5961 4124 Pls
+5961 4126 Pls
+5961 4126 Pls
+5961 4127 Pls
+5961 4128 Pls
+5961 4130 Pls
+5961 4131 Pls
+5961 4133 Pls
+5961 4135 Pls
+5961 4135 Pls
+5961 4136 Pls
+5961 4136 Pls
+5961 4138 Pls
+5961 4140 Pls
+5961 4141 Pls
+5961 4145 Pls
+5961 4147 Pls
+5961 4151 Pls
+5961 4153 Pls
+5961 4159 Pls
+5961 4163 Pls
+5961 4166 Pls
+5961 4168 Pls
+5961 4169 Pls
+5961 4171 Pls
+5961 4171 Pls
+5961 4172 Pls
+5961 4172 Pls
+5961 4172 Pls
+5961 4173 Pls
+5961 4173 Pls
+5961 4179 Pls
+5961 4179 Pls
+5961 4182 Pls
+5961 4186 Pls
+5961 4207 Pls
+5961 4207 Pls
+5961 4211 Pls
+5961 4216 Pls
+5961 4220 Pls
+5961 4221 Pls
+5961 4221 Pls
+5961 4224 Pls
+5961 4224 Pls
+5961 4224 Pls
+5961 4227 Pls
+5961 4229 Pls
+5961 4229 Pls
+5961 4232 Pls
+5961 4235 Pls
+5961 4240 Pls
+5961 4245 Pls
+5961 4254 Pls
+5961 4257 Pls
+5961 4258 Pls
+5961 4260 Pls
+5961 4266 Pls
+5961 4280 Pls
+5961 4286 Pls
+5961 4290 Pls
+5961 4292 Pls
+5961 4297 Pls
+5961 4301 Pls
+5961 4304 Pls
+5961 4312 Pls
+5961 4331 Pls
+5961 4338 Pls
+5961 4355 Pls
+5961 4359 Pls
+5961 4372 Pls
+5961 4386 Pls
+5961 4424 Pls
+5961 4443 Pls
+5961 4456 Pls
+5961 4470 Pls
+5961 4490 Pls
+5961 4523 Pls
+6810 4890 Pls
+1.000 UL
+LTb
+4258 2800 M
+2920 0 V
+0 2223 V
+-2920 0 V
+0 -2223 V
+1.000 UP
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: Century Schoolbook

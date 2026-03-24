@@ -1,0 +1,82 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Comment hiding macro:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%un-comment this line to show comments
+%\newcommand{\comment}[1]{#1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%un-comment this line to hide comments
+\newcommand{\tccomment}[1]{}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%un-comment this line to show comments (but also comment out the other reviewcomment command )
+%\newcommand{\reviewcomment}[3]{\reviewcommentcmd{#1}{#2}{#3} }
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%un-comment this line to hide comments
+\newcommand{\reviewcomment}[3]{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\newtheorem{mytheorem}{Theorem}
+\newcommand{\myproof}{\noindent {\bf Proof:\ \ }}
+\newcommand{\myqed}{\mbox{$\diamond$}}
+
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{Conjecture}{Conjecture}[section]
+% environments
+\def\halmos{\mbox{\hspace*{1pc}$\Box$}}
+\newcommand{\Mhalmos}{\hfill $\halmos$}
+\newcommand{\leavebigvspace}{\par \addvspace{\bigskipamount}}
+\def\theexample{\thesection.\arabic{example}}
+\newtheorem{Example}{Example}[section]
+\newenvironment{Examplen}
+{\begin{Example}%
+\def\p@example{\theexample} \em}%
+{{$\phantom{a}$%
+%\hfill$\diamond$
+\leavebigvspace}%
+\end{Example}}
+\def\thetheorem{\arabic{theorem}}
+\newtheorem{Theorem}{Theorem}[section]
+\newenvironment{Theoremn}
+{\begin{Theorem}%
+\def\p@theorem{\thetheorem} \em}%
+{{$\phantom{a}$}\end{Theorem}}
+\def\thedefinition{\arabic{definition}}
+\newtheorem{definition}{Definition}[section]
+\newenvironment{Def}
+{\begin{Definition}%
+\def\p@definition{\thedefinition} \em}%
+{{$\phantom{a}$}\end{Definition}}
+\newcommand{\arabeq}{\renewcommand{\theequation}{\arabic{equation}}\addtocounter{equation}{-1}}
+\newenvironment{Proof}{\leavebigvspace\noindent {\em Proof.}$\;$}
+{$\phantom{a}$\hfill$\halmos$\leavebigvspace}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{coro}{Corollary}
+%\newcommand{\proof}{\noindent {\bf Proof:\ \ }}
+%\newcommand{\qed}{\mbox{$\heartsuit$}}
+\newcommand{\mymod}{\, \mbox{mod} \, }
+\newcommand{\mydiv}{\, \mbox{div} \, }
+
+\newcommand{\todo}[1]{{\bf (.......... #1 .........)}}
+
+\newcommand{\goodgap}{
+     \hspace{\subfigtopskip}
+     \hspace{\subfigbottomskip}}
+
+
+
+
+%\newcommand{\goodgap}{
+%     \hspace{\subfigtopskip}
+%     \hspace{\subfigbottomskip}}
+%
+%\newtheorem{definition}{DEFINITION}
+\newtheorem{proposition}{PROPOSITION}
+%\newtheorem{property}{PROPERTY}
+%\newtheorem{theorem}{Theorem}
+%\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{Ex}{EXAMPLE}

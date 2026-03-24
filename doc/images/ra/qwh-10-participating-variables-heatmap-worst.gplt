@@ -1,0 +1,122 @@
+set grid
+set terminal postscript eps color portrait 10#"Century Schoolbook" 10
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set multiplot
+set size 0.38, 0.37
+unset colorbox
+set key graph 0.9, 0.07
+set logscale cb
+
+# Row 0 (top).
+
+set xtics (0, "" 5, "" 10, "" 15, "" 20, "" 25, "" 30, "" 35, "" 40, "" 45, "" 50)
+
+set title "max-conflicts+min-domain"
+set ylabel "hybrid=0"
+set ytics (0, 10, 20, 30, 40, 50, 60, 70, 80, 90)
+
+set origin 0, 0.65
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domain/nsirv-heatmap.txt' title "Range: 0-21057" with pm3d
+
+unset ylabel
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80, "" 90)
+
+set title "max-conflicts+min-dom/wdeg"
+set origin 0.25, 0.65
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: 0-42860" with pm3d
+
+set title "random+min-domain"
+set origin 0.5, 0.65
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domain/nsirv-heatmap.txt' title "Range: 0-1508" with pm3d
+
+set title "random+min-dom/wdeg"
+set origin 0.75, 0.65
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domddeg/nsirv-heatmap.txt' title "Range: 0-3297" with pm3d
+
+
+
+# Row 1 (upper half)
+
+unset title
+set ylabel "hybrid=2"
+set ytics (0, 10, 20, 30, 40, 50, 60, 70, 80, 90)
+
+set origin 0, 0.4
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=2/max-conflicts/min-domain/nsirv-heatmap.txt' title "Range: 0-27840" with pm3d
+
+unset ylabel
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80, "" 90)
+
+set origin 0.25, 0.4
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=2/max-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: 0-56145" with pm3d
+
+set origin 0.5, 0.4
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=2/random/min-domain/nsirv-heatmap.txt' title "Range: 0-2555" with pm3d
+
+set origin 0.75, 0.4
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=2/random/min-domddeg/nsirv-heatmap.txt' title "Range: 0-4338" with pm3d
+
+
+
+# Row 2 (lower half)
+
+set ylabel "hybrid=4"
+set ytics (0, 10, 20, 30, 40, 50, 60, 70, 80, 90)
+
+set origin 0, 0.15
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=4/max-conflicts/min-domain/nsirv-heatmap.txt' title "Range: 0-27056" with pm3d
+
+unset ylabel
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80, "" 90)
+
+set origin 0.25, 0.15
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=4/max-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: 0-12721" with pm3d
+
+set origin 0.5, 0.15
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=4/random/min-domain/nsirv-heatmap.txt' title "Range: 0-1453" with pm3d
+
+set origin 0.75, 0.15
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=4/random/min-domddeg/nsirv-heatmap.txt' title "Range: 0-2271" with pm3d
+
+
+
+# Row 3 (bottom)
+
+set xtics rotate (0, "5 " 5, "10 " 10, "15 " 15, "20 " 20, "25 " 25, "30 " 30, "35 " 35, "40 " 40, "45 " 45, "50   " 50)
+
+set ylabel "hybrid=8"
+set ytics (0, 10, 20, 30, 40, 50, 60, 70, 80, 90)
+
+set origin 0, -0.1
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=8/max-conflicts/min-domain/nsirv-heatmap.txt' title "Range: 0-8203" with pm3d
+
+unset ylabel
+set ytics ("" 0, "" 10, "" 20, "" 30, "" 40, "" 50, "" 60, "" 70, "" 80, "" 90)
+
+set origin 0.25, -0.1
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=8/max-conflicts/min-domddeg/nsirv-heatmap.txt' title "Range: 0-6245" with pm3d
+
+set origin 0.5, -0.1
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=8/random/min-domain/nsirv-heatmap.txt' title "Range: 0-1021" with pm3d
+
+set origin 0.75, -0.1
+splot [0:20][50:0]\
+    'qwh/10/modelling/restricted/hybrid=8/random/min-domddeg/nsirv-heatmap.txt' title "Range: 0-1393" with pm3d

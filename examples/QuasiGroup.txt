@@ -1,0 +1,27 @@
+Quasigroup Problems
+*******************
+
+NOTE: The comments here are taken almost verbatim from:
+http://dream.dai.ed.ac.uk/group/csplib/prob/prob003/spec.html
+
+Proposed by Toby Walsh <tw@cs.strath.ac.uk> with assistance from
+Kostas Stergiou and Mark Stickel.
+
+
+Specification
+=============
+
+An order m quasigroup is a Latin square of size m.  That is, a m by m
+multiplication table in which each element occurs once in every row
+and column.  For example,
+
+                1 2 3 4
+                4 1 2 3
+                3 4 1 2
+                2 3 4 1
+
+is an order 4 quasigroup.
+
+Quasigroup with holes problems are fully instantiated problems in
+which a number of cells in the table have been restored to their full
+domain.

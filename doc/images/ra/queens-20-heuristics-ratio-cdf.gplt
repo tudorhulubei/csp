@@ -1,0 +1,17 @@
+set grid
+set size 1, 1
+set terminal postscript eps color "Century Schoolbook"
+set multiplot
+set logscale x
+set logscale y
+set ylabel "Survival Function"
+set xlabel "Improvement Ratio"
+set xtics (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 60, 80, 100)
+
+plot [1:100]\
+    '~/Experiments/queens/20/unrestricted/random/mp-ratios-explicit-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/queens/20/unrestricted/min-domain/mp-ratios-explicit-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/queens/20/unrestricted/max-degree/mp-ratios-explicit-cdf.txt' title 'max-ddeg' with lines lw 3,\
+    '~/Experiments/queens/20/unrestricted/brelaz/mp-ratios-explicit-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/queens/20/unrestricted/min-domdeg/mp-ratios-explicit-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/queens/20/unrestricted/min-domwdeg/mp-ratios-explicit-cdf.txt' title 'min-dom/wdeg' with lines lw 3

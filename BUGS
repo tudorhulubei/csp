@@ -1,0 +1,31 @@
+-*-outline-*--
+
+
+                           Known Problems
+                           ==============
+
+
+* Conflict-Directed Back Jumping
+  - Hasn't been tested in the context of restricting the problem to a
+    subproblem, and I hardly suspect it will just work, since the
+    retractions now have to make sure they "unrestrict" the problem if
+    they need to backtrack beyond a restriction point.
+
+  - Hasn't been tested with global constraints.
+
+  - Hasn't been tested with the new arc consistency algorithms: AC-8,
+    AC-2000, AC-2001 and AC-3d.
+
+* Traditionally, autoheader generates symbols prefixed with HAVE_ for
+  various system features that are detected during configure.  When
+  the CSP library configuration header file is installed, those
+  symbols may be included by other packages, potentially confusing
+  their configuration procedure.  To avoid that, we make an attempt at
+  prefixing them with CSP_.  The code that does that is a hack (it
+  attempts to patch config.status) and sometimes fails if the package
+  is re-configured.
+
+* When building a profiled executable, the linking step shouldn't
+  strip the executable.
+
+* The refutation analysis doesn't work for multiple solutions yet.

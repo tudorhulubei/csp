@@ -1,0 +1,18 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set multiplot
+set size 0.53
+set logscale y
+set ytics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+
+set origin 0,0
+plot [0:12][1:1e+06] 'spheres/unrestricted/max-degree/msann-scattered.txt' title 'max-ddeg' with points
+
+set origin 0,0.5
+plot [0:12][1:1e+06] 'spheres/unrestricted/brelaz/msann-scattered.txt' title 'brelaz' with points
+
+set origin 0.5, 0
+plot [0:12][1:1e+06] 'spheres/unrestricted/min-domwdeg/msann-scattered.txt' title 'min-dom/wdeg' with points
+
+set origin 0.5, 0.5
+plot [0:12][1:1e+06] 'spheres/unrestricted/min-domdeg/msann-scattered.txt' title 'min-dom/ddeg' with points

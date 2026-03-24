@@ -1,0 +1,12 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+set logscale y
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+
+plot [1:1e+4]\
+    'spheres/unrestricted/max-degree/mistakes-ccdf.txt' title 'max-ddeg' with lines lw 3,\
+    'spheres/unrestricted/brelaz/mistakes-ccdf.txt' title 'brelaz' with lines lw 3,\
+    'spheres/unrestricted/min-domwdeg/mistakes-ccdf.txt' title 'min-dom/wdeg' with lines lw 3,\
+    'spheres/unrestricted/min-domdeg/mistakes-ccdf.txt' title 'min-dom/ddeg' with lines lw 3

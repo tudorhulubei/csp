@@ -1,0 +1,126 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook" 8
+set logscale x
+set logscale y
+#set xlabel "Refutation Size"
+#set ylabel "Survival Function"
+set size 1,0.905
+set multiplot
+set size ratio -1
+
+set xtics ("" 1, "" 10, "" 100, "" 1000, "" 10000, "" 100000, "" 1000000)
+
+set size 0.399
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title 'max-conflicts'
+set ylabel 'min-domain'
+set origin 0, 0.654
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/max-conflicts/min-domain/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domain/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domain/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set grid
+set title 'random'
+set ylabel ''
+set origin 0.36, 0.654
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/random/min-domain/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domain/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domain/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set title 'min-conflicts'
+set ylabel ''
+set origin 0.666, 0.654
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/min-conflicts/min-domain/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.399
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title ''
+set ylabel 'min-dom/ddeg'
+set origin 0, 0.44
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/max-conflicts/min-domdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0.44
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/random/min-domdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0.44
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/min-conflicts/min-domdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.399
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'brelaz'
+set origin 0, 0.226
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/max-conflicts/brelaz/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/brelaz/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0.226
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/random/brelaz/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/brelaz/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/brelaz/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0.226
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/min-conflicts/brelaz/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/brelaz/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/brelaz/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set xtics rotate (1, 10, 100, 1000, "1e+4" 10000, "1e+5" 100000, "1e+6" 1000000)
+
+set size 0.399
+set ytics  ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set ylabel 'min-dom/wdeg'
+set origin 0, 0
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/max-conflicts/min-domwdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/max-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.36, 0
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/random/min-domwdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3
+
+set size 0.345
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set origin 0.666, 0
+plot [1:1000000][0.000001:1]\
+    'qwh/10/heavy-tails/min-conflicts/min-domwdeg/size-difference-cdf.txt' title 'Actual-Shorter' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'Actual' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/shorter-size-cdf.txt' title 'Shorter' with lines lw 3

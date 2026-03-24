@@ -1,0 +1,4 @@
+set grid
+set terminal postscript eps color "Century Schoolbook
+#set xtics rotate
+plot [][0:800] 'random/15x10/D0.9/unrestricted/random/msann-scattered.txt' title 'random' with points

@@ -1,0 +1,13 @@
+set grid
+set size 1,1
+set terminal postscript color
+set title "Anti-heuristic, Hard Problem, Variables = 20, Domain Size = 10"
+#set logscale y
+set xlabel "Depth"
+set ylabel "Average Domain Size"
+plot [] []\
+    'amds-ah.txt' title 'amds max-domain/degree, hard problem' with linespoints,\
+    'aMds-ah.txt' title 'aMds max-domain/degree, hard problem' with linespoints,\
+    'adeg-ah.txt' title 'adeg max-domain/degree, hard problem' with linespoints,\
+    'auv-ah.txt' title 'auv max-domain/degree, hard problem' with linespoints,\
+    '' notitle

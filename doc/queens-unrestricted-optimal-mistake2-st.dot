@@ -1,0 +1,24 @@
+graph Queens
+{
+    node2 [label="V4={5}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node3 [label="V4={7}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node1 [label="V5={1}", shape="ellipse", style="filled", color="yellow", fontcolor="black"];
+    node4 [label="V5={2}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node5 [label="V5={4}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node7 [label="V4={1}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node8 [label="V4={2}", shape="rectangle", style="filled", color="blue", fontcolor="gray"]; 
+    node6 [label="V5={6}", shape="ellipse", style="filled", color="yellow", fontcolor="black"];
+    node0 [label="root", shape="rectangle", style="filled", color="green", fontcolor="black"];
+
+    node1 -- node2 [color="black", fontcolor="black"];
+    node1 -- node3 [color="black", fontcolor="black"];
+    node0 -- node1 [color="black", fontcolor="black"];
+    node0 -- node4 [color="black", fontcolor="black"];
+    node0 -- node5 [color="black", fontcolor="black"];
+    node6 -- node7 [color="black", fontcolor="black"];
+    node6 -- node8 [color="black", fontcolor="black"];
+    node0 -- node6 [color="black", fontcolor="black"];
+
+    label="\n\nQueens Search Tree, drawn by CSP Library 0.4.3, http://hulubei.net/tudor/csp";
+    bgcolor="white";
+}

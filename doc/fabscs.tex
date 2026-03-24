@@ -1,0 +1,733 @@
+% This file is UTF-8 encoded.
+
+\typeout{Failure Analysis in Backtrack Search for Constraint Satisfaction}
+
+\documentclass{llncs}
+\usepackage{graphicx}
+\usepackage[mathcal]{eucal}
+\usepackage{times}
+\usepackage{amstext}
+\usepackage[small]{caption}
+\usepackage[bf]{subfigure}
+\usepackage{citesort} % Breaks hyperref.
+
+\def\defs{\mathrel{\hat{=}}}
+\newcommand{\ac}{\textsc{ac}}
+\newcommand{\mac}{\textsc{mac}}
+\newcommand{\qcp}{\textsc{qcp}}
+\newcommand{\qwh}{\textsc{qwh}}
+\newcommand{\qwhten}{\textsc{qwh}-10}
+\newcommand{\sat}{\textsc{sat}}
+\newcommand{\csp}{\textsc{csp}}
+\newcommand{\csps}{\textsc{csp}s}
+
+
+% TODO:
+% Figure out citesort.
+% For the thesis: Write a comment as to why randomizing one instance
+% is a bad idea.
+% Point out that heatmaps reveals intuition behind where RRR works.
+% THESIS: Point out that for optimal refutations, heatmaps have
+% similar shapes, only smaller.
+
+% Margin comments - Barry O'Sullivan.
+\newcommand{\barry}[2][Barry]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% Margin comments - Tudor Hulubei.
+\newcommand{\tudor}[2][Tudor]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% \newtheorem{definition}{Definition}
+
+\begin{document}
+
+\title{Failure Analysis in Backtrack Search\\ for Constraint Satisfaction}
+\author{Tudor Hulubei and Barry O'Sullivan}
+\institute{Cork Constraint Computation Centre\\
+Department of Computer Science, University College Cork, Ireland\\
+\email{tudor@hulubei.net,b.osullivan@cs.ucc.ie}}
+\maketitle
+
+\begin{abstract}
+Researchers have focused on assessing the quality of search algorithms
+by measuring effort, number of mistakes, runtime distributions and
+other characteristics.  In this paper we attempt to enhance our
+understanding of these algorithms by employing heatmap-based
+visualisations.  We perform a large empirical study of search, for a
+variety of problem classes, and we report several interesting
+observations.  Our results show that, contrary to conventional wisdom,
+it is not always the case that mistakes made at the top of the search
+tree are exponentially more expensive to refute than those made deeper
+in the tree, or that over a population of instances the largest
+mistakes dominate search effort.  Furthermore, we show empirically
+that heavy-tailed runtime distributions can occur even if the number
+of mistakes is small, and that instance and mistake-based runtime
+distributions can be very similar.  Finally, we study the complex
+relationship between the promise and fail-firstness of variable
+ordering heuristics.
+\end{abstract}
+
+
+\section{Introduction}
+
+Over the past 30 years many papers have been published reporting
+ empirical studies of systematic search in constraint satisfaction.
+Typically, the empirical comparison is made on the basis of
+ a measure of search effort in order to assess the quality of a given
+ algorithm.
+Search effort is typically measured in terms of the number of
+ backtracks, constraint checks, or nodes in the search tree, but measures
+ such as the number of incorrect decisions have also been
+ proposed~\cite{BessiereZanuttiniFernandez:2004}.  Comparisons based on
+average and median effort are common.  However, other researchers focus on
+studying runtime distributions, where one can observe a
+(non-)heavy-tailed distribution under certain
+conditions~\cite{GomesSelmanCratoKautz:2000,GomesFernandezSelmanBessiere:2005}.
+
+There are many questions one may wish to answer in general through
+empirical studies of search.  For example, what makes a runtime
+distribution (non-)heavy-tailed?  Why is one combination of search
+heuristics better than another?  What should heuristics try to achieve
+in order to give improved performance on a specific class of problems?
+In this paper we augment our traditional statistics-based approach to
+studying systematic search with a visualisation method that uses
+heatmaps.  Heatmaps are essentially two-dimensional views of
+three-dimensional spaces in which colour is used to represent the
+magnitude in the third dimension.  They are easier to interpret than
+traditional 3D plots, which are often difficult to visualise.  We show
+that heatmaps can be more informative and present different views of
+the relationship between the depth at which a mistake occurred and the
+size of the refutation needed to recover from it.
+
+We observe that for the problems and algorithms we considered, the
+number of mistakes (decisions that take search off the path to a
+solution) increases only very slowly with the effort, measured in
+number of nodes, required to solve an instance.  Moreover, the runtime
+distribution of the effort required to refute each individual mistake
+and that of the overall effort required to solve each instance are
+very similar.  Therefore, we compare search algorithms on the basis of
+the number of, and effort required to recover from,
+\emph{individual mistakes} made during search.
+
+We highlight interesting differences between random and real-world
+problems.  In particular, the conventional wisdom is that
+mistakes made at the top of the search tree are exponentially more
+expensive to refute than those deeper in the tree.  This is exactly
+the type of behaviour one observes in uniform random binary problems,
+but it is not the case for problems such quasigroups of order 10 with
+90\% random balanced holes.
+
+We also observe some interesting patterns in terms of where most of
+the search effort is consumed \emph{over a large population of problem
+instances}.  Specifically, it is not always the case that extremely
+large mistakes account for most of the effort.  Indeed, we will show
+that for easier problems the large number of smaller mistakes made
+deeper in the search tree consume significantly more effort than the
+very large, but very much rarer, mistakes.  However, as problems
+become harder the effort required to recover from mistakes made near
+the top of the tree starts dominating the effort required to recover
+from all the others.
+
+Finally, our work fits into a broad literature on the study of search
+heuristics and search effort.  Haralick and
+Elliott~\cite{HaralickElliott:1980} have argued that an important
+property of a variable ordering is its ability to recover from
+failure.  However, Smith and Grant~\cite{SmithGrant:1998} have shown
+that trying harder to fail earlier is not enough to reduce overall
+search effort.  In this paper, we consider the interrelationship
+between the promise~\cite{BeckProsserWallace_Promise:2004} and
+fail-firstness exhibited by variable ordering heuristics.  We show
+that variable ordering heuristics alone can avoid making mistakes but
+that their performance cannot be attributed exclusively to either
+fail-firstness or promise.  Indeed, quite a complex relationship
+exists between these two properties.
+
+The remainder of this paper is organised as follows.  In
+Section~\ref{section:preliminaries} we summarise the basic measurements
+and tools we used in our analysis.  Section~\ref{section:experiments}
+presents the details of the experimental setup, as well as
+descriptions of the problem classes we studied and the size of our
+data-set in each case.  We consider the distribution of search efforts
+across various depths in the search tree in
+Section~\ref{section:distribution}, and reveal some interesting phenomena,
+as referred to above.  In Section~\ref{section:promise} we show that our
+approach to visualising search gives some interesting insights into
+the relationship between search efficiency, fail-firstness of ordering
+heuristics and their promise.  A number of concluding remarks are made
+in Section~\ref{section:conclusions}.
+
+
+\section{Preliminaries}
+\label{section:preliminaries}
+
+We study the failure characteristics of backtrack search methods in
+constraint satisfaction problems~\cite{Dechter:2003}.  Our analysis is
+based on counting the number of times an assignment was made during
+search that took us off the path to a solution.  We refer to such
+decisions as \emph{mistakes}~\cite{HulubeiOSullivan:2005b}.  The set
+of nodes visited by the algorithm in order to recover from a mistake
+is the \emph{refutation tree} of that mistake.  The number of nodes in
+that tree is the \emph{refutation size}, which is our measure of
+effort.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=12cm]{queens-st.ps}
+  \caption{\label{figure:example} Example of \mac's search tree for
+  8-queens.}
+\end{figure}
+%\vspace{1.5cm}
+
+Figure~\ref{figure:example} shows an example of
+\mac's~\cite{SabinFreuder:1994} search tree for the 8-queens problem.
+A solution is shown in the lower right corner of the figure.  The five
+grey nodes in the tree are mistakes -- there are no paths below them
+that lead to a solution, while such paths do exist for their parents.
+It is easy to see how the refutation trees rooted at these mistake
+points make up the bulk of the search effort.
+
+In the course of this paper we will often analyse the
+\emph{distribution} of effort over a very large number of instances,
+required by a given algorithm to solve those instances.  Runtime
+distributions are sometimes characterised by long tails, or
+\emph{heavy tails}, and are generally modelled using the expression $1
+- F(x) = P\{X > x\}
+\sim Cx^{-\alpha}, x > 0$, otherwise known as the survival function,
+where $F(x)$ is the cumulative distribution function (CDF) of a
+probability distribution function $f(x)$ (PDF), and $C$ and $\alpha$
+are constants with $\alpha\in(0,2)$ and $C>0$.  A near-straight line
+in a log-log plot for $1 - F(x)$, with a slope equal to $-\alpha$, is
+a clear sign of heavy-tailed
+behaviour~\cite{GomesSelmanCratoKautz:2000}.
+
+
+\section{Experiments}
+\label{section:experiments}
+
+Our empirical analysis includes configurations of uniform random
+binary problems and quasigroup completion problems, encoded using
+binary constraints only.  A quasigroup can be viewed as an $n
+\times n$ multiplication table defining a Latin square, which must be
+filled with unique integers on each row and column.  The Quasigroup
+Completion Problem (\qcp) is the problem of completing a partially
+filled Latin square.  Quasigroup with Holes (\qwh) are satisfiable
+instances obtained by starting with a complete Latin square and
+unassigning a number of cells.
+
+We generated the uniform random binary problems with a Model B
+generator~\cite{GentMacIntyreProsserSmithWalsh:2001}, and with the
+exception of the random $17\times8$ problems, where we used backtracking, all
+other experiments used \mac.  Our data sets of random problems contain
+approximately 10,000 instances for each algorithm used.  The \qwhten\
+data set includes a total of over 1,000,000 instances.  For both types
+of problems, we analysed a significant number of distinct instances
+rather than generating a single instance and relying on random
+tie-breaking to obtain a distribution of runs.  Specifically:
+
+\begin{enumerate}
+
+\item
+\qwhten\ with 90\%  random balanced holes\footnote{Generated using
+code based on Carla Gomes' \emph{lsencode} quasigroup generator.}.  We
+solved the instances in the data set with various algorithms obtained
+by combining \mac\ with several variable ordering heuristics, such as
+min-domain~\cite{HaralickElliott:1980}, min-dom/ddeg\footnote{In this
+paper we abbreviate dynamic-degree as `ddeg' and weighted-degree as
+`wdeg'.}~\cite{BessiereRegin:1996}, brelaz~\cite{Brelaz:1979} and
+min-dom/wdeg~\cite{BoussemartHemeryLecoutreSais:2004,LecoutreBoussemartHemery:2004},
+and value ordering heuristics, such as random and
+min-conflicts~\cite{FrostDechter:1995}.
+
+\item
+Random binary problems with 17 variables and uniform domain size 8,
+configured at density 0.84 with two tightness settings: 0.09375, in the easy
+region, heavy-tailed when combining backtracking with random variable
+and value orderings; and 0.25, near the phase
+transition~\cite{HoggHubermanWilliams:1996}, non-heavy-tailed due to
+uniform hardness.
+%  (Figure~\ref{figure:random-17x8-survival-function}).
+These are the configurations used
+in~\cite{GomesFernandezSelmanBessiere:2005}
+and~\cite{HulubeiOSullivan:2005b}.
+
+\item
+Dense random binary problems with 30 variables and uniform domain size
+10, configured at density 0.86 and tightness 0.15, near the phase
+transition.
+
+\item
+Sparse random binary problems with 30 variables and uniform domain size
+10, configured at density 0.3 and tightness 0.35, in the easy region.
+
+\item
+Sparse random binary problems with 150 variables and uniform domain
+size 10, configured at density 0.03356 and tightness 0.52, in the easy
+region.
+
+\end{enumerate}
+
+%Single instance
+%experiments may result in data lacking statistical significance; for a
+%given instance and a given variable, value ordering heuristics
+%oftentimes select an unique value, with little opportunity for variation
+%across runs.
+
+Rather than using the overall effort required to solve each instance,
+which we refer to as \emph{instance-based effort}, as the basis of our
+analysis, we also considered the effort required to refute each
+mistake separately, which we refer to as \emph{mistake-based effort}.
+The distinction between these approaches is that either each instance
+gives us a single data-point for the total effort required to refute
+all the mistakes in that instance, or many data-points for refuting
+each individual mistake, respectively.  We verified that such a
+mistake-based analysis was an accurate characterisation of the overall
+instance-based effort required to solve the instances in our data-sets
+by making two key observations.
+
+%We perform our analysis based on individual mistakes encountered when
+%solving the large populations of instances described above.  In order
+%to verify that such a mistake-based analysis is an accurate
+%characterisation of the overall instance-based effort required to
+%solve an instance, we made two key observations.
+
+Firstly, we established that, for the problem classes we have studied,
+the average number of mistakes per instance grows very slowly with
+instance-based effort.  This is an interesting and somewhat surprising
+result in its own right, even though the number of possible mistakes
+in an instance is at most $n\times (d-1)$, where $n$ is the number of
+variables and $d$ is the uniform domain size.
+Figure~\ref{figure:average-mistakes} presents a representative sample
+of these results (all other problem classes exhibited similar
+behaviour).  Irrespective of the heuristics used, we only observe a
+slight increase in the average number of mistakes per instance as the
+effort required to solve such instances (measured in number of nodes
+in the search tree) increases by several orders of magnitude.
+Furthermore, it is interesting to note that the extremely difficult
+instances that we often encounter, for example in heavy-tailed data
+sets, are not necessarily made up of a significant number of mistakes
+that are moderately easy to refute, but of a small number of mistakes
+(oftentimes just one) whose corresponding refutations are
+exponentially large.
+
+\begin{figure}[ht]
+\centering
+\subfigure[\qwhten\ problems with 90\% holes.
+\label{figure:qwh-10-actual-size-mistakes-average}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/qwh-10-actual-size-mistakes-average.ps}}} \\
+\subfigure[Random problems $17\times8$.
+\label{figure:random-17x8-actual-size-mistakes-average}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-17x8-actual-size-mistakes-average.ps}}} \\
+%\subfigure[Random problems $30\times10$.
+%\label{figure:random-30x10-actual-size-mistakes-average}]
+%{\rotatebox{270}{\includegraphics[height=8cm]{images/fabscs/random-30x10-actual-size-mistakes-average.ps}}} \\
+%\subfigure[Random problems 150x10.
+%\label{figure:random-150x10-actual-size-mistakes-average}]
+%{\rotatebox{270}{\includegraphics[height=8cm]{images/fabscs/random-150x10-actual-size-mistakes-average.ps}}} \\
+%
+%
+%\subfigure[Subset of RLFAP Celar Scen11.
+%\label{figure:rlfap-tiny-actual-size-mistakes-average}]
+%{\rotatebox{270}{\includegraphics[height=8cm]{images/fabscs/rlfap-tiny-actual-size-mistakes-average.ps}}} \\
+\caption{\label{figure:average-mistakes}Bezier approximations of the
+average number of mistakes per instance for various combinations of
+heuristics.  Similar results are observed for the random binary
+problems $30\times10$.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-qwh-survival-function-comparison.ps}}
+\caption{\label{figure:random-qwh-survival-function-comparison}
+Comparison of survival functions for the heavy-tailed random problems
+$17\times8$ data set (left) and one of our heavy-tailed \qwhten\ data
+set (right).  Other plots, heavy-tailed or not, look
+similar.  IBE is \emph{instance-based effort}, MBE is
+\emph{mistake-based effort}.}
+\end{figure}
+
+Secondly, considering the runtime distributions of both the
+mistake-based and instance-based efforts,
+Figure~\ref{figure:random-qwh-survival-function-comparison} shows that
+these distributions are very similar, in some cases almost identical,
+with the number of very small mistakes being the factor determining
+the proximity of the two runtime distributions.  Backtrack-free
+instances do not affect the shape of these plots and have not been
+included.
+
+The similarity of the shapes proves that for the problems we studied,
+the runtime distribution of the mistake-based effort is highly
+correlated with that of the instance-based effort, and so observations
+made on the former can be used to draw conclusions about the latter.
+Studying search algorithms at the mistake-level allows us to perform a
+more detailed analysis of the interactions between variable and value
+ordering heuristics over a large population of instances.  For the
+remainder of the paper we will base our comparison of search
+heuristics on an analysis of mistake-level effort through the use of
+heatmaps (\textbf{best viewed in colour})\footnote{An electronic version
+ of these plots can be seen in full colour online at:\\
+ \texttt{http://hulubei.net/tudor/papers/fabscs}.}.
+
+
+\section{Distribution of Search Effort}
+\label{section:distribution}
+
+For random binary problems with 17 variables and a uniform domain size
+of 8, as well as for \qwhten\ with 90\% holes,
+Figures~\ref{figure:heatmaps1} and~\ref{figure:heatmaps2}
+ show heatmaps of the probability of
+encountering mistakes of a certain size at a certain depth
+(Figures~\ref{figure:random-17x8-count-heatmap}
+and~\ref{figure:qwh-10-count-heatmap}), as well as the proportion of
+effort spent at a certain depth in refutations of a certain size
+(Figures~\ref{figure:random-17x8-effort-heatmap}
+and~\ref{figure:qwh-10-effort-heatmap}).  Note that the colours
+represent a log-scale.
+
+We begin by observing that in the easy region, for random $17\times 8$
+instances, using a random variable ordering with backtrack search
+gives a heavy-tailed distribution, while in the hard region this
+behaviour is not present
+(Figure~\ref{figure:random-17x8-survival-function}).  While the
+typical survival function-based
+analysis~\cite{GomesFernandezSelmanBessiere:2005} will demonstrate the
+presence or absence of such large mistakes, our heatmap visualisations
+also show us precisely the depth where these mistakes are being
+encountered.
+
+% FIXME: We should cite another one of Carla's papers on HTs here,
+% but that would add a reference and we don't have the space.
+
+%Indeed, we show that heatmaps can provide a important visual tool
+%for analysing the factors that give rise
+%to heavy-tailed behaviour, even when such heatmaps depict a
+%mistake-level, rather than instance-level view of search effort.
+
+\begin{figure}[pht]
+\centering
+\subfigure[Random problems $17\times8$
+(left: easy, right: hard): probability of a refutation of a certain
+size (y-axis) occurring at a certain depth (x-axis).
+\label{figure:random-17x8-count-heatmap}]
+{\includegraphics[width=12cm]{images/fabscs/random-17x8-depth-actual-size-count-heatmap.ps}}
+\\
+\subfigure[Random problems
+$17\times8$ (left: easy, right: hard): proportion of effort spent in
+refutations of a certain size (y-axis) at a certain depth (x-axis).
+\label{figure:random-17x8-effort-heatmap}]
+{\includegraphics[width=12cm]{images/fabscs/random-17x8-depth-actual-size-effort-heatmap.ps}}
+\caption{\label{figure:heatmaps1}Heatmaps for random problems $17\times8$.}
+\end{figure}
+
+\begin{figure}[pht]
+\centering
+\subfigure[\qwhten\ problems with 90\% holes: probability of a
+refutation of a certain size (y-axis) occurring at a certain depth (x-axis).
+\label{figure:qwh-10-count-heatmap}]
+{\includegraphics[width=12cm]{images/fabscs/qwh-10-depth-actual-size-count-heatmap.ps}}
+\\
+\subfigure[\qwhten\ problems with 90\% holes: proportion of effort
+spent in refutations of a certain size (y-axis) at a certain depth
+(x-axis).  Medians as dotted line, averages as continuous line.
+\label{figure:qwh-10-effort-heatmap}]
+{\includegraphics[width=12cm]{images/fabscs/qwh-10-depth-actual-size-effort-heatmap.ps}} \\
+\caption{\label{figure:heatmaps2}Heatmaps for \qwhten\ with 90\% holes.}
+\end{figure}
+
+
+It is also interesting to consider how the size of mistakes varies
+with depth.  The conventional wisdom is that mistakes made at, or
+near, the top of the tree are exponentially larger than those made
+deeper in the tree.  However, the plots in
+Figure~\ref{figure:heatmaps2} contradict that assumption --
+for \qwhten\ with 90\% holes the largest mistakes occur at
+\emph{intermediate} depths.
+
+The heatmap in Figure~\ref{figure:qwh-10-effort-heatmap} depicts,
+\emph{for a population of instances}, the proportion of effort
+required to refute, for \qwhten\ with 90\% holes, mistakes of various
+sizes at each depth.  The darkest spots in the heatmap represent those
+mistake sizes for which the cumulative effort over all the mistakes in
+our data set was proportionally the largest at that depth.  It is
+clear that over a population of instances, for all the algorithms we
+used, the bulk of the effort is spent in refuting the extremely large
+number of small mistakes (4 to 100 nodes) that occur deep down in the
+search tree (Figure~\ref{figure:qwh-10-count-heatmap}).  In fact, when
+the min-conflicts value ordering heuristic is used, no mistakes occur
+higher than depth 23.  This is not the case when values are selected
+randomly (or using max-conflicts - not shown for lack of space), and
+suggests that for this particular class of problems better algorithms
+tend to avoid making mistakes at, or near, the top of the search
+tree~\cite{HulubeiOSullivan:2005b}.
+
+\begin{figure}[ht]
+\centering
+\subfigure[Survival function for random problems $17\times8$.
+\label{figure:random-17x8-survival-function}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-17x8-survival-function.ps}}}
+\subfigure[Survival function for \qwhten\ problems with 90\% holes.
+\label{figure:qwh-10-survival-function}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/qwh-10-survival-function.ps}}}\\
+\caption{Survival function for runtime distribution.}
+\end{figure}
+
+Random binary problems do exhibit exponential decay of the refutation
+size with depth (Figures~\ref{figure:random-17x8-count-heatmap},
+~\ref{figure:random-17x8-effort-heatmap}
+and~\ref{figure:random-30x10-sparse-mp-depth-actual-size-effort-heatmap};
+similar results have been observed for random problems $150\times10$
+and $30\times10$).  Moreover, as random problems approach the phase
+transition, mistakes start occurring close to the root of the tree,
+and over a population of instances, the bulk of the effort, which
+corresponds to the darker colouring in the heatmaps, shifts towards
+the top of the tree.  Note that past the phase transition, problems
+become insoluble and the root of the search tree becomes the only
+mistake point accounting for the entire search effort.
+
+In terms of methodology, the usefulness of heatmaps becomes even more
+apparent when looking at the average and median refutation sizes in
+Figure~\ref{figure:qwh-10-effort-heatmap}, which are plotted as lines
+on the heatmaps to aid comparison.  The plots clearly illustrate how
+averages and medians would fail to provide any information with
+respect to the wide range and distribution of refutation sizes
+encountered for these algorithms.  The number of small-to-medium size
+refutations is so significant that they not only cause the median to
+remain below 10, but they also prevent the extremely large mistakes
+from visibly contributing to the average\footnote{The spike in
+top-right plot is caused by the fact that our data set contains only
+one mistake at depth 31 for that algorithm.} (log-scale on the
+y-axis).  Furthermore, the medians and averages in
+Figure~\ref{figure:qwh-10-effort-heatmap} do not really indicate where
+the effort is in terms of depth.  For instance, the average and
+medians around depth 40 are similar to those at depth 50, but the
+intensity of the colour in the heatmap is very different, showing that
+most of the effort is spent at depth 50.  This is only visible with
+the heatmap.
+
+While \emph{for a population of instances} of \qwhten\ the effort
+seems dominated by the disproportionately large number of small
+mistakes, this cannot be the case for any particular difficult
+instance.  Figure~\ref{figure:average-mistakes} shows that the average
+number of mistakes per instance increases very slowly with effort.  It
+follows that, typically, \emph{for any particular difficult instance},
+a small number of large refutations dominate the search effort.
+
+\mac\ combined with min-conflicts and min-dom/wdeg is the
+only algorithm in our arsenal that can eliminate heavy tails for
+\qwhten\ (Figure~\ref{figure:qwh-10-survival-function})~\cite{HulubeiOSullivan:2005b}.
+The bottom-right plot in Figure~\ref{figure:qwh-10-effort-heatmap}
+shows a far smaller \emph{variation} in the size of the refutations
+associated with mistake points than any of the other 3 plots.  This
+reduced variation translates directly into a significant reduction in
+the variation in instance-based effort and is consistent with the
+non-heavy-tailed nature of that data set.  Similar, but more complex
+behaviour can be observed in
+Figure~\ref{figure:random-17x8-effort-heatmap}, which depicts the data
+set whose runtime distribution can be seen in
+Figure~\ref{figure:random-17x8-survival-function}.  The upper-left
+heatmap is the only one corresponding to a heavy-tailed distribution.
+There are two characteristics of the other three heatmaps that help in
+visually determining the absence of heavy-tails.  Firstly, in the
+lower-left plot there is insufficient variation in the refutation
+sizes encountered for heavy-tails to occur.  Secondly, in the plots on
+the right, although there is significant variation in refutation size,
+the greatest proportion of our effort is associated with the large
+refutations.  These dominate the search effort to the extent that
+refutations appear uniformly hard on the average, ensuring that the
+runtime distribution is not heavy-tailed, a known behaviour near the
+phase-transition.
+
+Finally, it is worth noting that the heatmap visualisation also gives
+a nice intuition behind why rapid random
+restarts~\cite{GomesSelmanKautz:1998} is such a useful technique when
+solving problems with underlying heavy-tailed runtime distributions.
+For example, consider Figure~\ref{figure:heatmaps2} and the upper left
+plots in Figures~\ref{figure:random-17x8-count-heatmap}
+and~\ref{figure:random-17x8-effort-heatmap}, all corresponding to
+heavy-tailed runtime distributions.  It is easy to see that while
+there is a very large variance in refutation sizes at some depths, the
+mass of the effort is spent in smaller refutations.  This is very
+noticeable in the upper left of
+Figure~\ref{figure:random-17x8-count-heatmap}, where at depth 5 we
+have some refutations that involve 10 nodes, but a tiny proportion
+involve over $10^6$ nodes.  By randomly restarting search we are more
+likely to avoid the very large refutations.  This is the standard
+intuition behind restarts, but the visual support for the intuition is
+very clear here.
+
+It is clear from these examples that heatmaps nicely complement the
+use of survival function plots and allow a more granular view of the
+failure characteristics of search.
+
+% \clearpage
+
+% Another interesting finding is that for random problems $150\times10$ and
+% $30\times10$, costly instances occur at the top of the tree, but not for
+% \qwhten\ with 90\% holes or easy 17x8.  No pattern.
+
+% In terms of number of mistakes, the larges number seems to be
+% somewhere in the middle of the tree, irrespective of phase
+% transition or problem type (check for RLFAP and all other random
+% problems, 150 and 30).  A bit surprising.
+% This is related to bells of backtracking.
+
+
+\section{Promise versus Fail-Firstness}
+\label{section:promise}
+
+
+\begin{figure}[t]
+\centering
+%\subfigure[Dense random problems $30\times10$.
+%\label{figure:random-30x10-mistakes}]
+%{\rotatebox{270}{\includegraphics[height=8cm]{images/fabscs/random-30x10-mistakes.ps}}} \\
+%\hfill
+%\subfigure[Random problems 17x8.
+%\label{figure:random-17x8-mistakes}]
+%{\rotatebox{270}{\includegraphics[height=8cm]{images/fabscs/random-17x8-mistakes.ps}}} \\
+\subfigure[\qwhten\ problems with 90\% holes.
+\label{figure:qwh-10-mistakes}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/qwh-10-mistakes.ps}}}
+\subfigure[Sparse random problems $150\times10$.
+\label{figure:random-150x10-mistakes}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-150x10-mistakes.ps}}} \\
+\caption{\label{figure:mistakes}Probability distribution functions
+(PDF) of the number of mistakes for different heuristics and problem
+classes.}
+\end{figure}
+
+\begin{figure}[th]
+\centering
+\subfigure[Survival function of the runtime distribution.
+\label{figure:random-30x10-sparse-actual-size-sf}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-30x10-sparse-actual-size.ps}}}
+\\
+\subfigure[PDF of the number of mistakes per instance.
+\label{figure:random-30x10-sparse-mistakes}]
+{\rotatebox{270}{\includegraphics[height=12cm]{images/fabscs/random-30x10-sparse-mistakes.ps}}} \\
+\caption{\label{figure:random-30x10-promise-vs-fail-firstness1}Sparse
+random problems $30\times10$: Promise versus fail-firstness; four
+variable ordering heuristics, randomly selected values.}
+\end{figure}
+
+The ability of variable ordering heuristics to reduce the effort
+required to refute insoluble subtrees, or
+fail-firstness~\cite{HaralickElliott:1980}, has been studied
+extensively. It has also been recently demonstrated that variable
+ordering heuristics also exhibit promise, independent of the value
+ordering used, i.e. they can contribute to a search algorithm's
+ability to avoid making
+mistakes~\cite{BeckProsserWallace_Promise:2004,Wallace:2005}.  In that
+work, promise was measured based on the probability that search
+remains on the path to a solution.  The promise of a variable ordering
+heuristic was measured using a statistical probing technique that
+tries to estimate how likely it is that a variable ordering will keep
+search on the path to a solution independently of the value ordering.
+Here we measure promise very differently and present an alternative
+analysis of the complex interaction between fail-firstness and
+promise.
+
+While Figure~\ref{figure:qwh-10-mistakes} may suggest that variable
+orderings do not play a significant role in the number of mistakes an
+algorithm makes (the probabilities of a certain number of mistakes
+occurring cluster tightly around value orderings), this is less
+obvious in sparse random binary problems with 150 variables and
+uniform domain size 10 (Figure~\ref{figure:random-150x10-mistakes}).
+
+The remainder of our experiments are based on sparse random problems
+with 30 variables and uniform domain size 10.
+Figure~\ref{figure:random-30x10-sparse-actual-size-sf} clearly shows
+that min-dom/wdeg and random variable orderings are the best and worst
+heuristics, respectively, and that max-degree performs better than
+min-domain.  Further supporting the usefulness of heatmaps, we can see
+how Figure~\ref{figure:random-30x10-sparse-mistakes}, as well as the
+averages and medians in
+Figure~\ref{figure:random-30x10-sparse-depth-mistakes-heatmaps},
+portray min-domain and min-dom/wdeg as being very similar.  The
+heatmaps in
+Figure~\ref{figure:random-30x10-sparse-depth-mistakes-heatmaps},
+however, clearly show the mistakes made by the two heuristics are
+distributed differently across depths, with min-dom/wdeg having a
+higher probability of making more mistakes per instance over almost
+the entire range of depths it covers.
+
+\begin{figure}[ph]
+\centering
+\subfigure[Probability of making a certain number of mistakes (y-axis)
+at a given depth (x-axis) in an instance. Medians as dotted
+line, averages as continuous line.
+\label{figure:random-30x10-sparse-depth-mistakes-heatmaps}]
+{\includegraphics[width=12cm]{images/fabscs/random-30x10-sparse-depth-mistakes-heatmaps.ps}} \\
+\subfigure[Proportion of effort spent in refutations of a
+certain size (y-axis) at a certain depth (x-axis).  Medians as dotted
+line, averages as continuous line.
+\label{figure:random-30x10-sparse-mp-depth-actual-size-effort-heatmap}]
+{\includegraphics[width=12cm]{images/fabscs/random-30x10-sparse-mp-depth-actual-size-effort-heatmap.ps}}
+\caption{\label{figure:random-30x10-promise-vs-fail-firstness2}Sparse
+random problems $30\times10$: Promise versus fail-firstness; four
+variable ordering heuristics, randomly selected values.}
+\end{figure}
+
+Figures~\ref{figure:random-30x10-sparse-depth-mistakes-heatmaps}
+and~\ref{figure:random-30x10-sparse-mp-depth-actual-size-effort-heatmap}
+present a measure of promise and fail-firstness, respectively, for
+each variable ordering heuristic, arranged from left to right and top
+to bottom in increasing order of their performance, as per
+Figure~\ref{figure:random-30x10-sparse-actual-size-sf}.  A comparison
+of the various heuristics depicted in these figures may seem
+contradictory at first: max-degree seemingly outperforms min-domain
+due to its better fail-firstness and despite its worse promise (more
+mistakes), while min-dom/wdeg performs better than max-degree due to
+its better promise, and despite its slightly worse fail-firstness.
+Smith and Grant~\cite{SmithGrant:1998} showed that trying very hard
+to fail first does not always lead to better performance, and our
+experiments suggest a similar conclusion when it comes to promise.
+The fact that promise and fail-firstness cannot be independently
+controlled may cause improvements in one to have a negative impact on
+the other.  It would be interesting to verify whether or not there is
+any correlation between promise and the change in the branching factor
+observed by Smith and Grant when trying heuristics with varying
+degrees of fail-firstness.  Out of the group of heuristics studied
+here, min-dom/wdeg is the one that performs best not because it makes
+the smallest number of mistakes, or because it refutes them with less
+effort, but because it strikes a good balance between these two
+properties.
+
+
+\section{Conclusions}
+\label{section:conclusions}
+
+We have performed a detailed analysis of backtrack search for solving
+constraint satisfaction problems and, in particular, an in-depth study
+of the differences between variable and value ordering heuristics on a
+variety of problem classes.  From a large population of instances of
+problems of different sizes, classes and levels of difficulty, we
+accumulated the effort required to refute each mistake encountered in
+each instance.  Through this mistake-based analysis using heatmaps, in
+conjunction with more standard views of the search process, we have
+identified a number of interesting characteristics of search.  For
+example, the effort required to recover from mistakes is not always
+correlated with the depth where they occur, and better search
+heuristics do not necessarily make fewer mistakes, or have the ability
+to recover quickly from them.  There is a complex interaction between
+a heuristic's ability to avoid mistakes and its ability to recover
+from them.  Our use of heatmaps is novel and of interest to
+researchers wishing to gain a deeper understanding of the relationship
+between search effort and heuristics.
+
+
+\section*{Acknowledgements}
+
+This material is based on work supported by Science Foundation Ireland
+under Grant 00/PI.1/C075.  We would like to thank Rick Wallace, Nic
+Wilson, Diarmuid Grimes, Barbara Smith, and Radoslaw Szymanek for
+their comments and suggestions, and to John Morrison and the Boole
+Centre For Research in Informatics for providing access to their
+Beowulf cluster.
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+\end{document}

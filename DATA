@@ -1,0 +1,92 @@
+-*-outline-*-
+
+
+zcat log.txt.gz | grep nodes | grep Shortest | cut -d: -f6- | cut -d/ -f1 | sed 's/ //g' > shorter.txt; zcat log.txt.gz | grep nodes | grep Initial | cut -d: -f6- | cut -d/ -f1 | sed 's/ //g' > actual.txt; cat shorter.txt | sort -n | ~/src/csp/optimized/examples/csp_cdf > shorter-cdf.txt; cat actual.txt | sort -n | ~/src/csp/optimized/examples/csp_cdf > actual-cdf.txt;
+
+Difficult instance:
+./csp_spheres -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --module=/home/tudor/src/csp/examples/spheres/propulsion-module.xml --objective-function --ra --ra-depth-limit --ra-look-ahead-level=1 --ra-lower-bound-look-ahead-level=0 --ra-progress-reporting-depth-limit=0 -s3462691848 -a --ra-refutation-size-goal=10
+
+
+Measurements scenario 10:
+while true; do ./csp_spheres -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --module=/home/tudor/src/csp/examples/spheres/measurement-module.xml --scenario=/home/tudor/src/csp/examples/spheres/measurement-module-scenario-10.xml --objective-function --ra --ra-depth-limit --ra-look-ahead-level=1 --ra-lower-bound-look-ahead-level=0 --ra-progress-reporting-depth-limit=0 -s -a --ra-refutation-size-goal=10; done >> gogu 2>&1
+
+
+while true; do ./csp_spheres -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --module=/home/tudor/src/csp/examples/spheres/propulsion-module.xml --objective-function --ra --ra-depth-limit --ra-look-ahead-level=1 --ra-lower-bound-look-ahead-level=0 --ra-progress-reporting-depth-limit=0 -s -a --ra-refutation-size-goal=10; done >> tutu 2>&1                                      
+
+while true; S=`expr $RANDOM % 9 + 1`; do echo "Measurement scenario $S..."; ./csp_spheres -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --module=measurement-module.xml --scenario=measurement-module-scenario-$S.xml --objective-function --ra --ra-depth-limit --ra-look-ahead-level=1 --ra-lower-bound-look-ahead-level=0 --ra-progress-reporting-depth-limit=0 -s -a --ra-refutation-size-goal=10; done > tutu 2>&1                                      
+
+
+** Tests that should work:
+
+./csp_queens -v 8 -b k-way -f ac3 -h lexical-variable -h lexical-value --ra -l -p --search-tree=queens --statistics
+
+./csp_quasi_group -v 10 -b k-way -f ac3 -h min-domain-variable -h random-variable -h dynamic-min-conflicts-value -h random-value --nodes --greedy --holes=90 --time-limit=1000 --statistics --last-path-selections --heuristic-mistakes --binary --ra --ra-depth-limit --ra-look-ahead-level=2 --ra-lower-bound-look-ahead-level=2 --ra-progress-reporting-depth=0 --ra-restricted -s1247987470
+
+(hard)
+./csp_quasi_group -v 10 -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --greedy --holes=90 --time-limit=1000 --heuristic-mistakes --hybrid=4 --ra --ra-depth-limit --ra-look-ahead-level=2 --ra-lower-bound-look-ahead-level=2 --ra-progress-reporting-depth=0 --ra-restricted -s1960144262
+
+(easy if restricted, hard otherwise)
+./csp_quasi_group -v 10 -b k-way -f propagate -h min-domain-variable -h random-variable -h random-value --nodes --greedy --holes=90 --time-limit=1000 --heuristic-mistakes --hybrid=4 --ra --ra-depth-limit --ra-look-ahead-level=2 --ra-lower-bound-look-ahead-level=2 --ra-progress-reporting-depth=0 --ra-restricted -s3561651774
+
+
+** This works better with e=0.1, so the heuristic equivalence
+   does make a difference.  With e=0.2, there are no hard instances
+   anymore.
+
+q=1; e=0; echo "1455216570 11359 1236 6" | while read seed actual shorter height; do echo ${seed} ${actual} ${shorter}; ../csp_quasi_group -v 10 --holes=90 -b k-way -f ac3 -h min-domain/weighted-degree-variable -h random-variable -h dynamic-min-conflicts-value -h random-value --greedy --nodes -s${seed} 2>&1 | grep "Total nodes:"; for i in 0 1 2 3 4 5 6 7 8 9; do ../csp_quasi_group -v 10 --holes=90 -b k-way -f ac3 -h min-domain/weighted-degree-variable:${q}::off:${e} -h random-variable -h dynamic-min-conflicts-value -h random-value --greedy --nodes -s${seed} --engine-seed --node-limit=`expr ${actual} - 100` 2>&1 | grep "Total nodes:"; done; done 2>&1 | tee data3.txt
+
+q=1; e=0.2; seed=1455216570; ./csp_quasi_group -s${seed} -v 10 --holes=90 -b k-way -f ac3 -h min-domain/weighted-degree-variable -h random-variable -h dynamic-min-conflicts-value -h random-value --greedy --nodes -s${seed} 2>&1 | grep "Total nodes:"; ./csp_quasi_group -v 10 --holes=90 -b k-way -f ac3 -h min-domain/weighted-degree-variable -h random-variable -h dynamic-min-conflicts-value -h random-value --greedy --nodes -s${seed} --ra --ra-rrr=5 --ra-depth-limit --ra-time-limit=7200 --ra-caching --ra-ist-heuristic min-domain/weighted-degree-variable:${q}::off:${e} --ra-ist-heuristic random-variable --ra-ist-heuristic random-value --ra-look-ahead-level=1 --ra-progress-reporting-depth-limit=0 --ra-lower-bound-look-ahead-level=0 --ra-heuristic min-domain-variable:1::off:${e} --ra-heuristic random-variable --ra-rrr-heuristic max-degree-variable:1::off:0.3 --ra-rrr-heuristic random-variable --ra-rrr-heuristic random-value --ra-depth-limit=1
+
+
+** RLFAP core (* means low occurence count):
+
+   143=62 144=63 145=64 146=65 272=137* 273=138* 274=139* 275=140
+   276=141 277=142* 278=143* 281=146* 282=147* 283=148* 284=149*
+   341=204* 342=205* 343=206* 555=368 556=369 583=396 584=397 713=498
+   714=499 717=502* 718=503* 719=504 720=505 721=506 722=507 723=508
+   724=509
+
+** Peak of difficulty & phase transition points (times unknown for cluster experiments):
+   - 20x10 d=0.40 t=0.45 PhaseTransition=0.44 Time=023.75 K=1.01690 OPIR=1.372
+   - 20x10 d=0.45 t=0.41 PhaseTransition=0.40 Time=---.-- K=1.00543 OPIR=1.388
+   - 20x10 d=0.50 t=0.39 PhaseTransition=0.38 Time=043.80 K=1.05378 OPIR=1.426
+   - 20x10 d=0.55 t=0.36 PhaseTransition=0.35 Time=---.-- K=1.04343 OPIR=1.465
+   - 20x10 d=0.60 t=0.34 PhaseTransition=0.33 Time=081.64 K=1.05704 OPIR=1.483
+   - 20x10 d=0.65 t=0.31 PhaseTransition=0.30 Time=---.-- K=1.03007 OPIR=1.478
+   - 20x10 d=0.70 t=0.29 PhaseTransition=0.28 Time=185.37 K=1.02235 OPIR=1.472
+   - 20x10 d=0.75 t=0.28 PhaseTransition=0.27 Time=---.-- K=1.05607 OPIR=1.483
+   - 20x10 d=0.80 t=0.26 PhaseTransition=0.25 Time=271.90 K=1.03875 OPIR=1.484
+   - 20x10 d=0.85 t=0.25 PhaseTransition=0.24 Time=---.-- K=1.0???? OPIR=1.550
+   - 20x10 d=0.90 t=0.25 PhaseTransition=0.23 Time=538.57 K=1.0???? OPIR=1.526
+   - 20x10 d=0.95 t=0.22 PhaseTransition=0.21 Time=---.-- K=1.0???? OPIR=1.554
+   - 20x10 d=0.97 t=0.22 PhaseTransition=0.21 Time=575.62 K=1.04429 OPIR=1.556
+
+** Real peak of difficulty:
+   - 10x10 d=0.98 t=0.42 PhaseTransition=0.41 Time=00012.99 K=1.07415 OPIR=1.155
+   - 11x10 d=0.99 t=0.38 PhaseTransition=0.37 Time=00020.48 K=1.05384 OPIR=1.180
+   - 12x10 d=0.97 t=0.37 PhaseTransition=0.36 Time=00027.55 K=1.07018 OPIR=1.230
+   - 13x10 d=0.99 t=0.32 PhaseTransition=0.32 Time=00041.77 K=1.03017 OPIR=1.287
+   - 14x10 d=0.97 t=0.32 PhaseTransition=0.31 Time=00055.77 K=1.09324 OPIR=1.345
+   - 15x10 d=0.95 t=0.30 PhaseTransition=0.29 Time=00081.00 K=1.06360 OPIR=1.358
+   - 16x10 d=0.97 t=0.27 PhaseTransition=0.26 Time=00153.20 K=1.03434 OPIR=1.417
+   - 17x10 d=0.96 t=0.26 PhaseTransition=0.25 Time=00198.76 K=1.04518 OPIR=1.395
+   - 18x10 d=0.97 t=0.25 PhaseTransition=0.24 Time=00341.30 K=1.12379 OPIR=1.507
+   - 19x10 d=0.95 t=0.24 PhaseTransition=0.22 Time=00432.93 K=1.06527 OPIR=1.452
+   - 20x10 d=0.97 t=0.22 PhaseTransition=0.21 Time=00571.26 K=1.04429 OPIR=1.557
+   - 21x10 d=0.91 t=0.22 PhaseTransition=0.21 Time=00731.40 OPIR=
+   - 22x10 d=0.95 t=0.20 PhaseTransition=0.   Time=01240.60 OPIR=
+   - 23x10 d=0.96 t=0.19 PhaseTransition=0.   Time=02027.30 OPIR=
+   - 24x10 d=0.92 t=0.19 PhaseTransition=0.   Time=02563.00 OPIR=
+   - 25x10 d=0.98 t=0.17 PhaseTransition=0.   Time=04471.30 OPIR=
+   - 26x10 d=0.95 t=0.17 PhaseTransition=0.   Time=05538.50 OPIR=
+   - 27x10 d=0.98 t=0.16 PhaseTransition=0.   Time=07927.50 OPIR=
+   - 28x10 d=0.94 t=0.16 PhaseTransition=0.   Time=09018.60 OPIR=
+   - 29x10 d=0.90 t=0.16 PhaseTransition=0.   Time=11612.40 OPIR=
+   - 30x10 d=0.86 t=0.16 PhaseTransition=0.   Time=. OPIR=
+
+
+
+** Thesis
+
+   15x10 peak of difficulty in terms of average number of nodes is at
+   T=0.31, D=0.9.  Median number of nodes is at T=0.28, D=0.95.

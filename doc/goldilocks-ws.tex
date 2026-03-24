@@ -1,0 +1,489 @@
+\documentclass[aaai]{article}
+\usepackage{aaai}
+\usepackage{graphics}
+%
+\begin{document}
+\title{The Goldilocks Problem\thanks{This material is based on work
+    supported by Oracle Corporation and by the National Science
+    Foundation under Grant No. IRI-9504316.}}
+
+\author{Tudor Hulubei and Eugene C. Freuder\\
+  Department of Computer Science\\
+  University of New Hampshire\\
+  Durham, NH, 03824, USA\\
+  tudor,ecf@cs.unh.edu
+  }
+
+\maketitle
+
+
+\begin{abstract}
+  A lot of work in Constraint Satisfaction has been focused on finding
+  solutions to difficult problems. Many real life problems however,
+  while not extremely complicated, have a huge number of solutions,
+  few of which are acceptable from a practical standpoint. In this
+  paper we will present a heuristic that attempts to guide the search
+  towards solutions that are acceptable given a set of metrics.  In
+  practice, this new heuristic can be used to suggest upgrades to
+  existing configurations (upselling) and indeed that was the initial
+  motivation of our work.
+\end{abstract}
+
+
+\section{Introduction}
+
+``So away upstairs she went to the bedroom, and there she saw three
+beds. There was a very big bed for Father bear, but it was far too
+high. The middle-sized bed for Mother bear was better, but too soft.
+She went to the teeny, weeny bed of Baby bear and it was just right.''
+-- Goldilocks and the Three Bears.
+
+Many practical problems have search spaces so huge that searching them
+exhaustively is impossible in practice. We have a lot more options to
+consider than Goldilocks did, and since we don't know if any of them
+will be exactly right, we are willing to be somewhat flexible about
+our interpretation of ``just right'', and stop our testing when we
+find one that is ``close enough''.  When solutions can be ranked along
+a certain dimension, we may want to look for solutions at a desired
+point along that scale. There may not be a solution at that exact
+point, or it may be too costly to search until we find an exact match,
+so we are willing to specify a tolerance range around that point in
+which to search. We will present an algorithm that is good at finding
+a solution within such a range.
+
+Most search algorithms use heuristics to guide the search towards
+those regions of the search space that are believed to contain
+solutions. The most common types of heuristics are variable and value
+ordering heuristics. When solving a particular class of problem, in
+addition to relying on general purpose heuristics (like \texttt{\small
+  min-domain}), class-specific heuristics can be used in order to take
+advantage of the structure of the class at hand. In this paper we will
+describe a heuristic that can be used for a particular class of binary
+constraint satisfaction problems where each value in the domain of a
+variable and each allowed pair of values in a constraint has an
+associated weight\cite{5}.
+
+
+\section{Example}
+
+The following example will give a short preview of the things that are
+going to be discussed in the next sections. Consider a small problem
+consisting of three variables and two constraints (Fig.1). Both the
+values in the domain of a variable, and the pairs of values in a
+constraint have an associated weight, because the goodness of a
+solution is usually influenced by both the quality of the components
+and the way they are interconnected.
+
+\begin{figure}
+  {\centering \resizebox*{5.5cm}{3.65cm}
+    {\includegraphics{images/goldilocks/example.eps}} \par}
+  \caption{Small example (weights are given in \emph{italics}):
+    \newline
+    v\( _{1}\)=\{0=\emph{0.2},1=\emph{0.8}\},\newline
+    v\( _{2}\)=\{1=\emph{0.1},2=\emph{0.7}\},\newline
+    v\( _{3}\)=\{-1=\emph{0.8},4=\emph{0.9}\},\newline
+    c\( _{12}\)=\{(0,1)=\emph{0.1},(1,1)=\emph{0.7},(1,2)=\emph{0.9}\},\newline
+    c\( _{13}\)=\{(0,-1)=\emph{0.2},(0,4)=\emph{0.3},(1,-1)=\emph{0.5}\}}
+\end{figure}
+
+The weight of a solution to this problem is defined as the sum of the
+weights of all the values and pairs of values involved in the
+solution. We can easily see that v\( _{1} \)=\{1\}, v\( _{2} \)=\{1\}
+and v\( _{3} \)=\{-1\} is a solution to our problem, and its weight is
+(0.8+0.1+0.8)+(0.7+0.5)=2.9.
+
+We can compute lower and upper bounds for the solution weight, by
+summing up the minimum and maximum weights in each variable and
+constraint. In our example, the lower and upper bounds are:
+\newline
+\noindent
+MinSW=(0.2+0.1+0.8)+(0.1+0.2)=1.4, and
+\newline
+MaxSW=(0.8+0.7+0.9)+(0.9+0.5)=3.8.
+\noindent
+That is, no solution weight can be smaller than MinSW or greater than
+MaxSW.
+
+
+\section{Definitions}
+
+Let \textbf{\( P=\{V,C\} \)} be a constraint satisfaction problem with
+a set of variables \textbf{\( V=\{v_{i}|v_{i} \)} a variable involved
+in \( P\} \), and a set of constraints \textbf{\( C=\{c_{ij}|c_{ij}
+  \)} a constraint between \( v_{i} \) and v\( _{j}\} \).  For each \(
+v_{i}\in V \) we define \( domain(v_{i})=\{x_{ik}|x_{ik} \) is a value
+that can be assigned to \( v_{i} \), with \( 1\leq k\leq
+|domain(v_{i})|\} \).  Each value \( x_{ik} \) has an associated
+weight \( w^{v}_{ik}\in [0,1] \).
+
+Each constraint \( c_{ij} \) defines a set of pairs of values that are
+allowed by the constraint. That is, \(
+c_{ij}=\{(x_{im},x_{jn})|x_{im}\in domain(v_{i}),x_{jn}\in
+domain(v_{j}), \) and \( (x_{im},x_{jn}) \) is allowed by the
+constraint\( \} \). We associate a weight \( w^{p}_{ij}(x_{im},x_{jn})\in
+[0,1] \) with each pair of values \( (x_{im},x_{jn})\in c_{ij}
+\)\footnote{ Exactly how the weights are selected is outside of the
+  scope of this paper.  See \cite{4} for details.  }. If a pair \(
+(x_{im},x_{jn})\notin c_{ij} \) then that pair is not allowed by the
+constraint. Finally, if \( c_{pq}\notin C \), then all the possible
+pairs of values from \( v_{p} \) and v\( _{q} \) are implicitly
+allowed, but their weights are undefined.
+
+A \emph{solution} to the problem \( P \) is a set of values \textbf{\(
+  S=\{x_{1a_{1}},x_{2a_{2}},...,x_{|V|a_{|V|}}\} \)} s.t.  \( \forall
+c_{ij}\in C \) \( (x_{ia_{i}},x_{ja_{j}})\in c_{ij} \).  A partial
+solution consists of a set of values \(
+\{x_{a_{1}b_{1}},x_{a_{2}b_{2}},..,x_{a_{k}b_{k}}\} \) s.t. \( k<|V|
+\), and \( \forall m,n\leq k\, \exists c_{a_{m}a_{n}}\in C\Rightarrow
+(x_{a_{m}b_{m}},x_{a_{n}b_{n}})\in c_{a_{m}b_{n}} \).  We define the
+\emph{weight of a solution} as the sum\footnote{ See \cite{5} for a
+  discussion on egalitarianism versus utilitarianism.  } (over all the
+variables and constraints) of the weights of all the values and pairs
+of values involved\footnote{ Clearly, there will be only one such
+  value per variable, and only one such pair of values per constraint.
+  }. Formally, \( sw(S)=\sum _{v_{i}\in V}w^{v}_{ik}+\sum _{c_{ij}\in
+  C}w^{p}_{ij}(x_{ia_{i}},x_{ja_{j}}) \) with \(
+x_{ik},x_{ia_{i}},x_{ja_{j}}\in S \), and \(
+(x_{ia_{i}},x_{ja_{j}})\in c_{ij} \).  The weight of a partial
+solution is defined similarly, with the exception that only variables
+included in the partial solution and the constraints among them are
+taken into account.
+
+For each variable \( v_{i} \) we can compute the \emph{range} of
+possible weights by simply taking the minimum and maximum weights
+among all the values in the domain of that variable. For all \( k \) s.t. \(
+1\leq k\leq |domain(v_{i})| \), and \( x_{ik}\in domain(v_{i}) \):
+
+{\centering \( MinVW(v_{i})=min(w^{v}_{ik}) \)\par}
+{\centering \( MaxVW(v_{i})=max(w^{v}_{ik}) \)\par}
+
+Similarly, for each constraint \( c_{ij} \) we can compute the
+\emph{range} of possible weights by taking the minimum and maximum
+weights among all the pairs of values allowed by the constraint. For
+all \( a,b \) s.t. \( 1\leq a\leq |domain(v_{i})|,1\leq b\leq
+|domain(v_{j})| \), and \( (x_{ia},x_{jb})\in c_{ij} \):
+
+{\centering \( MinCW(c_{ij})=min(w^{p}_{ij}(x_{ia},x_{jb}) \)\par}
+{\centering \( MaxCW(c_{ij})=max(w^{p}_{ij}(x_{ia},x_{jb}) \).\par}
+
+Lower and upper bounds for the weight of a solution to \textbf{\( P
+  \)} are computed as:
+
+{\centering \( MinSW(P)=\sum _{v_{i}\in V}MinVW(v_{i})+\sum _{c_{ij}\in C}MinCW(c_{ij}) \)\par}
+{\centering \( MaxSW(P)=\sum _{v_{i}\in V}MaxVW(v_{i})+\sum _{c_{ij}\in C}MaxCW(c_{ij}) \).\par}
+
+Note that there might be no solutions with these extreme weights, all
+we are saying here is that \( \forall S,\, MinSW(P)\leq sw(S)\leq
+MaxSW(P) \). In order to compute the exact minimum and maximum
+solution weights we would have to look at all the solutions.
+
+
+\section{The ``\texttt{acceptable-weight}'' Heuristic}
+
+One way of looking for solutions with weights in a given range is to
+simply use a general purpose search algorithm (like \textbf{MAC}
+\cite{3}) and every time a solution is found check whether or not its
+weight is within the acceptable range. However, unaware of the
+importance of the solution weight, such an algorithm will look for
+\emph{any} solution, leaving to chance the discovery of an acceptable
+one.
+
+The \texttt{\small acceptable-weight} heuristic is an attempt to do
+better than that by guiding the search towards areas of the search
+space that are likely to contain solutions with acceptable weights.
+
+Consider a constraint satisfaction problem \textbf{\( P \)} and two
+positive real numbers, \( MinASW \) and \( MaxASW \), representing the
+minimum and maximum \emph{acceptable} solution weights, with
+
+{\centering \( MinSW(P)\leq MinASW\leq MaxASW\leq MaxSW(P) \).\par}
+
+A solution \( S \) is \emph{acceptable} if: 
+
+{\centering \( MinASW\leq sw(S)\leq MaxASW \).\par}
+
+Given the range of acceptable solution weights \( [MinASW,MaxASW] \),
+we consider the \emph{ideal} solution weight (\( IdealSW \)) as being
+at the center of that range\footnote{ Actually, this can be viewed in
+  two ways: either start with a \( [MinASW,MaxASW] \) range and
+  consider the midpoint as an useful point to head for, or start with
+  a ``target'' weight and define a tolerance around it. Our algorithm
+  will work both ways.  }.
+
+During the search, a constraint that involves at least one variable
+that has not been instantiated (i.e. assigned a value) is considered
+\emph{active}, while a constraint that involves only instantiated
+variables is considered \emph{inactive}.  This distinction is useful
+when computing the weight of a partial solution, since only
+\emph{instantiated} variables and \emph{inactive} constraints can be
+considered. For brevity, we define the \emph{weight} of an
+instantiated variable as the weight of the value that has been
+assigned to it, and the \emph{weight} of an inactive constraint as the
+weight of the pair of values assigned to the variables involved in
+that constraint.
+
+The idea behind \texttt{\small acceptable-weight} is to keep track of
+the weight of the current partial solution \( S^{'} \) and attempt to
+obtain a solution for the rest of the problem whose weight, combined
+with the first one, will bring the global solution weight as close to
+\( IdealSW \) as possible. Based on \( p \), the number of currently
+\emph{uninstantiated} variables, and \textbf{\( q \),} the number of
+currently \emph{active} constraints in the problem, \texttt{\small
+  acceptable-weight} computes the average of the individual weights
+(\( AIW \)) that these variables and constraints would contribute to
+the global solution weight \( sw(S) \), should it equal \( IdealSW \):
+
+{\centering \( AIW=\frac{\textrm{IdealSW }-\textrm{
+      sw}(\textrm{S}^{'})}{p+q} \).\par}
+
+When the heuristic attempts to suggest a value for the current
+variable \( v_{c} \), it considers the subproblem \(
+P^{''}=\{V^{''},C^{''}\} \) with \( V^{''}\subset V \) containing the
+current variable and the past variables with which it is connected by
+constraints, and \( C^{''}\subset C \) containing all the constraints
+between the current variable and past variables. The ideal weight of a
+solution \( S^{''} \) to \( P^{''} \) would be:
+
+{\centering \( IdealSW^{''}=\sum _{v_{i}\in
+    V^{''}-\{v_{c}\}}w^{v}_{ik}+AIW+|C^{''}|\cdot AIW \),\par}
+
+{\raggedright with \( x_{ik}\in domain(v_{i}) \) and \( x_{ik}\in
+  S^{'} \).\par}
+
+The \emph{}\texttt{\small acceptable-weight} heuristic will select the
+value that will minimize the absolute difference between \( sw(S^{''})
+\) and \( IdealSW^{''} \).  The following example will illustrate a
+typical situation.
+
+\begin{figure}
+  {\centering \resizebox*{8cm}{4.5cm}
+    {\includegraphics{images/goldilocks/local.eps}} \par}
+  \caption{The instantiation of the current variable:\newline
+    v\( _{1} \)=\{1=\emph{0.1}\},\newline
+    v\( _{2} \)=\{6=\emph{0.2}\},\newline
+    v\( _{3} \)=\{4=\emph{0.4}\},\newline
+    v\( _{4} \)=\{1=\emph{0.4}, 5=\emph{0.8}\},\newline
+    c\( _{14} \)=\{(1,1)=\emph{0.1}, (1,5)=\emph{0.2}\},\newline
+    c\( _{24} \)=\{(6,1)=\emph{0.8}, (6.5)=\emph{0.9}\},\newline
+    c\( _{34} \)=\{(4,1)=\emph{0.6}, (4,5)=\emph{0.7}\}}
+\end{figure}
+
+The values in the domain of each variable and the pairs of allowed
+values in each constraint are given between parenthesis. The number
+printed in \emph{italics} represents the corresponding weight. Future
+variables are depicted, but not considered - this might be the subject
+of further improvements.
+
+In this example the search is at the point of instantiating \( v_{4}
+\). The possible values are 1 (whose weight is 0.4) and 5 (whose
+weight is 0.8), and the \texttt{\small acceptable-weight} heuristic is
+supposed to suggest one of them. Let us take a look at the
+implications of selecting each value, assuming that \( AIW=0.4 \) at
+this point in the search.
+
+In this example \( V^{''}=\{v_{1},v_{2},v_{3},v_{4}\} \), and
+\textbf{}\( C^{''}=\{c_{14},c_{24},c_{34}\} \).  If we choose to
+assign \( 1 \) to \( v_{4} \), then \(
+sw(S^{''})=(0.1+0.2+0.4)+0.4+(0.1+0.8+0.6)=2.6 \).  If we choose \( 5
+\), then \( sw(S^{''})=(0.1+0.2+0.4)+0.8+(0.2+0.9+0.7)=3.3 \).  After
+computing \( IdealSW^{''}=(0.1+0.2+0.4)+AIW+3\cdot AIW=2.3 \), we see
+that selecting the value \( 1 \) will yield a better weight for \(
+S^{''} \) (closer to \( IdealSW^{''} \)). After the assignment of \(
+v_{4} \), \texttt{\small acceptable-weight} recomputes the \( AIW \),
+to compensate for the amount we were off.
+
+The strategy behind the heuristic described is two-fold. Locally, we
+try to make sure that each small subproblem centered around the
+current variable has a weight that is in line with the global \(
+IdealSW \). Globally, by constantly adjusting the \( AIW \) we try to
+control the overall deviation of the solution weight. This strategy
+appears to work well in practice, as we will see in the next section.
+
+
+\section{Experimental Results}
+
+We have performed some experimental tests on problems that have been
+randomly generated (weights included) using a fixed parameter value
+model. Our tests compare the performance of MAC\footnote{ To be exact,
+  in all the tests we have used MAC-3+\texttt{min-domain}.  } with
+MAC+\texttt{\small acceptable-weight}. The algorithms were used to
+find acceptable solutions to problems with 100 variables, each
+variable having 5 values in its domain. The constraint density and
+tightness\footnote{ Constraint density is defined as the fraction of
+  the possible constraints beyond the minimum n-1, that the problem
+  has. Constraint tightness is defined as the fraction of all possible
+  pairs of values from the domains of two variables that are not
+  allowed by the constraint. } were used to vary the difficulty of the
+generated problems and study the changes in the behavior of
+\emph{}\texttt{\small acceptable-weight}. In the following tests we
+will compare the time required by the two algorithms to find an
+acceptable solution. Both algorithms will look for solutions in ranges
+of a given size (0.05 and 0.1 in the examples below) centered around
+the solution weight on the \textbf{X} axis, which has been translated
+and scaled from \( [MinSW(P),MaxSW(P)] \) to \( [0,1] \). We
+arbitrarily set a timeout limit at 5 seconds.
+
+Before going any further, we need to briefly explain the behavior of
+MAC. Without going into details, we will just say that,
+probabilistically speaking, there are many solutions with weights
+around 0.5 and very few solutions with extreme weights (close to 0 or
+1). MAC doesn't take weights into account, and thus from its point of
+view the solutions are uniformly distributed throughout the search
+space. However, since most solutions have weights around 0.5, MAC will
+tend to find those pretty quickly.
+
+The first test we did was with density = 0 and tightness = 0. Fig.3 shows
+the performance difference between the two algorithms. While MAC can
+only find solutions with weights in the 0.455-0.54 range,
+MAC+\texttt{\small acceptable-weight} is capable of finding solutions
+with weights in the 0.226-0.79 range. Moreover, in most of the cases
+the very first solution that MAC+\texttt{\small acceptable-weight}
+finds is within the acceptable range.
+
+\begin{figure}
+  {\centering \resizebox*{8.4cm}{5.6cm}
+    {\includegraphics{images/goldilocks/data-r0.05-t0.00-d0.0000.ps}} \par}
+  \caption{Range=0.05, Density=0, Tightness=0}
+\end{figure}
+  
+The interval in which MAC combined with the \texttt{\small
+  acceptable-weight} heuristic quickly finds acceptable solutions
+narrows as the density and/or tightness increase.
+
+The test in Fig.4 was similar to the one in Fig.3, except that the
+constraint tightness has been increased to 0.25.  As a result, the
+range in which MAC+\texttt{\small acceptable-weight} can find
+acceptable solutions decreases to 0.244-0.752.  The range in which MAC
+finds acceptable solutions also changes a little: 0.469-0.560.
+
+\begin{figure}
+  {\centering \resizebox*{8.4cm}{5.5cm}
+    {\includegraphics{images/goldilocks/data-r0.05-t0.25-d0.0000.ps}} \par}
+  \caption{Range=0.05, Density=0, Tightness=0.25}
+\end{figure}
+
+In terms of weights, the density of the solutions is given by a normal
+distribution.  The reason for the performance degradation is that as
+density and/or tightness increase, the number of solutions decreases,
+and the areas affected the most are those at the sides of the normal
+distribution curve, which contain a very small number of solutions to
+begin with. Gradually, the range covered by MAC+\texttt{\small
+  acceptable-weight} will shrink to a range comparable to that covered
+by MAC alone (Fig.6), because there will be virtually no solution
+outside a small range around 0.5 and MAC will be able to find those
+just as fast.
+
+The first two results presented were performed with ranges of size
+0.05. That is, any solution with a weight that differs in absolute
+value by at most 0.025 from the weight on the \textbf{X} axis was
+considered acceptable. As we widen the acceptable range, the interval
+in which both algorithms quickly find solutions widens. In the test
+pictured in Fig.5, MAC was capable of finding acceptable solutions
+with weights in the 0.444-0.584 range. MAC+\texttt{\small
+  acceptable-weight} performed much better, covering the 0.216-0.798
+range (also note that this compares better with the 0.244-0.752 range
+in Fig.4).
+
+\begin{figure}
+  {\centering \resizebox*{8.4cm}{5.6cm}
+    {\includegraphics{images/goldilocks/data-r0.10-t0.25-d0.0000.ps}} \par}
+  \caption{Range=0.1, Density=0, Tightness=0.25}
+\end{figure}
+
+Finally, in our fourth test (Fig.6), MAC alone covered the 0.447-0.569
+range, while MAC+\texttt{\small acceptable-weight} covered the
+0.415-0.568 range (the spike around 0.601 marks a small region where
+MAC+\texttt{\small acceptable-weight} found acceptable solutions -
+with a longer time limit it would have covered the 0.568-0.601 range
+as well).
+
+\begin{figure}
+  {\centering \resizebox*{8.4cm}{5.6cm}
+    {\includegraphics{images/goldilocks/data-r0.10-t0.25-d0.0550.ps}} \par}
+  \caption{Range=0.1, Density=0.055, Tightness=0.25}
+\end{figure}
+
+For the problem tested here (100 variables, domain size 5), the
+difficulty peak for tightness=0.25 is around density=0.0651 (Fig.7).
+As the problem gets harder and harder, the impact of \texttt{\small
+  acceptable-weight} becomes less noticeable.  Intuitively, as the
+problem gets harder, the number of solutions gets smaller, and if an
+acceptable one exists, chances are that MAC alone will find it pretty
+quickly by just looking for \emph{any} solution, not necessarily an
+acceptable one.
+
+\begin{figure}
+  {\centering \resizebox*{8.4cm}{5.6cm}
+    {\includegraphics{images/goldilocks/peak.ps}} \par}
+  \caption{The difficulty peak for tightness=0.25}
+\end{figure}
+
+It should be noted however that we are not targeting hard problems
+with this heuristic.  Configuration problems for instance are
+relatively easy - there are lots of solutions, the real challenge
+is to find one that is acceptable.  For problems around the difficulty
+peak, a standard algorithm would have similar performance
+characteristics.
+
+
+\section{Future Work}
+
+One way to improve the performance of the heuristic might be by trying
+to detect situations where the search gets stuck in a given range.
+There are situations where MAC+\texttt{\small acceptable-weight}
+obtains a partial solution, but there is no way of extending it to a
+complete solution with an acceptable weight.  It is clear that in
+those situations the heuristic has made a few mistakes, and it might
+be interesting to see if the overall performance can be improved by
+refusing to listen to the heuristic's suggestions until the range of
+solution weights obtained changes. Somewhat related ideas can be found
+in \cite{1}.
+
+Another idea would be to avoid searching in subtrees where there is no
+way of extending the current partial solution to a complete solution
+with an acceptable weight. Rough estimates of the potential
+contribution of the unsolved part of the problem can be obtained by
+computing its minimum and maximum solution weights (\( MinSW \) and \(
+MaxSW \)).
+
+Finally we plan to look at ways of obtaining better weight evaluations
+for the small subproblems centered around the current variable. Taking
+future variables into account is on top of our list of potential
+improvements.
+
+Applications for this algorithm can range from suggesting upgrades and
+alternative solutions, to promoting particular configurations. The
+customer obtains an initial solution by a matchmaker \cite{2} or
+deep-interview strategy, then the vendor suggests successive upgrades.
+The upgrades can be computed by looking for solutions with weights
+within a range that is close to (but not centered in\footnote{ As
+  pointed out before, \texttt{\small acceptable-weight} attempts to
+  guide the search towards the center of the range.  }) the weight of
+the original solution.
+
+
+\section{Conclusions}
+
+Goldilocks learned a very important lesson. There are things in life
+that are not of the ``right size'' for everyone. It is often the case
+that there is a wide range of choices to pick from, and we have to
+determine which one is ``too big'', ``too small'', or ``just right''.
+Worst yet, sometimes we have to relax our notion of ``just right'', to
+get something that is ``good enough''.
+
+The \texttt{\small acceptable-weight} heuristic presented here is
+designed to guide the search towards solutions with acceptable
+weights, when solutions can be ranked along a given dimension.
+Although we believe there are avenues for improvement, experiments
+with random problems showed that this heuristic, combined with MAC,
+can find acceptable solutions very quickly.
+
+\bibliographystyle{aaai}
+\bibliography{goldilocks-ws}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

@@ -1,0 +1,4439 @@
+%!PS-Adobe-2.0
+%%Creator: gnuplot 4.0 patchlevel 0
+%%CreationDate: Tue Feb 21 21:59:40 2006
+%%DocumentFonts: (atend)
+%%BoundingBox: 50 50 1058 230
+%%Orientation: Portrait
+%%Pages: (atend)
+%%EndComments
+/gnudict 256 dict def
+gnudict begin
+/Color true def
+/Solid false def
+/gnulinewidth 5.000 def
+/userlinewidth gnulinewidth def
+/vshift -26 def
+/dl {10.0 mul} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+/Rounded false def
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/N {newpath moveto} bind def
+/C {setrgbcolor} bind def
+/f {rlineto fill} bind def
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow { currentpoint stroke M
+  0 vshift R show } def
+/Rshow { currentpoint stroke M
+  dup stringwidth pop neg vshift R show } def
+/Cshow { currentpoint stroke M
+  dup stringwidth pop -2 div vshift R show } def
+/UP { dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def } def
+/DL { Color {setrgbcolor Solid {pop []} if 0 setdash }
+ {pop pop pop 0 setgray Solid {pop []} if 0 setdash} ifelse } def
+/BL { stroke userlinewidth 2 mul setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/AL { stroke userlinewidth 2 div setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/UL { dup gnulinewidth mul /userlinewidth exch def
+      dup 1 lt {pop 1} if 10 mul /udl exch def } def
+/PL { stroke userlinewidth setlinewidth
+      Rounded { 1 setlinejoin 1 setlinecap } if } def
+/LTw { PL [] 1 setgray } def
+/LTb { BL [] 0 0 0 DL } def
+/LTa { AL [1 udl mul 2 udl mul] 0 setdash 0 0 0 setrgbcolor } def
+/LT0 { PL [] 1 0 0 DL } def
+/LT1 { PL [4 dl 2 dl] 0 1 0 DL } def
+/LT2 { PL [2 dl 3 dl] 0 0 1 DL } def
+/LT3 { PL [1 dl 1.5 dl] 1 0 1 DL } def
+/LT4 { PL [5 dl 2 dl 1 dl 2 dl] 0 1 1 DL } def
+/LT5 { PL [4 dl 3 dl 1 dl 3 dl] 1 1 0 DL } def
+/LT6 { PL [2 dl 2 dl 2 dl 4 dl] 0 0 0 DL } def
+/LT7 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 1 0.3 0 DL } def
+/LT8 { PL [2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 2 dl 4 dl] 0.5 0.5 0.5 DL } def
+/Pnt { stroke [] 0 setdash
+   gsave 1 setlinecap M 0 0 V stroke grestore } def
+/Dia { stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt } def
+/Pls { stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+  } def
+/Box { stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt } def
+/Crs { stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke } def
+/TriU { stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt  } def
+/Star { 2 copy Pls Crs } def
+/BoxF { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V  hpt2 0 V  0 vpt2 V
+  hpt2 neg 0 V  closepath fill } def
+/TriUF { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill } def
+/TriD { stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt  } def
+/TriDF { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill } def
+/Pent { stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt } def
+/PentF { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore } def
+/Circle { stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt } def
+/CircleF { stroke [] 0 setdash hpt 0 360 arc fill } def
+/C0 { BL [] 0 setdash 2 copy moveto vpt 90 450  arc } bind def
+/C1 { BL [] 0 setdash 2 copy        moveto
+       2 copy  vpt 0 90 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C2 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C3 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C4 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C5 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 90 arc
+       2 copy moveto
+       2 copy  vpt 180 270 arc closepath fill
+               vpt 0 360 arc } bind def
+/C6 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 90 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C7 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 0 270 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C8 { BL [] 0 setdash 2 copy moveto
+      2 copy vpt 270 360 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C9 { BL [] 0 setdash 2 copy moveto
+      2 copy  vpt 270 450 arc closepath fill
+              vpt 0 360 arc closepath } bind def
+/C10 { BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+       2 copy moveto
+       2 copy vpt 90 180 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C11 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 0 180 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 270 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C12 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C13 { BL [] 0 setdash  2 copy moveto
+       2 copy  vpt 0 90 arc closepath fill
+       2 copy moveto
+       2 copy  vpt 180 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/C14 { BL [] 0 setdash 2 copy moveto
+       2 copy  vpt 90 360 arc closepath fill
+               vpt 0 360 arc } bind def
+/C15 { BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+               vpt 0 360 arc closepath } bind def
+/Rec   { newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+       neg 0 rlineto closepath } bind def
+/Square { dup Rec } bind def
+/Bsquare { vpt sub exch vpt sub exch vpt2 Square } bind def
+/S0 { BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare } bind def
+/S1 { BL [] 0 setdash 2 copy vpt Square fill Bsquare } bind def
+/S2 { BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S3 { BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare } bind def
+/S4 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S5 { BL [] 0 setdash 2 copy 2 copy vpt Square fill
+       exch vpt sub exch vpt sub vpt Square fill Bsquare } bind def
+/S6 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S7 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+       2 copy vpt Square fill
+       Bsquare } bind def
+/S8 { BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare } bind def
+/S9 { BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare } bind def
+/S10 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+       Bsquare } bind def
+/S11 { BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+       Bsquare } bind def
+/S12 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare } bind def
+/S13 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy vpt Square fill Bsquare } bind def
+/S14 { BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+       2 copy exch vpt sub exch vpt Square fill Bsquare } bind def
+/S15 { BL [] 0 setdash 2 copy Bsquare fill Bsquare } bind def
+/D0 { gsave translate 45 rotate 0 0 S0 stroke grestore } bind def
+/D1 { gsave translate 45 rotate 0 0 S1 stroke grestore } bind def
+/D2 { gsave translate 45 rotate 0 0 S2 stroke grestore } bind def
+/D3 { gsave translate 45 rotate 0 0 S3 stroke grestore } bind def
+/D4 { gsave translate 45 rotate 0 0 S4 stroke grestore } bind def
+/D5 { gsave translate 45 rotate 0 0 S5 stroke grestore } bind def
+/D6 { gsave translate 45 rotate 0 0 S6 stroke grestore } bind def
+/D7 { gsave translate 45 rotate 0 0 S7 stroke grestore } bind def
+/D8 { gsave translate 45 rotate 0 0 S8 stroke grestore } bind def
+/D9 { gsave translate 45 rotate 0 0 S9 stroke grestore } bind def
+/D10 { gsave translate 45 rotate 0 0 S10 stroke grestore } bind def
+/D11 { gsave translate 45 rotate 0 0 S11 stroke grestore } bind def
+/D12 { gsave translate 45 rotate 0 0 S12 stroke grestore } bind def
+/D13 { gsave translate 45 rotate 0 0 S13 stroke grestore } bind def
+/D14 { gsave translate 45 rotate 0 0 S14 stroke grestore } bind def
+/D15 { gsave translate 45 rotate 0 0 S15 stroke grestore } bind def
+/DiaE { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke } def
+/BoxE { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke } def
+/TriUE { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke } def
+/TriDE { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke } def
+/PentE { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore } def
+/CircE { stroke [] 0 setdash 
+  hpt 0 360 arc stroke } def
+/Opaque { gsave closepath 1 setgray fill grestore 0 setgray closepath } def
+/DiaW { stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke } def
+/BoxW { stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke } def
+/TriUW { stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke } def
+/TriDW { stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke } def
+/PentW { stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore } def
+/CircW { stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke } def
+/BoxFill { gsave Rec 1 setgray fill grestore } def
+/BoxColFill {
+  gsave Rec
+  /Fillden exch def
+  currentrgbcolor
+  /ColB exch def /ColG exch def /ColR exch def
+  /ColR ColR Fillden mul Fillden sub 1 add def
+  /ColG ColG Fillden mul Fillden sub 1 add def
+  /ColB ColB Fillden mul Fillden sub 1 add def
+  ColR ColG ColB setrgbcolor
+  fill grestore } def
+%
+% PostScript Level 1 Pattern Fill routine
+% Usage: x y w h s a XX PatternFill
+%	x,y = lower left corner of box to be filled
+%	w,h = width and height of box
+%	  a = angle in degrees between lines and x-axis
+%	 XX = 0/1 for no/yes cross-hatch
+%
+/PatternFill { gsave /PFa [ 9 2 roll ] def
+    PFa 0 get PFa 2 get 2 div add PFa 1 get PFa 3 get 2 div add translate
+    PFa 2 get -2 div PFa 3 get -2 div PFa 2 get PFa 3 get Rec
+    gsave 1 setgray fill grestore clip
+    currentlinewidth 0.5 mul setlinewidth
+    /PFs PFa 2 get dup mul PFa 3 get dup mul add sqrt def
+    0 0 M PFa 5 get rotate PFs -2 div dup translate
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 M 0 PFs V } for
+    0 PFa 6 get ne {
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{ PFa 4 get mul 0 2 1 roll M PFs 0 V } for
+    } if
+    stroke grestore } def
+%
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+end
+%%EndProlog
+%%Page: 1 1
+gnudict begin
+gsave
+50 50 translate
+0.100 0.100 scale
+0 setgray
+newpath
+(sans-serif) findfont 80 scalefont setfont
+1.000 UL
+LTb
+gsave %% colour palette begin
+/maxcolors 0 def
+/HSV2RGB {  exch dup 0.0 eq {pop exch pop dup dup} % achromatic gray
+  { /HSVs exch def /HSVv exch def 6.0 mul dup floor dup 3 1 roll sub
+     /HSVf exch def /HSVi exch cvi def /HSVp HSVv 1.0 HSVs sub mul def
+	 /HSVq HSVv 1.0 HSVs HSVf mul sub mul def 
+	 /HSVt HSVv 1.0 HSVs 1.0 HSVf sub mul sub mul def
+	 /HSVi HSVi 6 mod def 0 HSVi eq {HSVv HSVt HSVp}
+	 {1 HSVi eq {HSVq HSVv HSVp}{2 HSVi eq {HSVp HSVv HSVt}
+	 {3 HSVi eq {HSVp HSVq HSVv}{4 HSVi eq {HSVt HSVp HSVv}
+	 {HSVv HSVp HSVq} ifelse} ifelse} ifelse} ifelse} ifelse
+  } ifelse} def
+/Constrain {
+  dup 0 lt {0 exch pop}{dup 1 gt {1 exch pop} if} ifelse} def
+/YIQ2RGB {
+  3 copy -1.702 mul exch -1.105 mul add add Constrain 4 1 roll
+  3 copy -0.647 mul exch -0.272 mul add add Constrain 5 1 roll
+  0.621 mul exch -0.956 mul add add Constrain 3 1 roll } def
+/CMY2RGB {  1 exch sub exch 1 exch sub 3 2 roll 1 exch sub 3 1 roll exch } def
+/XYZ2RGB {  3 copy -0.9017 mul exch -0.1187 mul add exch 0.0585 mul exch add
+  Constrain 4 1 roll 3 copy -0.0279 mul exch 1.999 mul add exch
+  -0.9844 mul add Constrain 5 1 roll -0.2891 mul exch -0.5338 mul add
+  exch 1.91 mul exch add Constrain 3 1 roll} def
+/SelectSpace {ColorSpace (HSV) eq {HSV2RGB}{ColorSpace (XYZ) eq {
+  XYZ2RGB}{ColorSpace (CMY) eq {CMY2RGB}{ColorSpace (YIQ) eq {YIQ2RGB}
+  if} ifelse} ifelse} ifelse} def
+/InterpolatedColor false def
+/cF32 {dup 0.42 le {4 mul} {dup 0.92 le {-2 mul 1.84 add} {0.08 div 11.5 sub} ifelse} ifelse} bind def	% 4x;1;-2x+1.84;x/0.08-11.5
+/cF31 {2 mul 0.84 sub} bind def	% 2*x-0.84
+/cF30 {0.32 div 0.78125 sub} bind def	% x/0.32-0.78125
+/maxcolorsLast {maxcolors 1 sub maxcolors div} def
+/pm3dround {maxcolors 0 gt {dup maxcolorsLast ge {pop 1}
+{maxcolors mul floor maxcolors div} ifelse} if} def
+/pm3dGamma 1.0 1.5 div def
+/ColorSpace (RGB) def
+Color true and { % COLOUR vs. GRAY map
+  InterpolatedColor { %% Interpolation vs. RGB-Formula
+    /g {stroke pm3dround /grayv exch def interpolate
+        SelectSpace setrgbcolor} bind def
+  }{
+  /g {stroke pm3dround dup cF32 Constrain exch dup cF31 Constrain exch cF30 Constrain 
+       SelectSpace setrgbcolor} bind def
+  } ifelse
+}{
+  /g {stroke pm3dround pm3dGamma exp setgray} bind def
+} ifelse
+/h {rlineto rlineto rlineto fill} bind def
+1.000 UL
+LTb
+312 1607 M
+312 409 L
+1.000 UL
+LTb
+2358 409 M
+312 409 L
+1.000 UL
+LTb
+312 1607 M
+1.000 UL
+LTb
+312 409 M
+LTb
+1335 185 M
+(Depth) Cshow
+LTb
+34 1008 M
+currentpoint gsave translate 90 rotate 0 0 M
+(Refutation Size) Cshow
+grestore
+LTb
+1334 1727 M
+(random) Cshow
+1.000 UP
+%pm3d_map_begin
+1 g 311 408 N -82 0 0 60 82 0 h
+1 g 311 468 N -82 0 0 36 82 0 h
+1 g 311 504 N -82 0 0 24 82 0 h
+1 g 311 528 N -82 0 0 20 82 0 h
+1 g 311 548 N -82 0 0 16 82 0 h
+1 g 311 564 N -82 0 0 13 82 0 h
+1 g 311 577 N -82 0 0 12 82 0 h
+1 g 311 589 N -82 0 0 10 82 0 h
+1 g 311 599 N -82 0 0 9 82 0 h
+1 g 311 608 N -82 0 0 60 82 0 h
+1 g 311 668 N -82 0 0 35 82 0 h
+1 g 311 703 N -82 0 0 25 82 0 h
+1 g 311 728 N -82 0 0 20 82 0 h
+1 g 311 748 N -82 0 0 15 82 0 h
+.7973 g 311 763 N -82 0 0 14 82 0 h
+1 g 311 777 N -82 0 0 11 82 0 h
+.7753 g 311 788 N -82 0 0 11 82 0 h
+1 g 311 799 N -82 0 0 9 82 0 h
+.8908 g 311 808 N -82 0 0 60 82 0 h
+.7658 g 311 868 N -82 0 0 35 82 0 h
+.7955 g 311 903 N -82 0 0 25 82 0 h
+1 g 311 928 N -82 0 0 19 82 0 h
+1 g 311 947 N -82 0 0 16 82 0 h
+.7969 g 311 963 N -82 0 0 14 82 0 h
+1 g 311 977 N -82 0 0 11 82 0 h
+.7776 g 311 988 N -82 0 0 10 82 0 h
+.7264 g 311 998 N -82 0 0 9 82 0 h
+.7718 g 311 1007 N -82 0 0 61 82 0 h
+.7874 g 311 1068 N -82 0 0 35 82 0 h
+.7962 g 311 1103 N -82 0 0 25 82 0 h
+.8117 g 311 1128 N -82 0 0 19 82 0 h
+.8073 g 311 1147 N -82 0 0 16 82 0 h
+1 g 311 1163 N -82 0 0 13 82 0 h
+.782 g 311 1176 N -82 0 0 12 82 0 h
+.7754 g 311 1188 N -82 0 0 10 82 0 h
+1 g 311 1198 N -82 0 0 9 82 0 h
+.9047 g 311 1207 N -82 0 0 60 82 0 h
+1 g 311 1267 N -82 0 0 36 82 0 h
+1 g 311 1303 N -82 0 0 25 82 0 h
+1 g 311 1328 N -82 0 0 19 82 0 h
+1 g 311 1347 N -82 0 0 16 82 0 h
+1 g 311 1363 N -82 0 0 13 82 0 h
+1 g 311 1376 N -82 0 0 12 82 0 h
+1 g 311 1388 N -82 0 0 10 82 0 h
+1 g 311 1398 N -82 0 0 9 82 0 h
+1 g 311 1407 N -82 0 0 60 82 0 h
+1 g 311 1467 N -82 0 0 35 82 0 h
+1 g 311 1502 N -82 0 0 25 82 0 h
+1 g 311 1527 N -82 0 0 20 82 0 h
+1 g 311 1547 N -82 0 0 15 82 0 h
+1 g 311 1562 N -82 0 0 14 82 0 h
+1 g 311 1576 N -82 0 0 11 82 0 h
+1 g 311 1587 N -82 0 0 11 82 0 h
+1 g 311 1598 N -82 0 0 9 82 0 h
+1 g 393 408 N -82 0 0 60 82 0 h
+.7027 g 393 468 N -82 0 0 36 82 0 h
+.6925 g 393 504 N -82 0 0 24 82 0 h
+.6693 g 393 528 N -82 0 0 20 82 0 h
+.6338 g 393 548 N -82 0 0 16 82 0 h
+.6441 g 393 564 N -82 0 0 13 82 0 h
+.6597 g 393 577 N -82 0 0 12 82 0 h
+.6514 g 393 589 N -82 0 0 10 82 0 h
+.6244 g 393 599 N -82 0 0 9 82 0 h
+.6275 g 393 608 N -82 0 0 60 82 0 h
+.5908 g 393 668 N -82 0 0 35 82 0 h
+.594 g 393 703 N -82 0 0 25 82 0 h
+.5835 g 393 728 N -82 0 0 20 82 0 h
+.5912 g 393 748 N -82 0 0 15 82 0 h
+.5499 g 393 763 N -82 0 0 14 82 0 h
+.5701 g 393 777 N -82 0 0 11 82 0 h
+.5699 g 393 788 N -82 0 0 11 82 0 h
+.5728 g 393 799 N -82 0 0 9 82 0 h
+.5583 g 393 808 N -82 0 0 60 82 0 h
+.5463 g 393 868 N -82 0 0 35 82 0 h
+.553 g 393 903 N -82 0 0 25 82 0 h
+.5486 g 393 928 N -82 0 0 19 82 0 h
+.5407 g 393 947 N -82 0 0 16 82 0 h
+.5509 g 393 963 N -82 0 0 14 82 0 h
+.5713 g 393 977 N -82 0 0 11 82 0 h
+.5661 g 393 988 N -82 0 0 10 82 0 h
+.5776 g 393 998 N -82 0 0 9 82 0 h
+.5938 g 393 1007 N -82 0 0 61 82 0 h
+.6361 g 393 1068 N -82 0 0 35 82 0 h
+.6625 g 393 1103 N -82 0 0 25 82 0 h
+.7175 g 393 1128 N -82 0 0 19 82 0 h
+.7367 g 393 1147 N -82 0 0 16 82 0 h
+.7105 g 393 1163 N -82 0 0 13 82 0 h
+1 g 393 1176 N -82 0 0 12 82 0 h
+1 g 393 1188 N -82 0 0 10 82 0 h
+1 g 393 1198 N -82 0 0 9 82 0 h
+.9061 g 393 1207 N -82 0 0 60 82 0 h
+1 g 393 1267 N -82 0 0 36 82 0 h
+1 g 393 1303 N -82 0 0 25 82 0 h
+1 g 393 1328 N -82 0 0 19 82 0 h
+1 g 393 1347 N -82 0 0 16 82 0 h
+1 g 393 1363 N -82 0 0 13 82 0 h
+1 g 393 1376 N -82 0 0 12 82 0 h
+1 g 393 1388 N -82 0 0 10 82 0 h
+1 g 393 1398 N -82 0 0 9 82 0 h
+1 g 393 1407 N -82 0 0 60 82 0 h
+1 g 393 1467 N -82 0 0 35 82 0 h
+1 g 393 1502 N -82 0 0 25 82 0 h
+1 g 393 1527 N -82 0 0 20 82 0 h
+1 g 393 1547 N -82 0 0 15 82 0 h
+1 g 393 1562 N -82 0 0 14 82 0 h
+1 g 393 1576 N -82 0 0 11 82 0 h
+1 g 393 1587 N -82 0 0 11 82 0 h
+1 g 393 1598 N -82 0 0 9 82 0 h
+1 g 475 408 N -82 0 0 60 82 0 h
+.5631 g 475 468 N -82 0 0 36 82 0 h
+.5223 g 475 504 N -82 0 0 24 82 0 h
+.5239 g 475 528 N -82 0 0 20 82 0 h
+.503 g 475 548 N -82 0 0 16 82 0 h
+.4983 g 475 564 N -82 0 0 13 82 0 h
+.4938 g 475 577 N -82 0 0 12 82 0 h
+.4824 g 475 589 N -82 0 0 10 82 0 h
+.481 g 475 599 N -82 0 0 9 82 0 h
+.4749 g 475 608 N -82 0 0 60 82 0 h
+.4641 g 475 668 N -82 0 0 35 82 0 h
+.4605 g 475 703 N -82 0 0 25 82 0 h
+.4509 g 475 728 N -82 0 0 20 82 0 h
+.4526 g 475 748 N -82 0 0 15 82 0 h
+.4471 g 475 763 N -82 0 0 14 82 0 h
+.4581 g 475 777 N -82 0 0 11 82 0 h
+.4471 g 475 788 N -82 0 0 11 82 0 h
+.4521 g 475 799 N -82 0 0 9 82 0 h
+.4537 g 475 808 N -82 0 0 60 82 0 h
+.4724 g 475 868 N -82 0 0 35 82 0 h
+.4907 g 475 903 N -82 0 0 25 82 0 h
+.5037 g 475 928 N -82 0 0 19 82 0 h
+.5112 g 475 947 N -82 0 0 16 82 0 h
+.5305 g 475 963 N -82 0 0 14 82 0 h
+.5505 g 475 977 N -82 0 0 11 82 0 h
+.5616 g 475 988 N -82 0 0 10 82 0 h
+.5477 g 475 998 N -82 0 0 9 82 0 h
+.6102 g 475 1007 N -82 0 0 61 82 0 h
+.7148 g 475 1068 N -82 0 0 35 82 0 h
+.8389 g 475 1103 N -82 0 0 25 82 0 h
+1 g 475 1128 N -82 0 0 19 82 0 h
+1 g 475 1147 N -82 0 0 16 82 0 h
+1 g 475 1163 N -82 0 0 13 82 0 h
+1 g 475 1176 N -82 0 0 12 82 0 h
+1 g 475 1188 N -82 0 0 10 82 0 h
+1 g 475 1198 N -82 0 0 9 82 0 h
+1 g 475 1207 N -82 0 0 60 82 0 h
+1 g 475 1267 N -82 0 0 36 82 0 h
+1 g 475 1303 N -82 0 0 25 82 0 h
+1 g 475 1328 N -82 0 0 19 82 0 h
+1 g 475 1347 N -82 0 0 16 82 0 h
+1 g 475 1363 N -82 0 0 13 82 0 h
+1 g 475 1376 N -82 0 0 12 82 0 h
+1 g 475 1388 N -82 0 0 10 82 0 h
+1 g 475 1398 N -82 0 0 9 82 0 h
+1 g 475 1407 N -82 0 0 60 82 0 h
+1 g 475 1467 N -82 0 0 35 82 0 h
+1 g 475 1502 N -82 0 0 25 82 0 h
+1 g 475 1527 N -82 0 0 20 82 0 h
+1 g 475 1547 N -82 0 0 15 82 0 h
+1 g 475 1562 N -82 0 0 14 82 0 h
+1 g 475 1576 N -82 0 0 11 82 0 h
+1 g 475 1587 N -82 0 0 11 82 0 h
+1 g 475 1598 N -82 0 0 9 82 0 h
+1 g 557 408 N -82 0 0 60 82 0 h
+.502 g 557 468 N -82 0 0 36 82 0 h
+.469 g 557 504 N -82 0 0 24 82 0 h
+.4579 g 557 528 N -82 0 0 20 82 0 h
+.4478 g 557 548 N -82 0 0 16 82 0 h
+.4398 g 557 564 N -82 0 0 13 82 0 h
+.4449 g 557 577 N -82 0 0 12 82 0 h
+.4402 g 557 589 N -82 0 0 10 82 0 h
+.4399 g 557 599 N -82 0 0 9 82 0 h
+.4327 g 557 608 N -82 0 0 60 82 0 h
+.4286 g 557 668 N -82 0 0 35 82 0 h
+.4302 g 557 703 N -82 0 0 25 82 0 h
+.4303 g 557 728 N -82 0 0 20 82 0 h
+.443 g 557 748 N -82 0 0 15 82 0 h
+.4401 g 557 763 N -82 0 0 14 82 0 h
+.4423 g 557 777 N -82 0 0 11 82 0 h
+.4442 g 557 788 N -82 0 0 11 82 0 h
+.4587 g 557 799 N -82 0 0 9 82 0 h
+.477 g 557 808 N -82 0 0 60 82 0 h
+.5149 g 557 868 N -82 0 0 35 82 0 h
+.5453 g 557 903 N -82 0 0 25 82 0 h
+.5759 g 557 928 N -82 0 0 19 82 0 h
+.6176 g 557 947 N -82 0 0 16 82 0 h
+.6104 g 557 963 N -82 0 0 14 82 0 h
+.6649 g 557 977 N -82 0 0 11 82 0 h
+.7081 g 557 988 N -82 0 0 10 82 0 h
+.7681 g 557 998 N -82 0 0 9 82 0 h
+.758 g 557 1007 N -82 0 0 61 82 0 h
+.8577 g 557 1068 N -82 0 0 35 82 0 h
+1 g 557 1103 N -82 0 0 25 82 0 h
+1 g 557 1128 N -82 0 0 19 82 0 h
+1 g 557 1147 N -82 0 0 16 82 0 h
+1 g 557 1163 N -82 0 0 13 82 0 h
+1 g 557 1176 N -82 0 0 12 82 0 h
+1 g 557 1188 N -82 0 0 10 82 0 h
+1 g 557 1198 N -82 0 0 9 82 0 h
+1 g 557 1207 N -82 0 0 60 82 0 h
+1 g 557 1267 N -82 0 0 36 82 0 h
+1 g 557 1303 N -82 0 0 25 82 0 h
+1 g 557 1328 N -82 0 0 19 82 0 h
+1 g 557 1347 N -82 0 0 16 82 0 h
+1 g 557 1363 N -82 0 0 13 82 0 h
+1 g 557 1376 N -82 0 0 12 82 0 h
+1 g 557 1388 N -82 0 0 10 82 0 h
+1 g 557 1398 N -82 0 0 9 82 0 h
+1 g 557 1407 N -82 0 0 60 82 0 h
+1 g 557 1467 N -82 0 0 35 82 0 h
+1 g 557 1502 N -82 0 0 25 82 0 h
+1 g 557 1527 N -82 0 0 20 82 0 h
+1 g 557 1547 N -82 0 0 15 82 0 h
+1 g 557 1562 N -82 0 0 14 82 0 h
+1 g 557 1576 N -82 0 0 11 82 0 h
+1 g 557 1587 N -82 0 0 11 82 0 h
+1 g 557 1598 N -82 0 0 9 82 0 h
+1 g 639 408 N -82 0 0 60 82 0 h
+.4851 g 639 468 N -82 0 0 36 82 0 h
+.4587 g 639 504 N -82 0 0 24 82 0 h
+.4465 g 639 528 N -82 0 0 20 82 0 h
+.4391 g 639 548 N -82 0 0 16 82 0 h
+.437 g 639 564 N -82 0 0 13 82 0 h
+.4445 g 639 577 N -82 0 0 12 82 0 h
+.4381 g 639 589 N -82 0 0 10 82 0 h
+.4342 g 639 599 N -82 0 0 9 82 0 h
+.4402 g 639 608 N -82 0 0 60 82 0 h
+.4505 g 639 668 N -82 0 0 35 82 0 h
+.4653 g 639 703 N -82 0 0 25 82 0 h
+.4745 g 639 728 N -82 0 0 20 82 0 h
+.4859 g 639 748 N -82 0 0 15 82 0 h
+.4907 g 639 763 N -82 0 0 14 82 0 h
+.4975 g 639 777 N -82 0 0 11 82 0 h
+.5218 g 639 788 N -82 0 0 11 82 0 h
+.526 g 639 799 N -82 0 0 9 82 0 h
+.5678 g 639 808 N -82 0 0 60 82 0 h
+.6088 g 639 868 N -82 0 0 35 82 0 h
+.6722 g 639 903 N -82 0 0 25 82 0 h
+.746 g 639 928 N -82 0 0 19 82 0 h
+.8036 g 639 947 N -82 0 0 16 82 0 h
+1 g 639 963 N -82 0 0 14 82 0 h
+.7434 g 639 977 N -82 0 0 11 82 0 h
+1 g 639 988 N -82 0 0 10 82 0 h
+1 g 639 998 N -82 0 0 9 82 0 h
+.9015 g 639 1007 N -82 0 0 61 82 0 h
+1 g 639 1068 N -82 0 0 35 82 0 h
+1 g 639 1103 N -82 0 0 25 82 0 h
+1 g 639 1128 N -82 0 0 19 82 0 h
+1 g 639 1147 N -82 0 0 16 82 0 h
+1 g 639 1163 N -82 0 0 13 82 0 h
+1 g 639 1176 N -82 0 0 12 82 0 h
+1 g 639 1188 N -82 0 0 10 82 0 h
+1 g 639 1198 N -82 0 0 9 82 0 h
+1 g 639 1207 N -82 0 0 60 82 0 h
+1 g 639 1267 N -82 0 0 36 82 0 h
+1 g 639 1303 N -82 0 0 25 82 0 h
+1 g 639 1328 N -82 0 0 19 82 0 h
+1 g 639 1347 N -82 0 0 16 82 0 h
+1 g 639 1363 N -82 0 0 13 82 0 h
+1 g 639 1376 N -82 0 0 12 82 0 h
+1 g 639 1388 N -82 0 0 10 82 0 h
+1 g 639 1398 N -82 0 0 9 82 0 h
+1 g 639 1407 N -82 0 0 60 82 0 h
+1 g 639 1467 N -82 0 0 35 82 0 h
+1 g 639 1502 N -82 0 0 25 82 0 h
+1 g 639 1527 N -82 0 0 20 82 0 h
+1 g 639 1547 N -82 0 0 15 82 0 h
+1 g 639 1562 N -82 0 0 14 82 0 h
+1 g 639 1576 N -82 0 0 11 82 0 h
+1 g 639 1587 N -82 0 0 11 82 0 h
+1 g 639 1598 N -82 0 0 9 82 0 h
+1 g 721 408 N -81 0 0 60 81 0 h
+.4955 g 721 468 N -81 0 0 36 81 0 h
+.4804 g 721 504 N -81 0 0 24 81 0 h
+.4692 g 721 528 N -81 0 0 20 81 0 h
+.4693 g 721 548 N -81 0 0 16 81 0 h
+.464 g 721 564 N -81 0 0 13 81 0 h
+.4669 g 721 577 N -81 0 0 12 81 0 h
+.4637 g 721 589 N -81 0 0 10 81 0 h
+.4756 g 721 599 N -81 0 0 9 81 0 h
+.4846 g 721 608 N -81 0 0 60 81 0 h
+.5113 g 721 668 N -81 0 0 35 81 0 h
+.5215 g 721 703 N -81 0 0 25 81 0 h
+.5524 g 721 728 N -81 0 0 20 81 0 h
+.555 g 721 748 N -81 0 0 15 81 0 h
+.5723 g 721 763 N -81 0 0 14 81 0 h
+.5961 g 721 777 N -81 0 0 11 81 0 h
+.5887 g 721 788 N -81 0 0 11 81 0 h
+.6069 g 721 799 N -81 0 0 9 81 0 h
+.6472 g 721 808 N -81 0 0 60 81 0 h
+.774 g 721 868 N -81 0 0 35 81 0 h
+.7886 g 721 903 N -81 0 0 25 81 0 h
+1 g 721 928 N -81 0 0 19 81 0 h
+1 g 721 947 N -81 0 0 16 81 0 h
+1 g 721 963 N -81 0 0 14 81 0 h
+1 g 721 977 N -81 0 0 11 81 0 h
+1 g 721 988 N -81 0 0 10 81 0 h
+1 g 721 998 N -81 0 0 9 81 0 h
+1 g 721 1007 N -81 0 0 61 81 0 h
+1 g 721 1068 N -81 0 0 35 81 0 h
+1 g 721 1103 N -81 0 0 25 81 0 h
+1 g 721 1128 N -81 0 0 19 81 0 h
+1 g 721 1147 N -81 0 0 16 81 0 h
+1 g 721 1163 N -81 0 0 13 81 0 h
+1 g 721 1176 N -81 0 0 12 81 0 h
+1 g 721 1188 N -81 0 0 10 81 0 h
+1 g 721 1198 N -81 0 0 9 81 0 h
+1 g 721 1207 N -81 0 0 60 81 0 h
+1 g 721 1267 N -81 0 0 36 81 0 h
+1 g 721 1303 N -81 0 0 25 81 0 h
+1 g 721 1328 N -81 0 0 19 81 0 h
+1 g 721 1347 N -81 0 0 16 81 0 h
+1 g 721 1363 N -81 0 0 13 81 0 h
+1 g 721 1376 N -81 0 0 12 81 0 h
+1 g 721 1388 N -81 0 0 10 81 0 h
+1 g 721 1398 N -81 0 0 9 81 0 h
+1 g 721 1407 N -81 0 0 60 81 0 h
+1 g 721 1467 N -81 0 0 35 81 0 h
+1 g 721 1502 N -81 0 0 25 81 0 h
+1 g 721 1527 N -81 0 0 20 81 0 h
+1 g 721 1547 N -81 0 0 15 81 0 h
+1 g 721 1562 N -81 0 0 14 81 0 h
+1 g 721 1576 N -81 0 0 11 81 0 h
+1 g 721 1587 N -81 0 0 11 81 0 h
+1 g 721 1598 N -81 0 0 9 81 0 h
+1 g 802 408 N -82 0 0 60 82 0 h
+.5335 g 802 468 N -82 0 0 36 82 0 h
+.5184 g 802 504 N -82 0 0 24 82 0 h
+.5041 g 802 528 N -82 0 0 20 82 0 h
+.5116 g 802 548 N -82 0 0 16 82 0 h
+.5171 g 802 564 N -82 0 0 13 82 0 h
+.5243 g 802 577 N -82 0 0 12 82 0 h
+.5429 g 802 589 N -82 0 0 10 82 0 h
+.5245 g 802 599 N -82 0 0 9 82 0 h
+.546 g 802 608 N -82 0 0 60 82 0 h
+.579 g 802 668 N -82 0 0 35 82 0 h
+.6202 g 802 703 N -82 0 0 25 82 0 h
+.6441 g 802 728 N -82 0 0 20 82 0 h
+.6958 g 802 748 N -82 0 0 15 82 0 h
+.6514 g 802 763 N -82 0 0 14 82 0 h
+.6993 g 802 777 N -82 0 0 11 82 0 h
+.7797 g 802 788 N -82 0 0 11 82 0 h
+.7261 g 802 799 N -82 0 0 9 82 0 h
+.7782 g 802 808 N -82 0 0 60 82 0 h
+.8173 g 802 868 N -82 0 0 35 82 0 h
+1 g 802 903 N -82 0 0 25 82 0 h
+1 g 802 928 N -82 0 0 19 82 0 h
+1 g 802 947 N -82 0 0 16 82 0 h
+1 g 802 963 N -82 0 0 14 82 0 h
+1 g 802 977 N -82 0 0 11 82 0 h
+1 g 802 988 N -82 0 0 10 82 0 h
+1 g 802 998 N -82 0 0 9 82 0 h
+1 g 802 1007 N -82 0 0 61 82 0 h
+1 g 802 1068 N -82 0 0 35 82 0 h
+1 g 802 1103 N -82 0 0 25 82 0 h
+1 g 802 1128 N -82 0 0 19 82 0 h
+1 g 802 1147 N -82 0 0 16 82 0 h
+1 g 802 1163 N -82 0 0 13 82 0 h
+1 g 802 1176 N -82 0 0 12 82 0 h
+1 g 802 1188 N -82 0 0 10 82 0 h
+1 g 802 1198 N -82 0 0 9 82 0 h
+1 g 802 1207 N -82 0 0 60 82 0 h
+1 g 802 1267 N -82 0 0 36 82 0 h
+1 g 802 1303 N -82 0 0 25 82 0 h
+1 g 802 1328 N -82 0 0 19 82 0 h
+1 g 802 1347 N -82 0 0 16 82 0 h
+1 g 802 1363 N -82 0 0 13 82 0 h
+1 g 802 1376 N -82 0 0 12 82 0 h
+1 g 802 1388 N -82 0 0 10 82 0 h
+1 g 802 1398 N -82 0 0 9 82 0 h
+1 g 802 1407 N -82 0 0 60 82 0 h
+1 g 802 1467 N -82 0 0 35 82 0 h
+1 g 802 1502 N -82 0 0 25 82 0 h
+1 g 802 1527 N -82 0 0 20 82 0 h
+1 g 802 1547 N -82 0 0 15 82 0 h
+1 g 802 1562 N -82 0 0 14 82 0 h
+1 g 802 1576 N -82 0 0 11 82 0 h
+1 g 802 1587 N -82 0 0 11 82 0 h
+1 g 802 1598 N -82 0 0 9 82 0 h
+1 g 884 408 N -82 0 0 60 82 0 h
+.5705 g 884 468 N -82 0 0 36 82 0 h
+.5718 g 884 504 N -82 0 0 24 82 0 h
+.5564 g 884 528 N -82 0 0 20 82 0 h
+.5777 g 884 548 N -82 0 0 16 82 0 h
+.5986 g 884 564 N -82 0 0 13 82 0 h
+.589 g 884 577 N -82 0 0 12 82 0 h
+.5978 g 884 589 N -82 0 0 10 82 0 h
+.5905 g 884 599 N -82 0 0 9 82 0 h
+.6246 g 884 608 N -82 0 0 60 82 0 h
+.6825 g 884 668 N -82 0 0 35 82 0 h
+.748 g 884 703 N -82 0 0 25 82 0 h
+.7698 g 884 728 N -82 0 0 20 82 0 h
+1 g 884 748 N -82 0 0 15 82 0 h
+.7896 g 884 763 N -82 0 0 14 82 0 h
+.7887 g 884 777 N -82 0 0 11 82 0 h
+1 g 884 788 N -82 0 0 11 82 0 h
+.7685 g 884 799 N -82 0 0 9 82 0 h
+1 g 884 808 N -82 0 0 60 82 0 h
+1 g 884 868 N -82 0 0 35 82 0 h
+1 g 884 903 N -82 0 0 25 82 0 h
+1 g 884 928 N -82 0 0 19 82 0 h
+1 g 884 947 N -82 0 0 16 82 0 h
+1 g 884 963 N -82 0 0 14 82 0 h
+1 g 884 977 N -82 0 0 11 82 0 h
+1 g 884 988 N -82 0 0 10 82 0 h
+1 g 884 998 N -82 0 0 9 82 0 h
+1 g 884 1007 N -82 0 0 61 82 0 h
+1 g 884 1068 N -82 0 0 35 82 0 h
+1 g 884 1103 N -82 0 0 25 82 0 h
+1 g 884 1128 N -82 0 0 19 82 0 h
+1 g 884 1147 N -82 0 0 16 82 0 h
+1 g 884 1163 N -82 0 0 13 82 0 h
+1 g 884 1176 N -82 0 0 12 82 0 h
+1 g 884 1188 N -82 0 0 10 82 0 h
+1 g 884 1198 N -82 0 0 9 82 0 h
+1 g 884 1207 N -82 0 0 60 82 0 h
+1 g 884 1267 N -82 0 0 36 82 0 h
+1 g 884 1303 N -82 0 0 25 82 0 h
+1 g 884 1328 N -82 0 0 19 82 0 h
+1 g 884 1347 N -82 0 0 16 82 0 h
+1 g 884 1363 N -82 0 0 13 82 0 h
+1 g 884 1376 N -82 0 0 12 82 0 h
+1 g 884 1388 N -82 0 0 10 82 0 h
+1 g 884 1398 N -82 0 0 9 82 0 h
+1 g 884 1407 N -82 0 0 60 82 0 h
+1 g 884 1467 N -82 0 0 35 82 0 h
+1 g 884 1502 N -82 0 0 25 82 0 h
+1 g 884 1527 N -82 0 0 20 82 0 h
+1 g 884 1547 N -82 0 0 15 82 0 h
+1 g 884 1562 N -82 0 0 14 82 0 h
+1 g 884 1576 N -82 0 0 11 82 0 h
+1 g 884 1587 N -82 0 0 11 82 0 h
+1 g 884 1598 N -82 0 0 9 82 0 h
+1 g 966 408 N -82 0 0 60 82 0 h
+.6331 g 966 468 N -82 0 0 36 82 0 h
+.6283 g 966 504 N -82 0 0 24 82 0 h
+.6346 g 966 528 N -82 0 0 20 82 0 h
+.6505 g 966 548 N -82 0 0 16 82 0 h
+.6495 g 966 564 N -82 0 0 13 82 0 h
+.6296 g 966 577 N -82 0 0 12 82 0 h
+.6693 g 966 589 N -82 0 0 10 82 0 h
+.6871 g 966 599 N -82 0 0 9 82 0 h
+.6858 g 966 608 N -82 0 0 60 82 0 h
+.7466 g 966 668 N -82 0 0 35 82 0 h
+1 g 966 703 N -82 0 0 25 82 0 h
+.7731 g 966 728 N -82 0 0 20 82 0 h
+1 g 966 748 N -82 0 0 15 82 0 h
+1 g 966 763 N -82 0 0 14 82 0 h
+1 g 966 777 N -82 0 0 11 82 0 h
+1 g 966 788 N -82 0 0 11 82 0 h
+1 g 966 799 N -82 0 0 9 82 0 h
+1 g 966 808 N -82 0 0 60 82 0 h
+1 g 966 868 N -82 0 0 35 82 0 h
+1 g 966 903 N -82 0 0 25 82 0 h
+1 g 966 928 N -82 0 0 19 82 0 h
+1 g 966 947 N -82 0 0 16 82 0 h
+1 g 966 963 N -82 0 0 14 82 0 h
+1 g 966 977 N -82 0 0 11 82 0 h
+1 g 966 988 N -82 0 0 10 82 0 h
+1 g 966 998 N -82 0 0 9 82 0 h
+1 g 966 1007 N -82 0 0 61 82 0 h
+1 g 966 1068 N -82 0 0 35 82 0 h
+1 g 966 1103 N -82 0 0 25 82 0 h
+1 g 966 1128 N -82 0 0 19 82 0 h
+1 g 966 1147 N -82 0 0 16 82 0 h
+1 g 966 1163 N -82 0 0 13 82 0 h
+1 g 966 1176 N -82 0 0 12 82 0 h
+1 g 966 1188 N -82 0 0 10 82 0 h
+1 g 966 1198 N -82 0 0 9 82 0 h
+1 g 966 1207 N -82 0 0 60 82 0 h
+1 g 966 1267 N -82 0 0 36 82 0 h
+1 g 966 1303 N -82 0 0 25 82 0 h
+1 g 966 1328 N -82 0 0 19 82 0 h
+1 g 966 1347 N -82 0 0 16 82 0 h
+1 g 966 1363 N -82 0 0 13 82 0 h
+1 g 966 1376 N -82 0 0 12 82 0 h
+1 g 966 1388 N -82 0 0 10 82 0 h
+1 g 966 1398 N -82 0 0 9 82 0 h
+1 g 966 1407 N -82 0 0 60 82 0 h
+1 g 966 1467 N -82 0 0 35 82 0 h
+1 g 966 1502 N -82 0 0 25 82 0 h
+1 g 966 1527 N -82 0 0 20 82 0 h
+1 g 966 1547 N -82 0 0 15 82 0 h
+1 g 966 1562 N -82 0 0 14 82 0 h
+1 g 966 1576 N -82 0 0 11 82 0 h
+1 g 966 1587 N -82 0 0 11 82 0 h
+1 g 966 1598 N -82 0 0 9 82 0 h
+1 g 1048 408 N -82 0 0 60 82 0 h
+.6944 g 1048 468 N -82 0 0 36 82 0 h
+.6985 g 1048 504 N -82 0 0 24 82 0 h
+.7236 g 1048 528 N -82 0 0 20 82 0 h
+.7666 g 1048 548 N -82 0 0 16 82 0 h
+.7983 g 1048 564 N -82 0 0 13 82 0 h
+.7206 g 1048 577 N -82 0 0 12 82 0 h
+1 g 1048 589 N -82 0 0 10 82 0 h
+1 g 1048 599 N -82 0 0 9 82 0 h
+.782 g 1048 608 N -82 0 0 60 82 0 h
+.8665 g 1048 668 N -82 0 0 35 82 0 h
+.83 g 1048 703 N -82 0 0 25 82 0 h
+1 g 1048 728 N -82 0 0 20 82 0 h
+1 g 1048 748 N -82 0 0 15 82 0 h
+1 g 1048 763 N -82 0 0 14 82 0 h
+1 g 1048 777 N -82 0 0 11 82 0 h
+1 g 1048 788 N -82 0 0 11 82 0 h
+1 g 1048 799 N -82 0 0 9 82 0 h
+1 g 1048 808 N -82 0 0 60 82 0 h
+1 g 1048 868 N -82 0 0 35 82 0 h
+1 g 1048 903 N -82 0 0 25 82 0 h
+1 g 1048 928 N -82 0 0 19 82 0 h
+1 g 1048 947 N -82 0 0 16 82 0 h
+1 g 1048 963 N -82 0 0 14 82 0 h
+1 g 1048 977 N -82 0 0 11 82 0 h
+1 g 1048 988 N -82 0 0 10 82 0 h
+1 g 1048 998 N -82 0 0 9 82 0 h
+1 g 1048 1007 N -82 0 0 61 82 0 h
+1 g 1048 1068 N -82 0 0 35 82 0 h
+1 g 1048 1103 N -82 0 0 25 82 0 h
+1 g 1048 1128 N -82 0 0 19 82 0 h
+1 g 1048 1147 N -82 0 0 16 82 0 h
+1 g 1048 1163 N -82 0 0 13 82 0 h
+1 g 1048 1176 N -82 0 0 12 82 0 h
+1 g 1048 1188 N -82 0 0 10 82 0 h
+1 g 1048 1198 N -82 0 0 9 82 0 h
+1 g 1048 1207 N -82 0 0 60 82 0 h
+1 g 1048 1267 N -82 0 0 36 82 0 h
+1 g 1048 1303 N -82 0 0 25 82 0 h
+1 g 1048 1328 N -82 0 0 19 82 0 h
+1 g 1048 1347 N -82 0 0 16 82 0 h
+1 g 1048 1363 N -82 0 0 13 82 0 h
+1 g 1048 1376 N -82 0 0 12 82 0 h
+1 g 1048 1388 N -82 0 0 10 82 0 h
+1 g 1048 1398 N -82 0 0 9 82 0 h
+1 g 1048 1407 N -82 0 0 60 82 0 h
+1 g 1048 1467 N -82 0 0 35 82 0 h
+1 g 1048 1502 N -82 0 0 25 82 0 h
+1 g 1048 1527 N -82 0 0 20 82 0 h
+1 g 1048 1547 N -82 0 0 15 82 0 h
+1 g 1048 1562 N -82 0 0 14 82 0 h
+1 g 1048 1576 N -82 0 0 11 82 0 h
+1 g 1048 1587 N -82 0 0 11 82 0 h
+1 g 1048 1598 N -82 0 0 9 82 0 h
+1 g 1130 408 N -82 0 0 60 82 0 h
+.7553 g 1130 468 N -82 0 0 36 82 0 h
+.7983 g 1130 504 N -82 0 0 24 82 0 h
+.8235 g 1130 528 N -82 0 0 20 82 0 h
+.7666 g 1130 548 N -82 0 0 16 82 0 h
+1 g 1130 564 N -82 0 0 13 82 0 h
+1 g 1130 577 N -82 0 0 12 82 0 h
+.7375 g 1130 589 N -82 0 0 10 82 0 h
+1 g 1130 599 N -82 0 0 9 82 0 h
+.873 g 1130 608 N -82 0 0 60 82 0 h
+1 g 1130 668 N -82 0 0 35 82 0 h
+.8335 g 1130 703 N -82 0 0 25 82 0 h
+1 g 1130 728 N -82 0 0 20 82 0 h
+1 g 1130 748 N -82 0 0 15 82 0 h
+1 g 1130 763 N -82 0 0 14 82 0 h
+1 g 1130 777 N -82 0 0 11 82 0 h
+1 g 1130 788 N -82 0 0 11 82 0 h
+1 g 1130 799 N -82 0 0 9 82 0 h
+1 g 1130 808 N -82 0 0 60 82 0 h
+1 g 1130 868 N -82 0 0 35 82 0 h
+1 g 1130 903 N -82 0 0 25 82 0 h
+1 g 1130 928 N -82 0 0 19 82 0 h
+1 g 1130 947 N -82 0 0 16 82 0 h
+1 g 1130 963 N -82 0 0 14 82 0 h
+1 g 1130 977 N -82 0 0 11 82 0 h
+1 g 1130 988 N -82 0 0 10 82 0 h
+1 g 1130 998 N -82 0 0 9 82 0 h
+1 g 1130 1007 N -82 0 0 61 82 0 h
+1 g 1130 1068 N -82 0 0 35 82 0 h
+1 g 1130 1103 N -82 0 0 25 82 0 h
+1 g 1130 1128 N -82 0 0 19 82 0 h
+1 g 1130 1147 N -82 0 0 16 82 0 h
+1 g 1130 1163 N -82 0 0 13 82 0 h
+1 g 1130 1176 N -82 0 0 12 82 0 h
+1 g 1130 1188 N -82 0 0 10 82 0 h
+1 g 1130 1198 N -82 0 0 9 82 0 h
+1 g 1130 1207 N -82 0 0 60 82 0 h
+1 g 1130 1267 N -82 0 0 36 82 0 h
+1 g 1130 1303 N -82 0 0 25 82 0 h
+1 g 1130 1328 N -82 0 0 19 82 0 h
+1 g 1130 1347 N -82 0 0 16 82 0 h
+1 g 1130 1363 N -82 0 0 13 82 0 h
+1 g 1130 1376 N -82 0 0 12 82 0 h
+1 g 1130 1388 N -82 0 0 10 82 0 h
+1 g 1130 1398 N -82 0 0 9 82 0 h
+1 g 1130 1407 N -82 0 0 60 82 0 h
+1 g 1130 1467 N -82 0 0 35 82 0 h
+1 g 1130 1502 N -82 0 0 25 82 0 h
+1 g 1130 1527 N -82 0 0 20 82 0 h
+1 g 1130 1547 N -82 0 0 15 82 0 h
+1 g 1130 1562 N -82 0 0 14 82 0 h
+1 g 1130 1576 N -82 0 0 11 82 0 h
+1 g 1130 1587 N -82 0 0 11 82 0 h
+1 g 1130 1598 N -82 0 0 9 82 0 h
+1 g 1212 408 N -82 0 0 60 82 0 h
+.7805 g 1212 468 N -82 0 0 36 82 0 h
+1 g 1212 504 N -82 0 0 24 82 0 h
+1 g 1212 528 N -82 0 0 20 82 0 h
+1 g 1212 548 N -82 0 0 16 82 0 h
+1 g 1212 564 N -82 0 0 13 82 0 h
+1 g 1212 577 N -82 0 0 12 82 0 h
+1 g 1212 589 N -82 0 0 10 82 0 h
+1 g 1212 599 N -82 0 0 9 82 0 h
+1 g 1212 608 N -82 0 0 60 82 0 h
+1 g 1212 668 N -82 0 0 35 82 0 h
+.8373 g 1212 703 N -82 0 0 25 82 0 h
+1 g 1212 728 N -82 0 0 20 82 0 h
+1 g 1212 748 N -82 0 0 15 82 0 h
+1 g 1212 763 N -82 0 0 14 82 0 h
+1 g 1212 777 N -82 0 0 11 82 0 h
+1 g 1212 788 N -82 0 0 11 82 0 h
+1 g 1212 799 N -82 0 0 9 82 0 h
+1 g 1212 808 N -82 0 0 60 82 0 h
+1 g 1212 868 N -82 0 0 35 82 0 h
+1 g 1212 903 N -82 0 0 25 82 0 h
+1 g 1212 928 N -82 0 0 19 82 0 h
+1 g 1212 947 N -82 0 0 16 82 0 h
+1 g 1212 963 N -82 0 0 14 82 0 h
+1 g 1212 977 N -82 0 0 11 82 0 h
+1 g 1212 988 N -82 0 0 10 82 0 h
+1 g 1212 998 N -82 0 0 9 82 0 h
+1 g 1212 1007 N -82 0 0 61 82 0 h
+1 g 1212 1068 N -82 0 0 35 82 0 h
+1 g 1212 1103 N -82 0 0 25 82 0 h
+1 g 1212 1128 N -82 0 0 19 82 0 h
+1 g 1212 1147 N -82 0 0 16 82 0 h
+1 g 1212 1163 N -82 0 0 13 82 0 h
+1 g 1212 1176 N -82 0 0 12 82 0 h
+1 g 1212 1188 N -82 0 0 10 82 0 h
+1 g 1212 1198 N -82 0 0 9 82 0 h
+1 g 1212 1207 N -82 0 0 60 82 0 h
+1 g 1212 1267 N -82 0 0 36 82 0 h
+1 g 1212 1303 N -82 0 0 25 82 0 h
+1 g 1212 1328 N -82 0 0 19 82 0 h
+1 g 1212 1347 N -82 0 0 16 82 0 h
+1 g 1212 1363 N -82 0 0 13 82 0 h
+1 g 1212 1376 N -82 0 0 12 82 0 h
+1 g 1212 1388 N -82 0 0 10 82 0 h
+1 g 1212 1398 N -82 0 0 9 82 0 h
+1 g 1212 1407 N -82 0 0 60 82 0 h
+1 g 1212 1467 N -82 0 0 35 82 0 h
+1 g 1212 1502 N -82 0 0 25 82 0 h
+1 g 1212 1527 N -82 0 0 20 82 0 h
+1 g 1212 1547 N -82 0 0 15 82 0 h
+1 g 1212 1562 N -82 0 0 14 82 0 h
+1 g 1212 1576 N -82 0 0 11 82 0 h
+1 g 1212 1587 N -82 0 0 11 82 0 h
+1 g 1212 1598 N -82 0 0 9 82 0 h
+%pm3d_map_end
+1.000 UL
+LT0
+%pm3d_map_begin
+%pm3d_map_end
+3.000 UL
+LT6
+311 1036 M
+393 868 L
+475 756 L
+82 -80 V
+82 -60 V
+82 -39 V
+81 -29 V
+82 -20 V
+82 0 V
+82 -24 V
+82 0 V
+82 -36 V
+%pm3d_map_begin
+%pm3d_map_end
+1.000 UL
+LTb
+311 1078 M
+393 944 L
+475 836 L
+82 -83 V
+82 -67 V
+82 -40 V
+81 -35 V
+82 -34 V
+82 -5 V
+82 -12 V
+82 13 V
+82 16 V
+1.000 UL
+LTb
+2358 409 M
+0 1198 V
+1.000 UL
+LTb
+312 1607 M
+2046 0 V
+1.000 UL
+LTa
+312 409 M
+0 1198 V
+1.000 UL
+LTb
+312 409 M
+0 82 V
+1.000 UL
+LTb
+312 305 M
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+312 1607 M
+0 -82 V
+1.000 UL
+LTa
+722 409 M
+0 1198 V
+1.000 UL
+LTb
+722 409 M
+0 82 V
+1.000 UL
+LTb
+722 305 M
+( 5) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+722 1607 M
+0 -82 V
+1.000 UL
+LTa
+1131 409 M
+0 1198 V
+1.000 UL
+LTb
+1131 409 M
+0 82 V
+1.000 UL
+LTb
+1131 305 M
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+1131 1607 M
+0 -82 V
+1.000 UL
+LTa
+1539 409 M
+0 1198 V
+1.000 UL
+LTb
+1539 409 M
+0 82 V
+1.000 UL
+LTb
+1539 305 M
+( 15) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+1539 1607 M
+0 -82 V
+1.000 UL
+LTa
+1948 409 M
+0 1198 V
+1.000 UL
+LTb
+1948 409 M
+0 82 V
+1.000 UL
+LTb
+1948 305 M
+( 20) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+1948 1607 M
+0 -82 V
+1.000 UL
+LTa
+2358 409 M
+0 1198 V
+1.000 UL
+LTb
+2358 409 M
+0 82 V
+1.000 UL
+LTb
+2358 305 M
+( 25) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 1607 M
+0 -82 V
+1.000 UL
+LTa
+312 1607 M
+2046 0 V
+1.000 UL
+LTb
+312 1607 M
+82 0 V
+-144 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 1607 M
+-82 0 V
+1.000 UL
+LTa
+312 1407 M
+2046 0 V
+1.000 UL
+LTb
+312 1407 M
+82 0 V
+-144 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 1407 M
+-82 0 V
+1.000 UL
+LTa
+312 1207 M
+2046 0 V
+1.000 UL
+LTb
+312 1207 M
+82 0 V
+-144 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 1207 M
+-82 0 V
+1.000 UL
+LTa
+312 1008 M
+2046 0 V
+1.000 UL
+LTb
+312 1008 M
+82 0 V
+-144 0 R
+(1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 1008 M
+-82 0 V
+1.000 UL
+LTa
+312 809 M
+2046 0 V
+1.000 UL
+LTb
+312 809 M
+82 0 V
+-144 0 R
+(100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 809 M
+-82 0 V
+1.000 UL
+LTa
+312 609 M
+2046 0 V
+1.000 UL
+LTb
+312 609 M
+82 0 V
+-144 0 R
+(10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 609 M
+-82 0 V
+1.000 UL
+LTa
+312 409 M
+2046 0 V
+1.000 UL
+LTb
+312 409 M
+82 0 V
+-144 0 R
+(1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2358 409 M
+-82 0 V
+1.000 UP
+stroke
+grestore % colour palette end
+1.000 UL
+LTb
+gsave %% colour palette begin
+/maxcolors 0 def
+/HSV2RGB {  exch dup 0.0 eq {pop exch pop dup dup} % achromatic gray
+  { /HSVs exch def /HSVv exch def 6.0 mul dup floor dup 3 1 roll sub
+     /HSVf exch def /HSVi exch cvi def /HSVp HSVv 1.0 HSVs sub mul def
+	 /HSVq HSVv 1.0 HSVs HSVf mul sub mul def 
+	 /HSVt HSVv 1.0 HSVs 1.0 HSVf sub mul sub mul def
+	 /HSVi HSVi 6 mod def 0 HSVi eq {HSVv HSVt HSVp}
+	 {1 HSVi eq {HSVq HSVv HSVp}{2 HSVi eq {HSVp HSVv HSVt}
+	 {3 HSVi eq {HSVp HSVq HSVv}{4 HSVi eq {HSVt HSVp HSVv}
+	 {HSVv HSVp HSVq} ifelse} ifelse} ifelse} ifelse} ifelse
+  } ifelse} def
+/Constrain {
+  dup 0 lt {0 exch pop}{dup 1 gt {1 exch pop} if} ifelse} def
+/YIQ2RGB {
+  3 copy -1.702 mul exch -1.105 mul add add Constrain 4 1 roll
+  3 copy -0.647 mul exch -0.272 mul add add Constrain 5 1 roll
+  0.621 mul exch -0.956 mul add add Constrain 3 1 roll } def
+/CMY2RGB {  1 exch sub exch 1 exch sub 3 2 roll 1 exch sub 3 1 roll exch } def
+/XYZ2RGB {  3 copy -0.9017 mul exch -0.1187 mul add exch 0.0585 mul exch add
+  Constrain 4 1 roll 3 copy -0.0279 mul exch 1.999 mul add exch
+  -0.9844 mul add Constrain 5 1 roll -0.2891 mul exch -0.5338 mul add
+  exch 1.91 mul exch add Constrain 3 1 roll} def
+/SelectSpace {ColorSpace (HSV) eq {HSV2RGB}{ColorSpace (XYZ) eq {
+  XYZ2RGB}{ColorSpace (CMY) eq {CMY2RGB}{ColorSpace (YIQ) eq {YIQ2RGB}
+  if} ifelse} ifelse} ifelse} def
+/InterpolatedColor false def
+/cF32 {dup 0.42 le {4 mul} {dup 0.92 le {-2 mul 1.84 add} {0.08 div 11.5 sub} ifelse} ifelse} bind def	% 4x;1;-2x+1.84;x/0.08-11.5
+/cF31 {2 mul 0.84 sub} bind def	% 2*x-0.84
+/cF30 {0.32 div 0.78125 sub} bind def	% x/0.32-0.78125
+/maxcolorsLast {maxcolors 1 sub maxcolors div} def
+/pm3dround {maxcolors 0 gt {dup maxcolorsLast ge {pop 1}
+{maxcolors mul floor maxcolors div} ifelse} if} def
+/pm3dGamma 1.0 1.5 div def
+/ColorSpace (RGB) def
+Color true and { % COLOUR vs. GRAY map
+  InterpolatedColor { %% Interpolation vs. RGB-Formula
+    /g {stroke pm3dround /grayv exch def interpolate
+        SelectSpace setrgbcolor} bind def
+  }{
+  /g {stroke pm3dround dup cF32 Constrain exch dup cF31 Constrain exch cF30 Constrain 
+       SelectSpace setrgbcolor} bind def
+  } ifelse
+}{
+  /g {stroke pm3dround pm3dGamma exp setgray} bind def
+} ifelse
+/h {rlineto rlineto rlineto fill} bind def
+1.000 UL
+LTb
+2681 1607 M
+0 -1198 V
+1.000 UL
+LTb
+4727 409 M
+-2046 0 V
+1.000 UL
+LTb
+2681 1607 M
+1.000 UL
+LTb
+2681 409 M
+LTb
+3704 185 M
+(Depth) Cshow
+LTb
+3703 1727 M
+(min-domain) Cshow
+1.000 UP
+%pm3d_map_begin
+1 g 2680 408 N -82 0 0 60 82 0 h
+1 g 2680 468 N -82 0 0 36 82 0 h
+1 g 2680 504 N -82 0 0 24 82 0 h
+1 g 2680 528 N -82 0 0 20 82 0 h
+.6706 g 2680 548 N -82 0 0 16 82 0 h
+1 g 2680 564 N -82 0 0 13 82 0 h
+1 g 2680 577 N -82 0 0 12 82 0 h
+1 g 2680 589 N -82 0 0 10 82 0 h
+1 g 2680 599 N -82 0 0 9 82 0 h
+.6563 g 2680 608 N -82 0 0 60 82 0 h
+.6016 g 2680 668 N -82 0 0 35 82 0 h
+1 g 2680 703 N -82 0 0 25 82 0 h
+.6829 g 2680 728 N -82 0 0 20 82 0 h
+1 g 2680 748 N -82 0 0 15 82 0 h
+.5891 g 2680 763 N -82 0 0 14 82 0 h
+.6497 g 2680 777 N -82 0 0 11 82 0 h
+1 g 2680 788 N -82 0 0 11 82 0 h
+.5868 g 2680 799 N -82 0 0 9 82 0 h
+.6554 g 2680 808 N -82 0 0 60 82 0 h
+.707 g 2680 868 N -82 0 0 35 82 0 h
+.7015 g 2680 903 N -82 0 0 25 82 0 h
+1 g 2680 928 N -82 0 0 19 82 0 h
+1 g 2680 947 N -82 0 0 16 82 0 h
+1 g 2680 963 N -82 0 0 14 82 0 h
+1 g 2680 977 N -82 0 0 11 82 0 h
+1 g 2680 988 N -82 0 0 10 82 0 h
+1 g 2680 998 N -82 0 0 9 82 0 h
+1 g 2680 1007 N -82 0 0 61 82 0 h
+1 g 2680 1068 N -82 0 0 35 82 0 h
+1 g 2680 1103 N -82 0 0 25 82 0 h
+1 g 2680 1128 N -82 0 0 19 82 0 h
+1 g 2680 1147 N -82 0 0 16 82 0 h
+1 g 2680 1163 N -82 0 0 13 82 0 h
+1 g 2680 1176 N -82 0 0 12 82 0 h
+1 g 2680 1188 N -82 0 0 10 82 0 h
+1 g 2680 1198 N -82 0 0 9 82 0 h
+1 g 2680 1207 N -82 0 0 60 82 0 h
+1 g 2680 1267 N -82 0 0 36 82 0 h
+1 g 2680 1303 N -82 0 0 25 82 0 h
+1 g 2680 1328 N -82 0 0 19 82 0 h
+1 g 2680 1347 N -82 0 0 16 82 0 h
+1 g 2680 1363 N -82 0 0 13 82 0 h
+1 g 2680 1376 N -82 0 0 12 82 0 h
+1 g 2680 1388 N -82 0 0 10 82 0 h
+1 g 2680 1398 N -82 0 0 9 82 0 h
+1 g 2680 1407 N -82 0 0 60 82 0 h
+1 g 2680 1467 N -82 0 0 35 82 0 h
+1 g 2680 1502 N -82 0 0 25 82 0 h
+1 g 2680 1527 N -82 0 0 20 82 0 h
+1 g 2680 1547 N -82 0 0 15 82 0 h
+1 g 2680 1562 N -82 0 0 14 82 0 h
+1 g 2680 1576 N -82 0 0 11 82 0 h
+1 g 2680 1587 N -82 0 0 11 82 0 h
+1 g 2680 1598 N -82 0 0 9 82 0 h
+1 g 2762 408 N -82 0 0 60 82 0 h
+.5207 g 2762 468 N -82 0 0 36 82 0 h
+.5911 g 2762 504 N -82 0 0 24 82 0 h
+.4873 g 2762 528 N -82 0 0 20 82 0 h
+.5707 g 2762 548 N -82 0 0 16 82 0 h
+.4704 g 2762 564 N -82 0 0 13 82 0 h
+.5499 g 2762 577 N -82 0 0 12 82 0 h
+.4734 g 2762 589 N -82 0 0 10 82 0 h
+.5051 g 2762 599 N -82 0 0 9 82 0 h
+.4518 g 2762 608 N -82 0 0 60 82 0 h
+.4389 g 2762 668 N -82 0 0 35 82 0 h
+.4489 g 2762 703 N -82 0 0 25 82 0 h
+.4457 g 2762 728 N -82 0 0 20 82 0 h
+.4464 g 2762 748 N -82 0 0 15 82 0 h
+.4528 g 2762 763 N -82 0 0 14 82 0 h
+.4779 g 2762 777 N -82 0 0 11 82 0 h
+.4708 g 2762 788 N -82 0 0 11 82 0 h
+.4668 g 2762 799 N -82 0 0 9 82 0 h
+.509 g 2762 808 N -82 0 0 60 82 0 h
+.5605 g 2762 868 N -82 0 0 35 82 0 h
+.7013 g 2762 903 N -82 0 0 25 82 0 h
+.6843 g 2762 928 N -82 0 0 19 82 0 h
+1 g 2762 947 N -82 0 0 16 82 0 h
+1 g 2762 963 N -82 0 0 14 82 0 h
+1 g 2762 977 N -82 0 0 11 82 0 h
+1 g 2762 988 N -82 0 0 10 82 0 h
+1 g 2762 998 N -82 0 0 9 82 0 h
+1 g 2762 1007 N -82 0 0 61 82 0 h
+1 g 2762 1068 N -82 0 0 35 82 0 h
+1 g 2762 1103 N -82 0 0 25 82 0 h
+1 g 2762 1128 N -82 0 0 19 82 0 h
+1 g 2762 1147 N -82 0 0 16 82 0 h
+1 g 2762 1163 N -82 0 0 13 82 0 h
+1 g 2762 1176 N -82 0 0 12 82 0 h
+1 g 2762 1188 N -82 0 0 10 82 0 h
+1 g 2762 1198 N -82 0 0 9 82 0 h
+1 g 2762 1207 N -82 0 0 60 82 0 h
+1 g 2762 1267 N -82 0 0 36 82 0 h
+1 g 2762 1303 N -82 0 0 25 82 0 h
+1 g 2762 1328 N -82 0 0 19 82 0 h
+1 g 2762 1347 N -82 0 0 16 82 0 h
+1 g 2762 1363 N -82 0 0 13 82 0 h
+1 g 2762 1376 N -82 0 0 12 82 0 h
+1 g 2762 1388 N -82 0 0 10 82 0 h
+1 g 2762 1398 N -82 0 0 9 82 0 h
+1 g 2762 1407 N -82 0 0 60 82 0 h
+1 g 2762 1467 N -82 0 0 35 82 0 h
+1 g 2762 1502 N -82 0 0 25 82 0 h
+1 g 2762 1527 N -82 0 0 20 82 0 h
+1 g 2762 1547 N -82 0 0 15 82 0 h
+1 g 2762 1562 N -82 0 0 14 82 0 h
+1 g 2762 1576 N -82 0 0 11 82 0 h
+1 g 2762 1587 N -82 0 0 11 82 0 h
+1 g 2762 1598 N -82 0 0 9 82 0 h
+1 g 2844 408 N -82 0 0 60 82 0 h
+.4145 g 2844 468 N -82 0 0 36 82 0 h
+.5385 g 2844 504 N -82 0 0 24 82 0 h
+.3993 g 2844 528 N -82 0 0 20 82 0 h
+.4639 g 2844 548 N -82 0 0 16 82 0 h
+.3654 g 2844 564 N -82 0 0 13 82 0 h
+.4367 g 2844 577 N -82 0 0 12 82 0 h
+.3616 g 2844 589 N -82 0 0 10 82 0 h
+.4191 g 2844 599 N -82 0 0 9 82 0 h
+.3723 g 2844 608 N -82 0 0 60 82 0 h
+.3688 g 2844 668 N -82 0 0 35 82 0 h
+.3749 g 2844 703 N -82 0 0 25 82 0 h
+.3824 g 2844 728 N -82 0 0 20 82 0 h
+.4036 g 2844 748 N -82 0 0 15 82 0 h
+.3976 g 2844 763 N -82 0 0 14 82 0 h
+.4141 g 2844 777 N -82 0 0 11 82 0 h
+.4173 g 2844 788 N -82 0 0 11 82 0 h
+.4039 g 2844 799 N -82 0 0 9 82 0 h
+.4793 g 2844 808 N -82 0 0 60 82 0 h
+.5615 g 2844 868 N -82 0 0 35 82 0 h
+.6234 g 2844 903 N -82 0 0 25 82 0 h
+.6756 g 2844 928 N -82 0 0 19 82 0 h
+.6662 g 2844 947 N -82 0 0 16 82 0 h
+1 g 2844 963 N -82 0 0 14 82 0 h
+1 g 2844 977 N -82 0 0 11 82 0 h
+.6388 g 2844 988 N -82 0 0 10 82 0 h
+1 g 2844 998 N -82 0 0 9 82 0 h
+1 g 2844 1007 N -82 0 0 61 82 0 h
+1 g 2844 1068 N -82 0 0 35 82 0 h
+1 g 2844 1103 N -82 0 0 25 82 0 h
+1 g 2844 1128 N -82 0 0 19 82 0 h
+1 g 2844 1147 N -82 0 0 16 82 0 h
+1 g 2844 1163 N -82 0 0 13 82 0 h
+1 g 2844 1176 N -82 0 0 12 82 0 h
+1 g 2844 1188 N -82 0 0 10 82 0 h
+1 g 2844 1198 N -82 0 0 9 82 0 h
+1 g 2844 1207 N -82 0 0 60 82 0 h
+1 g 2844 1267 N -82 0 0 36 82 0 h
+1 g 2844 1303 N -82 0 0 25 82 0 h
+1 g 2844 1328 N -82 0 0 19 82 0 h
+1 g 2844 1347 N -82 0 0 16 82 0 h
+1 g 2844 1363 N -82 0 0 13 82 0 h
+1 g 2844 1376 N -82 0 0 12 82 0 h
+1 g 2844 1388 N -82 0 0 10 82 0 h
+1 g 2844 1398 N -82 0 0 9 82 0 h
+1 g 2844 1407 N -82 0 0 60 82 0 h
+1 g 2844 1467 N -82 0 0 35 82 0 h
+1 g 2844 1502 N -82 0 0 25 82 0 h
+1 g 2844 1527 N -82 0 0 20 82 0 h
+1 g 2844 1547 N -82 0 0 15 82 0 h
+1 g 2844 1562 N -82 0 0 14 82 0 h
+1 g 2844 1576 N -82 0 0 11 82 0 h
+1 g 2844 1587 N -82 0 0 11 82 0 h
+1 g 2844 1598 N -82 0 0 9 82 0 h
+1 g 2926 408 N -82 0 0 60 82 0 h
+.3624 g 2926 468 N -82 0 0 36 82 0 h
+.4934 g 2926 504 N -82 0 0 24 82 0 h
+.332 g 2926 528 N -82 0 0 20 82 0 h
+.4267 g 2926 548 N -82 0 0 16 82 0 h
+.3258 g 2926 564 N -82 0 0 13 82 0 h
+.3947 g 2926 577 N -82 0 0 12 82 0 h
+.3179 g 2926 589 N -82 0 0 10 82 0 h
+.3902 g 2926 599 N -82 0 0 9 82 0 h
+.3377 g 2926 608 N -82 0 0 60 82 0 h
+.3504 g 2926 668 N -82 0 0 35 82 0 h
+.364 g 2926 703 N -82 0 0 25 82 0 h
+.3761 g 2926 728 N -82 0 0 20 82 0 h
+.3912 g 2926 748 N -82 0 0 15 82 0 h
+.4082 g 2926 763 N -82 0 0 14 82 0 h
+.4098 g 2926 777 N -82 0 0 11 82 0 h
+.4287 g 2926 788 N -82 0 0 11 82 0 h
+.4452 g 2926 799 N -82 0 0 9 82 0 h
+.5076 g 2926 808 N -82 0 0 60 82 0 h
+.5623 g 2926 868 N -82 0 0 35 82 0 h
+.6498 g 2926 903 N -82 0 0 25 82 0 h
+1 g 2926 928 N -82 0 0 19 82 0 h
+1 g 2926 947 N -82 0 0 16 82 0 h
+1 g 2926 963 N -82 0 0 14 82 0 h
+1 g 2926 977 N -82 0 0 11 82 0 h
+1 g 2926 988 N -82 0 0 10 82 0 h
+1 g 2926 998 N -82 0 0 9 82 0 h
+1 g 2926 1007 N -82 0 0 61 82 0 h
+1 g 2926 1068 N -82 0 0 35 82 0 h
+1 g 2926 1103 N -82 0 0 25 82 0 h
+1 g 2926 1128 N -82 0 0 19 82 0 h
+1 g 2926 1147 N -82 0 0 16 82 0 h
+1 g 2926 1163 N -82 0 0 13 82 0 h
+1 g 2926 1176 N -82 0 0 12 82 0 h
+1 g 2926 1188 N -82 0 0 10 82 0 h
+1 g 2926 1198 N -82 0 0 9 82 0 h
+1 g 2926 1207 N -82 0 0 60 82 0 h
+1 g 2926 1267 N -82 0 0 36 82 0 h
+1 g 2926 1303 N -82 0 0 25 82 0 h
+1 g 2926 1328 N -82 0 0 19 82 0 h
+1 g 2926 1347 N -82 0 0 16 82 0 h
+1 g 2926 1363 N -82 0 0 13 82 0 h
+1 g 2926 1376 N -82 0 0 12 82 0 h
+1 g 2926 1388 N -82 0 0 10 82 0 h
+1 g 2926 1398 N -82 0 0 9 82 0 h
+1 g 2926 1407 N -82 0 0 60 82 0 h
+1 g 2926 1467 N -82 0 0 35 82 0 h
+1 g 2926 1502 N -82 0 0 25 82 0 h
+1 g 2926 1527 N -82 0 0 20 82 0 h
+1 g 2926 1547 N -82 0 0 15 82 0 h
+1 g 2926 1562 N -82 0 0 14 82 0 h
+1 g 2926 1576 N -82 0 0 11 82 0 h
+1 g 2926 1587 N -82 0 0 11 82 0 h
+1 g 2926 1598 N -82 0 0 9 82 0 h
+1 g 3008 408 N -82 0 0 60 82 0 h
+.3341 g 3008 468 N -82 0 0 36 82 0 h
+.4647 g 3008 504 N -82 0 0 24 82 0 h
+.3199 g 3008 528 N -82 0 0 20 82 0 h
+.4126 g 3008 548 N -82 0 0 16 82 0 h
+.311 g 3008 564 N -82 0 0 13 82 0 h
+.4034 g 3008 577 N -82 0 0 12 82 0 h
+.321 g 3008 589 N -82 0 0 10 82 0 h
+.3751 g 3008 599 N -82 0 0 9 82 0 h
+.3438 g 3008 608 N -82 0 0 60 82 0 h
+.3657 g 3008 668 N -82 0 0 35 82 0 h
+.386 g 3008 703 N -82 0 0 25 82 0 h
+.4187 g 3008 728 N -82 0 0 20 82 0 h
+.4177 g 3008 748 N -82 0 0 15 82 0 h
+.4326 g 3008 763 N -82 0 0 14 82 0 h
+.4604 g 3008 777 N -82 0 0 11 82 0 h
+.4592 g 3008 788 N -82 0 0 11 82 0 h
+.5107 g 3008 799 N -82 0 0 9 82 0 h
+.571 g 3008 808 N -82 0 0 60 82 0 h
+.6299 g 3008 868 N -82 0 0 35 82 0 h
+1 g 3008 903 N -82 0 0 25 82 0 h
+1 g 3008 928 N -82 0 0 19 82 0 h
+1 g 3008 947 N -82 0 0 16 82 0 h
+1 g 3008 963 N -82 0 0 14 82 0 h
+1 g 3008 977 N -82 0 0 11 82 0 h
+1 g 3008 988 N -82 0 0 10 82 0 h
+1 g 3008 998 N -82 0 0 9 82 0 h
+1 g 3008 1007 N -82 0 0 61 82 0 h
+1 g 3008 1068 N -82 0 0 35 82 0 h
+1 g 3008 1103 N -82 0 0 25 82 0 h
+1 g 3008 1128 N -82 0 0 19 82 0 h
+1 g 3008 1147 N -82 0 0 16 82 0 h
+1 g 3008 1163 N -82 0 0 13 82 0 h
+1 g 3008 1176 N -82 0 0 12 82 0 h
+1 g 3008 1188 N -82 0 0 10 82 0 h
+1 g 3008 1198 N -82 0 0 9 82 0 h
+1 g 3008 1207 N -82 0 0 60 82 0 h
+1 g 3008 1267 N -82 0 0 36 82 0 h
+1 g 3008 1303 N -82 0 0 25 82 0 h
+1 g 3008 1328 N -82 0 0 19 82 0 h
+1 g 3008 1347 N -82 0 0 16 82 0 h
+1 g 3008 1363 N -82 0 0 13 82 0 h
+1 g 3008 1376 N -82 0 0 12 82 0 h
+1 g 3008 1388 N -82 0 0 10 82 0 h
+1 g 3008 1398 N -82 0 0 9 82 0 h
+1 g 3008 1407 N -82 0 0 60 82 0 h
+1 g 3008 1467 N -82 0 0 35 82 0 h
+1 g 3008 1502 N -82 0 0 25 82 0 h
+1 g 3008 1527 N -82 0 0 20 82 0 h
+1 g 3008 1547 N -82 0 0 15 82 0 h
+1 g 3008 1562 N -82 0 0 14 82 0 h
+1 g 3008 1576 N -82 0 0 11 82 0 h
+1 g 3008 1587 N -82 0 0 11 82 0 h
+1 g 3008 1598 N -82 0 0 9 82 0 h
+1 g 3090 408 N -81 0 0 60 81 0 h
+.3284 g 3090 468 N -81 0 0 36 81 0 h
+.4783 g 3090 504 N -81 0 0 24 81 0 h
+.3157 g 3090 528 N -81 0 0 20 81 0 h
+.422 g 3090 548 N -81 0 0 16 81 0 h
+.3192 g 3090 564 N -81 0 0 13 81 0 h
+.3852 g 3090 577 N -81 0 0 12 81 0 h
+.3189 g 3090 589 N -81 0 0 10 81 0 h
+.4037 g 3090 599 N -81 0 0 9 81 0 h
+.3677 g 3090 608 N -81 0 0 60 81 0 h
+.3948 g 3090 668 N -81 0 0 35 81 0 h
+.4326 g 3090 703 N -81 0 0 25 81 0 h
+.4659 g 3090 728 N -81 0 0 20 81 0 h
+.4871 g 3090 748 N -81 0 0 15 81 0 h
+.5131 g 3090 763 N -81 0 0 14 81 0 h
+.563 g 3090 777 N -81 0 0 11 81 0 h
+.5528 g 3090 788 N -81 0 0 11 81 0 h
+.5871 g 3090 799 N -81 0 0 9 81 0 h
+.6611 g 3090 808 N -81 0 0 60 81 0 h
+1 g 3090 868 N -81 0 0 35 81 0 h
+1 g 3090 903 N -81 0 0 25 81 0 h
+1 g 3090 928 N -81 0 0 19 81 0 h
+1 g 3090 947 N -81 0 0 16 81 0 h
+1 g 3090 963 N -81 0 0 14 81 0 h
+1 g 3090 977 N -81 0 0 11 81 0 h
+1 g 3090 988 N -81 0 0 10 81 0 h
+1 g 3090 998 N -81 0 0 9 81 0 h
+1 g 3090 1007 N -81 0 0 61 81 0 h
+1 g 3090 1068 N -81 0 0 35 81 0 h
+1 g 3090 1103 N -81 0 0 25 81 0 h
+1 g 3090 1128 N -81 0 0 19 81 0 h
+1 g 3090 1147 N -81 0 0 16 81 0 h
+1 g 3090 1163 N -81 0 0 13 81 0 h
+1 g 3090 1176 N -81 0 0 12 81 0 h
+1 g 3090 1188 N -81 0 0 10 81 0 h
+1 g 3090 1198 N -81 0 0 9 81 0 h
+1 g 3090 1207 N -81 0 0 60 81 0 h
+1 g 3090 1267 N -81 0 0 36 81 0 h
+1 g 3090 1303 N -81 0 0 25 81 0 h
+1 g 3090 1328 N -81 0 0 19 81 0 h
+1 g 3090 1347 N -81 0 0 16 81 0 h
+1 g 3090 1363 N -81 0 0 13 81 0 h
+1 g 3090 1376 N -81 0 0 12 81 0 h
+1 g 3090 1388 N -81 0 0 10 81 0 h
+1 g 3090 1398 N -81 0 0 9 81 0 h
+1 g 3090 1407 N -81 0 0 60 81 0 h
+1 g 3090 1467 N -81 0 0 35 81 0 h
+1 g 3090 1502 N -81 0 0 25 81 0 h
+1 g 3090 1527 N -81 0 0 20 81 0 h
+1 g 3090 1547 N -81 0 0 15 81 0 h
+1 g 3090 1562 N -81 0 0 14 81 0 h
+1 g 3090 1576 N -81 0 0 11 81 0 h
+1 g 3090 1587 N -81 0 0 11 81 0 h
+1 g 3090 1598 N -81 0 0 9 81 0 h
+1 g 3171 408 N -82 0 0 60 82 0 h
+.3344 g 3171 468 N -82 0 0 36 82 0 h
+.4783 g 3171 504 N -82 0 0 24 82 0 h
+.3264 g 3171 528 N -82 0 0 20 82 0 h
+.4466 g 3171 548 N -82 0 0 16 82 0 h
+.3309 g 3171 564 N -82 0 0 13 82 0 h
+.4309 g 3171 577 N -82 0 0 12 82 0 h
+.3487 g 3171 589 N -82 0 0 10 82 0 h
+.4274 g 3171 599 N -82 0 0 9 82 0 h
+.4045 g 3171 608 N -82 0 0 60 82 0 h
+.4427 g 3171 668 N -82 0 0 35 82 0 h
+.4815 g 3171 703 N -82 0 0 25 82 0 h
+.5231 g 3171 728 N -82 0 0 20 82 0 h
+.5233 g 3171 748 N -82 0 0 15 82 0 h
+.5712 g 3171 763 N -82 0 0 14 82 0 h
+.5781 g 3171 777 N -82 0 0 11 82 0 h
+.5943 g 3171 788 N -82 0 0 11 82 0 h
+.6288 g 3171 799 N -82 0 0 9 82 0 h
+.7218 g 3171 808 N -82 0 0 60 82 0 h
+1 g 3171 868 N -82 0 0 35 82 0 h
+1 g 3171 903 N -82 0 0 25 82 0 h
+1 g 3171 928 N -82 0 0 19 82 0 h
+1 g 3171 947 N -82 0 0 16 82 0 h
+1 g 3171 963 N -82 0 0 14 82 0 h
+1 g 3171 977 N -82 0 0 11 82 0 h
+1 g 3171 988 N -82 0 0 10 82 0 h
+1 g 3171 998 N -82 0 0 9 82 0 h
+1 g 3171 1007 N -82 0 0 61 82 0 h
+1 g 3171 1068 N -82 0 0 35 82 0 h
+1 g 3171 1103 N -82 0 0 25 82 0 h
+1 g 3171 1128 N -82 0 0 19 82 0 h
+1 g 3171 1147 N -82 0 0 16 82 0 h
+1 g 3171 1163 N -82 0 0 13 82 0 h
+1 g 3171 1176 N -82 0 0 12 82 0 h
+1 g 3171 1188 N -82 0 0 10 82 0 h
+1 g 3171 1198 N -82 0 0 9 82 0 h
+1 g 3171 1207 N -82 0 0 60 82 0 h
+1 g 3171 1267 N -82 0 0 36 82 0 h
+1 g 3171 1303 N -82 0 0 25 82 0 h
+1 g 3171 1328 N -82 0 0 19 82 0 h
+1 g 3171 1347 N -82 0 0 16 82 0 h
+1 g 3171 1363 N -82 0 0 13 82 0 h
+1 g 3171 1376 N -82 0 0 12 82 0 h
+1 g 3171 1388 N -82 0 0 10 82 0 h
+1 g 3171 1398 N -82 0 0 9 82 0 h
+1 g 3171 1407 N -82 0 0 60 82 0 h
+1 g 3171 1467 N -82 0 0 35 82 0 h
+1 g 3171 1502 N -82 0 0 25 82 0 h
+1 g 3171 1527 N -82 0 0 20 82 0 h
+1 g 3171 1547 N -82 0 0 15 82 0 h
+1 g 3171 1562 N -82 0 0 14 82 0 h
+1 g 3171 1576 N -82 0 0 11 82 0 h
+1 g 3171 1587 N -82 0 0 11 82 0 h
+1 g 3171 1598 N -82 0 0 9 82 0 h
+1 g 3253 408 N -82 0 0 60 82 0 h
+.3468 g 3253 468 N -82 0 0 36 82 0 h
+.5164 g 3253 504 N -82 0 0 24 82 0 h
+.3509 g 3253 528 N -82 0 0 20 82 0 h
+.4847 g 3253 548 N -82 0 0 16 82 0 h
+.3801 g 3253 564 N -82 0 0 13 82 0 h
+.4704 g 3253 577 N -82 0 0 12 82 0 h
+.3778 g 3253 589 N -82 0 0 10 82 0 h
+.4854 g 3253 599 N -82 0 0 9 82 0 h
+.4454 g 3253 608 N -82 0 0 60 82 0 h
+.5149 g 3253 668 N -82 0 0 35 82 0 h
+.5443 g 3253 703 N -82 0 0 25 82 0 h
+.579 g 3253 728 N -82 0 0 20 82 0 h
+1 g 3253 748 N -82 0 0 15 82 0 h
+.6099 g 3253 763 N -82 0 0 14 82 0 h
+.6037 g 3253 777 N -82 0 0 11 82 0 h
+1 g 3253 788 N -82 0 0 11 82 0 h
+1 g 3253 799 N -82 0 0 9 82 0 h
+1 g 3253 808 N -82 0 0 60 82 0 h
+1 g 3253 868 N -82 0 0 35 82 0 h
+1 g 3253 903 N -82 0 0 25 82 0 h
+1 g 3253 928 N -82 0 0 19 82 0 h
+1 g 3253 947 N -82 0 0 16 82 0 h
+1 g 3253 963 N -82 0 0 14 82 0 h
+1 g 3253 977 N -82 0 0 11 82 0 h
+1 g 3253 988 N -82 0 0 10 82 0 h
+1 g 3253 998 N -82 0 0 9 82 0 h
+1 g 3253 1007 N -82 0 0 61 82 0 h
+1 g 3253 1068 N -82 0 0 35 82 0 h
+1 g 3253 1103 N -82 0 0 25 82 0 h
+1 g 3253 1128 N -82 0 0 19 82 0 h
+1 g 3253 1147 N -82 0 0 16 82 0 h
+1 g 3253 1163 N -82 0 0 13 82 0 h
+1 g 3253 1176 N -82 0 0 12 82 0 h
+1 g 3253 1188 N -82 0 0 10 82 0 h
+1 g 3253 1198 N -82 0 0 9 82 0 h
+1 g 3253 1207 N -82 0 0 60 82 0 h
+1 g 3253 1267 N -82 0 0 36 82 0 h
+1 g 3253 1303 N -82 0 0 25 82 0 h
+1 g 3253 1328 N -82 0 0 19 82 0 h
+1 g 3253 1347 N -82 0 0 16 82 0 h
+1 g 3253 1363 N -82 0 0 13 82 0 h
+1 g 3253 1376 N -82 0 0 12 82 0 h
+1 g 3253 1388 N -82 0 0 10 82 0 h
+1 g 3253 1398 N -82 0 0 9 82 0 h
+1 g 3253 1407 N -82 0 0 60 82 0 h
+1 g 3253 1467 N -82 0 0 35 82 0 h
+1 g 3253 1502 N -82 0 0 25 82 0 h
+1 g 3253 1527 N -82 0 0 20 82 0 h
+1 g 3253 1547 N -82 0 0 15 82 0 h
+1 g 3253 1562 N -82 0 0 14 82 0 h
+1 g 3253 1576 N -82 0 0 11 82 0 h
+1 g 3253 1587 N -82 0 0 11 82 0 h
+1 g 3253 1598 N -82 0 0 9 82 0 h
+1 g 3335 408 N -82 0 0 60 82 0 h
+.3794 g 3335 468 N -82 0 0 36 82 0 h
+.5535 g 3335 504 N -82 0 0 24 82 0 h
+.3854 g 3335 528 N -82 0 0 20 82 0 h
+.5343 g 3335 548 N -82 0 0 16 82 0 h
+.3844 g 3335 564 N -82 0 0 13 82 0 h
+.5134 g 3335 577 N -82 0 0 12 82 0 h
+.4264 g 3335 589 N -82 0 0 10 82 0 h
+.5051 g 3335 599 N -82 0 0 9 82 0 h
+.5014 g 3335 608 N -82 0 0 60 82 0 h
+.555 g 3335 668 N -82 0 0 35 82 0 h
+.6288 g 3335 703 N -82 0 0 25 82 0 h
+.6731 g 3335 728 N -82 0 0 20 82 0 h
+1 g 3335 748 N -82 0 0 15 82 0 h
+1 g 3335 763 N -82 0 0 14 82 0 h
+1 g 3335 777 N -82 0 0 11 82 0 h
+1 g 3335 788 N -82 0 0 11 82 0 h
+1 g 3335 799 N -82 0 0 9 82 0 h
+1 g 3335 808 N -82 0 0 60 82 0 h
+1 g 3335 868 N -82 0 0 35 82 0 h
+1 g 3335 903 N -82 0 0 25 82 0 h
+1 g 3335 928 N -82 0 0 19 82 0 h
+1 g 3335 947 N -82 0 0 16 82 0 h
+1 g 3335 963 N -82 0 0 14 82 0 h
+1 g 3335 977 N -82 0 0 11 82 0 h
+1 g 3335 988 N -82 0 0 10 82 0 h
+1 g 3335 998 N -82 0 0 9 82 0 h
+1 g 3335 1007 N -82 0 0 61 82 0 h
+1 g 3335 1068 N -82 0 0 35 82 0 h
+1 g 3335 1103 N -82 0 0 25 82 0 h
+1 g 3335 1128 N -82 0 0 19 82 0 h
+1 g 3335 1147 N -82 0 0 16 82 0 h
+1 g 3335 1163 N -82 0 0 13 82 0 h
+1 g 3335 1176 N -82 0 0 12 82 0 h
+1 g 3335 1188 N -82 0 0 10 82 0 h
+1 g 3335 1198 N -82 0 0 9 82 0 h
+1 g 3335 1207 N -82 0 0 60 82 0 h
+1 g 3335 1267 N -82 0 0 36 82 0 h
+1 g 3335 1303 N -82 0 0 25 82 0 h
+1 g 3335 1328 N -82 0 0 19 82 0 h
+1 g 3335 1347 N -82 0 0 16 82 0 h
+1 g 3335 1363 N -82 0 0 13 82 0 h
+1 g 3335 1376 N -82 0 0 12 82 0 h
+1 g 3335 1388 N -82 0 0 10 82 0 h
+1 g 3335 1398 N -82 0 0 9 82 0 h
+1 g 3335 1407 N -82 0 0 60 82 0 h
+1 g 3335 1467 N -82 0 0 35 82 0 h
+1 g 3335 1502 N -82 0 0 25 82 0 h
+1 g 3335 1527 N -82 0 0 20 82 0 h
+1 g 3335 1547 N -82 0 0 15 82 0 h
+1 g 3335 1562 N -82 0 0 14 82 0 h
+1 g 3335 1576 N -82 0 0 11 82 0 h
+1 g 3335 1587 N -82 0 0 11 82 0 h
+1 g 3335 1598 N -82 0 0 9 82 0 h
+1 g 3417 408 N -82 0 0 60 82 0 h
+.4084 g 3417 468 N -82 0 0 36 82 0 h
+.5733 g 3417 504 N -82 0 0 24 82 0 h
+.4126 g 3417 528 N -82 0 0 20 82 0 h
+.6024 g 3417 548 N -82 0 0 16 82 0 h
+.4462 g 3417 564 N -82 0 0 13 82 0 h
+.5637 g 3417 577 N -82 0 0 12 82 0 h
+.4777 g 3417 589 N -82 0 0 10 82 0 h
+.566 g 3417 599 N -82 0 0 9 82 0 h
+.5513 g 3417 608 N -82 0 0 60 82 0 h
+.6355 g 3417 668 N -82 0 0 35 82 0 h
+.6927 g 3417 703 N -82 0 0 25 82 0 h
+.6321 g 3417 728 N -82 0 0 20 82 0 h
+1 g 3417 748 N -82 0 0 15 82 0 h
+.6553 g 3417 763 N -82 0 0 14 82 0 h
+1 g 3417 777 N -82 0 0 11 82 0 h
+1 g 3417 788 N -82 0 0 11 82 0 h
+1 g 3417 799 N -82 0 0 9 82 0 h
+1 g 3417 808 N -82 0 0 60 82 0 h
+1 g 3417 868 N -82 0 0 35 82 0 h
+1 g 3417 903 N -82 0 0 25 82 0 h
+1 g 3417 928 N -82 0 0 19 82 0 h
+1 g 3417 947 N -82 0 0 16 82 0 h
+1 g 3417 963 N -82 0 0 14 82 0 h
+1 g 3417 977 N -82 0 0 11 82 0 h
+1 g 3417 988 N -82 0 0 10 82 0 h
+1 g 3417 998 N -82 0 0 9 82 0 h
+1 g 3417 1007 N -82 0 0 61 82 0 h
+1 g 3417 1068 N -82 0 0 35 82 0 h
+1 g 3417 1103 N -82 0 0 25 82 0 h
+1 g 3417 1128 N -82 0 0 19 82 0 h
+1 g 3417 1147 N -82 0 0 16 82 0 h
+1 g 3417 1163 N -82 0 0 13 82 0 h
+1 g 3417 1176 N -82 0 0 12 82 0 h
+1 g 3417 1188 N -82 0 0 10 82 0 h
+1 g 3417 1198 N -82 0 0 9 82 0 h
+1 g 3417 1207 N -82 0 0 60 82 0 h
+1 g 3417 1267 N -82 0 0 36 82 0 h
+1 g 3417 1303 N -82 0 0 25 82 0 h
+1 g 3417 1328 N -82 0 0 19 82 0 h
+1 g 3417 1347 N -82 0 0 16 82 0 h
+1 g 3417 1363 N -82 0 0 13 82 0 h
+1 g 3417 1376 N -82 0 0 12 82 0 h
+1 g 3417 1388 N -82 0 0 10 82 0 h
+1 g 3417 1398 N -82 0 0 9 82 0 h
+1 g 3417 1407 N -82 0 0 60 82 0 h
+1 g 3417 1467 N -82 0 0 35 82 0 h
+1 g 3417 1502 N -82 0 0 25 82 0 h
+1 g 3417 1527 N -82 0 0 20 82 0 h
+1 g 3417 1547 N -82 0 0 15 82 0 h
+1 g 3417 1562 N -82 0 0 14 82 0 h
+1 g 3417 1576 N -82 0 0 11 82 0 h
+1 g 3417 1587 N -82 0 0 11 82 0 h
+1 g 3417 1598 N -82 0 0 9 82 0 h
+1 g 3499 408 N -82 0 0 60 82 0 h
+.4411 g 3499 468 N -82 0 0 36 82 0 h
+1 g 3499 504 N -82 0 0 24 82 0 h
+.4755 g 3499 528 N -82 0 0 20 82 0 h
+.6706 g 3499 548 N -82 0 0 16 82 0 h
+.523 g 3499 564 N -82 0 0 13 82 0 h
+.6067 g 3499 577 N -82 0 0 12 82 0 h
+.4927 g 3499 589 N -82 0 0 10 82 0 h
+1 g 3499 599 N -82 0 0 9 82 0 h
+.6152 g 3499 608 N -82 0 0 60 82 0 h
+.6682 g 3499 668 N -82 0 0 35 82 0 h
+1 g 3499 703 N -82 0 0 25 82 0 h
+1 g 3499 728 N -82 0 0 20 82 0 h
+1 g 3499 748 N -82 0 0 15 82 0 h
+1 g 3499 763 N -82 0 0 14 82 0 h
+1 g 3499 777 N -82 0 0 11 82 0 h
+1 g 3499 788 N -82 0 0 11 82 0 h
+1 g 3499 799 N -82 0 0 9 82 0 h
+1 g 3499 808 N -82 0 0 60 82 0 h
+1 g 3499 868 N -82 0 0 35 82 0 h
+1 g 3499 903 N -82 0 0 25 82 0 h
+1 g 3499 928 N -82 0 0 19 82 0 h
+1 g 3499 947 N -82 0 0 16 82 0 h
+1 g 3499 963 N -82 0 0 14 82 0 h
+1 g 3499 977 N -82 0 0 11 82 0 h
+1 g 3499 988 N -82 0 0 10 82 0 h
+1 g 3499 998 N -82 0 0 9 82 0 h
+1 g 3499 1007 N -82 0 0 61 82 0 h
+1 g 3499 1068 N -82 0 0 35 82 0 h
+1 g 3499 1103 N -82 0 0 25 82 0 h
+1 g 3499 1128 N -82 0 0 19 82 0 h
+1 g 3499 1147 N -82 0 0 16 82 0 h
+1 g 3499 1163 N -82 0 0 13 82 0 h
+1 g 3499 1176 N -82 0 0 12 82 0 h
+1 g 3499 1188 N -82 0 0 10 82 0 h
+1 g 3499 1198 N -82 0 0 9 82 0 h
+1 g 3499 1207 N -82 0 0 60 82 0 h
+1 g 3499 1267 N -82 0 0 36 82 0 h
+1 g 3499 1303 N -82 0 0 25 82 0 h
+1 g 3499 1328 N -82 0 0 19 82 0 h
+1 g 3499 1347 N -82 0 0 16 82 0 h
+1 g 3499 1363 N -82 0 0 13 82 0 h
+1 g 3499 1376 N -82 0 0 12 82 0 h
+1 g 3499 1388 N -82 0 0 10 82 0 h
+1 g 3499 1398 N -82 0 0 9 82 0 h
+1 g 3499 1407 N -82 0 0 60 82 0 h
+1 g 3499 1467 N -82 0 0 35 82 0 h
+1 g 3499 1502 N -82 0 0 25 82 0 h
+1 g 3499 1527 N -82 0 0 20 82 0 h
+1 g 3499 1547 N -82 0 0 15 82 0 h
+1 g 3499 1562 N -82 0 0 14 82 0 h
+1 g 3499 1576 N -82 0 0 11 82 0 h
+1 g 3499 1587 N -82 0 0 11 82 0 h
+1 g 3499 1598 N -82 0 0 9 82 0 h
+1 g 3581 408 N -82 0 0 60 82 0 h
+.4927 g 3581 468 N -82 0 0 36 82 0 h
+1 g 3581 504 N -82 0 0 24 82 0 h
+.5357 g 3581 528 N -82 0 0 20 82 0 h
+1 g 3581 548 N -82 0 0 16 82 0 h
+.5733 g 3581 564 N -82 0 0 13 82 0 h
+1 g 3581 577 N -82 0 0 12 82 0 h
+.5554 g 3581 589 N -82 0 0 10 82 0 h
+1 g 3581 599 N -82 0 0 9 82 0 h
+.6614 g 3581 608 N -82 0 0 60 82 0 h
+.6694 g 3581 668 N -82 0 0 35 82 0 h
+1 g 3581 703 N -82 0 0 25 82 0 h
+1 g 3581 728 N -82 0 0 20 82 0 h
+1 g 3581 748 N -82 0 0 15 82 0 h
+1 g 3581 763 N -82 0 0 14 82 0 h
+1 g 3581 777 N -82 0 0 11 82 0 h
+1 g 3581 788 N -82 0 0 11 82 0 h
+1 g 3581 799 N -82 0 0 9 82 0 h
+1 g 3581 808 N -82 0 0 60 82 0 h
+1 g 3581 868 N -82 0 0 35 82 0 h
+1 g 3581 903 N -82 0 0 25 82 0 h
+1 g 3581 928 N -82 0 0 19 82 0 h
+1 g 3581 947 N -82 0 0 16 82 0 h
+1 g 3581 963 N -82 0 0 14 82 0 h
+1 g 3581 977 N -82 0 0 11 82 0 h
+1 g 3581 988 N -82 0 0 10 82 0 h
+1 g 3581 998 N -82 0 0 9 82 0 h
+1 g 3581 1007 N -82 0 0 61 82 0 h
+1 g 3581 1068 N -82 0 0 35 82 0 h
+1 g 3581 1103 N -82 0 0 25 82 0 h
+1 g 3581 1128 N -82 0 0 19 82 0 h
+1 g 3581 1147 N -82 0 0 16 82 0 h
+1 g 3581 1163 N -82 0 0 13 82 0 h
+1 g 3581 1176 N -82 0 0 12 82 0 h
+1 g 3581 1188 N -82 0 0 10 82 0 h
+1 g 3581 1198 N -82 0 0 9 82 0 h
+1 g 3581 1207 N -82 0 0 60 82 0 h
+1 g 3581 1267 N -82 0 0 36 82 0 h
+1 g 3581 1303 N -82 0 0 25 82 0 h
+1 g 3581 1328 N -82 0 0 19 82 0 h
+1 g 3581 1347 N -82 0 0 16 82 0 h
+1 g 3581 1363 N -82 0 0 13 82 0 h
+1 g 3581 1376 N -82 0 0 12 82 0 h
+1 g 3581 1388 N -82 0 0 10 82 0 h
+1 g 3581 1398 N -82 0 0 9 82 0 h
+1 g 3581 1407 N -82 0 0 60 82 0 h
+1 g 3581 1467 N -82 0 0 35 82 0 h
+1 g 3581 1502 N -82 0 0 25 82 0 h
+1 g 3581 1527 N -82 0 0 20 82 0 h
+1 g 3581 1547 N -82 0 0 15 82 0 h
+1 g 3581 1562 N -82 0 0 14 82 0 h
+1 g 3581 1576 N -82 0 0 11 82 0 h
+1 g 3581 1587 N -82 0 0 11 82 0 h
+1 g 3581 1598 N -82 0 0 9 82 0 h
+1 g 3663 408 N -81 0 0 60 81 0 h
+.5733 g 3663 468 N -81 0 0 36 81 0 h
+1 g 3663 504 N -81 0 0 24 81 0 h
+.5846 g 3663 528 N -81 0 0 20 81 0 h
+1 g 3663 548 N -81 0 0 16 81 0 h
+.6593 g 3663 564 N -81 0 0 13 81 0 h
+1 g 3663 577 N -81 0 0 12 81 0 h
+.6414 g 3663 589 N -81 0 0 10 81 0 h
+1 g 3663 599 N -81 0 0 9 81 0 h
+.7704 g 3663 608 N -81 0 0 60 81 0 h
+1 g 3663 668 N -81 0 0 35 81 0 h
+1 g 3663 703 N -81 0 0 25 81 0 h
+1 g 3663 728 N -81 0 0 20 81 0 h
+1 g 3663 748 N -81 0 0 15 81 0 h
+1 g 3663 763 N -81 0 0 14 81 0 h
+1 g 3663 777 N -81 0 0 11 81 0 h
+1 g 3663 788 N -81 0 0 11 81 0 h
+1 g 3663 799 N -81 0 0 9 81 0 h
+1 g 3663 808 N -81 0 0 60 81 0 h
+1 g 3663 868 N -81 0 0 35 81 0 h
+1 g 3663 903 N -81 0 0 25 81 0 h
+1 g 3663 928 N -81 0 0 19 81 0 h
+1 g 3663 947 N -81 0 0 16 81 0 h
+1 g 3663 963 N -81 0 0 14 81 0 h
+1 g 3663 977 N -81 0 0 11 81 0 h
+1 g 3663 988 N -81 0 0 10 81 0 h
+1 g 3663 998 N -81 0 0 9 81 0 h
+1 g 3663 1007 N -81 0 0 61 81 0 h
+1 g 3663 1068 N -81 0 0 35 81 0 h
+1 g 3663 1103 N -81 0 0 25 81 0 h
+1 g 3663 1128 N -81 0 0 19 81 0 h
+1 g 3663 1147 N -81 0 0 16 81 0 h
+1 g 3663 1163 N -81 0 0 13 81 0 h
+1 g 3663 1176 N -81 0 0 12 81 0 h
+1 g 3663 1188 N -81 0 0 10 81 0 h
+1 g 3663 1198 N -81 0 0 9 81 0 h
+1 g 3663 1207 N -81 0 0 60 81 0 h
+1 g 3663 1267 N -81 0 0 36 81 0 h
+1 g 3663 1303 N -81 0 0 25 81 0 h
+1 g 3663 1328 N -81 0 0 19 81 0 h
+1 g 3663 1347 N -81 0 0 16 81 0 h
+1 g 3663 1363 N -81 0 0 13 81 0 h
+1 g 3663 1376 N -81 0 0 12 81 0 h
+1 g 3663 1388 N -81 0 0 10 81 0 h
+1 g 3663 1398 N -81 0 0 9 81 0 h
+1 g 3663 1407 N -81 0 0 60 81 0 h
+1 g 3663 1467 N -81 0 0 35 81 0 h
+1 g 3663 1502 N -81 0 0 25 81 0 h
+1 g 3663 1527 N -81 0 0 20 81 0 h
+1 g 3663 1547 N -81 0 0 15 81 0 h
+1 g 3663 1562 N -81 0 0 14 81 0 h
+1 g 3663 1576 N -81 0 0 11 81 0 h
+1 g 3663 1587 N -81 0 0 11 81 0 h
+1 g 3663 1598 N -81 0 0 9 81 0 h
+1 g 3744 408 N -82 0 0 60 82 0 h
+.5984 g 3744 468 N -82 0 0 36 82 0 h
+1 g 3744 504 N -82 0 0 24 82 0 h
+.6163 g 3744 528 N -82 0 0 20 82 0 h
+1 g 3744 548 N -82 0 0 16 82 0 h
+.6593 g 3744 564 N -82 0 0 13 82 0 h
+1 g 3744 577 N -82 0 0 12 82 0 h
+1 g 3744 589 N -82 0 0 10 82 0 h
+1 g 3744 599 N -82 0 0 9 82 0 h
+1 g 3744 608 N -82 0 0 60 82 0 h
+1 g 3744 668 N -82 0 0 35 82 0 h
+1 g 3744 703 N -82 0 0 25 82 0 h
+1 g 3744 728 N -82 0 0 20 82 0 h
+1 g 3744 748 N -82 0 0 15 82 0 h
+1 g 3744 763 N -82 0 0 14 82 0 h
+1 g 3744 777 N -82 0 0 11 82 0 h
+1 g 3744 788 N -82 0 0 11 82 0 h
+1 g 3744 799 N -82 0 0 9 82 0 h
+1 g 3744 808 N -82 0 0 60 82 0 h
+1 g 3744 868 N -82 0 0 35 82 0 h
+1 g 3744 903 N -82 0 0 25 82 0 h
+1 g 3744 928 N -82 0 0 19 82 0 h
+1 g 3744 947 N -82 0 0 16 82 0 h
+1 g 3744 963 N -82 0 0 14 82 0 h
+1 g 3744 977 N -82 0 0 11 82 0 h
+1 g 3744 988 N -82 0 0 10 82 0 h
+1 g 3744 998 N -82 0 0 9 82 0 h
+1 g 3744 1007 N -82 0 0 61 82 0 h
+1 g 3744 1068 N -82 0 0 35 82 0 h
+1 g 3744 1103 N -82 0 0 25 82 0 h
+1 g 3744 1128 N -82 0 0 19 82 0 h
+1 g 3744 1147 N -82 0 0 16 82 0 h
+1 g 3744 1163 N -82 0 0 13 82 0 h
+1 g 3744 1176 N -82 0 0 12 82 0 h
+1 g 3744 1188 N -82 0 0 10 82 0 h
+1 g 3744 1198 N -82 0 0 9 82 0 h
+1 g 3744 1207 N -82 0 0 60 82 0 h
+1 g 3744 1267 N -82 0 0 36 82 0 h
+1 g 3744 1303 N -82 0 0 25 82 0 h
+1 g 3744 1328 N -82 0 0 19 82 0 h
+1 g 3744 1347 N -82 0 0 16 82 0 h
+1 g 3744 1363 N -82 0 0 13 82 0 h
+1 g 3744 1376 N -82 0 0 12 82 0 h
+1 g 3744 1388 N -82 0 0 10 82 0 h
+1 g 3744 1398 N -82 0 0 9 82 0 h
+1 g 3744 1407 N -82 0 0 60 82 0 h
+1 g 3744 1467 N -82 0 0 35 82 0 h
+1 g 3744 1502 N -82 0 0 25 82 0 h
+1 g 3744 1527 N -82 0 0 20 82 0 h
+1 g 3744 1547 N -82 0 0 15 82 0 h
+1 g 3744 1562 N -82 0 0 14 82 0 h
+1 g 3744 1576 N -82 0 0 11 82 0 h
+1 g 3744 1587 N -82 0 0 11 82 0 h
+1 g 3744 1598 N -82 0 0 9 82 0 h
+1 g 3826 408 N -82 0 0 60 82 0 h
+.6593 g 3826 468 N -82 0 0 36 82 0 h
+1 g 3826 504 N -82 0 0 24 82 0 h
+1 g 3826 528 N -82 0 0 20 82 0 h
+1 g 3826 548 N -82 0 0 16 82 0 h
+1 g 3826 564 N -82 0 0 13 82 0 h
+1 g 3826 577 N -82 0 0 12 82 0 h
+1 g 3826 589 N -82 0 0 10 82 0 h
+1 g 3826 599 N -82 0 0 9 82 0 h
+1 g 3826 608 N -82 0 0 60 82 0 h
+1 g 3826 668 N -82 0 0 35 82 0 h
+1 g 3826 703 N -82 0 0 25 82 0 h
+1 g 3826 728 N -82 0 0 20 82 0 h
+1 g 3826 748 N -82 0 0 15 82 0 h
+1 g 3826 763 N -82 0 0 14 82 0 h
+1 g 3826 777 N -82 0 0 11 82 0 h
+1 g 3826 788 N -82 0 0 11 82 0 h
+1 g 3826 799 N -82 0 0 9 82 0 h
+1 g 3826 808 N -82 0 0 60 82 0 h
+1 g 3826 868 N -82 0 0 35 82 0 h
+1 g 3826 903 N -82 0 0 25 82 0 h
+1 g 3826 928 N -82 0 0 19 82 0 h
+1 g 3826 947 N -82 0 0 16 82 0 h
+1 g 3826 963 N -82 0 0 14 82 0 h
+1 g 3826 977 N -82 0 0 11 82 0 h
+1 g 3826 988 N -82 0 0 10 82 0 h
+1 g 3826 998 N -82 0 0 9 82 0 h
+1 g 3826 1007 N -82 0 0 61 82 0 h
+1 g 3826 1068 N -82 0 0 35 82 0 h
+1 g 3826 1103 N -82 0 0 25 82 0 h
+1 g 3826 1128 N -82 0 0 19 82 0 h
+1 g 3826 1147 N -82 0 0 16 82 0 h
+1 g 3826 1163 N -82 0 0 13 82 0 h
+1 g 3826 1176 N -82 0 0 12 82 0 h
+1 g 3826 1188 N -82 0 0 10 82 0 h
+1 g 3826 1198 N -82 0 0 9 82 0 h
+1 g 3826 1207 N -82 0 0 60 82 0 h
+1 g 3826 1267 N -82 0 0 36 82 0 h
+1 g 3826 1303 N -82 0 0 25 82 0 h
+1 g 3826 1328 N -82 0 0 19 82 0 h
+1 g 3826 1347 N -82 0 0 16 82 0 h
+1 g 3826 1363 N -82 0 0 13 82 0 h
+1 g 3826 1376 N -82 0 0 12 82 0 h
+1 g 3826 1388 N -82 0 0 10 82 0 h
+1 g 3826 1398 N -82 0 0 9 82 0 h
+1 g 3826 1407 N -82 0 0 60 82 0 h
+1 g 3826 1467 N -82 0 0 35 82 0 h
+1 g 3826 1502 N -82 0 0 25 82 0 h
+1 g 3826 1527 N -82 0 0 20 82 0 h
+1 g 3826 1547 N -82 0 0 15 82 0 h
+1 g 3826 1562 N -82 0 0 14 82 0 h
+1 g 3826 1576 N -82 0 0 11 82 0 h
+1 g 3826 1587 N -82 0 0 11 82 0 h
+1 g 3826 1598 N -82 0 0 9 82 0 h
+1 g 3908 408 N -82 0 0 60 82 0 h
+.7274 g 3908 468 N -82 0 0 36 82 0 h
+1 g 3908 504 N -82 0 0 24 82 0 h
+1 g 3908 528 N -82 0 0 20 82 0 h
+1 g 3908 548 N -82 0 0 16 82 0 h
+1 g 3908 564 N -82 0 0 13 82 0 h
+1 g 3908 577 N -82 0 0 12 82 0 h
+1 g 3908 589 N -82 0 0 10 82 0 h
+1 g 3908 599 N -82 0 0 9 82 0 h
+1 g 3908 608 N -82 0 0 60 82 0 h
+1 g 3908 668 N -82 0 0 35 82 0 h
+1 g 3908 703 N -82 0 0 25 82 0 h
+1 g 3908 728 N -82 0 0 20 82 0 h
+1 g 3908 748 N -82 0 0 15 82 0 h
+1 g 3908 763 N -82 0 0 14 82 0 h
+1 g 3908 777 N -82 0 0 11 82 0 h
+1 g 3908 788 N -82 0 0 11 82 0 h
+1 g 3908 799 N -82 0 0 9 82 0 h
+1 g 3908 808 N -82 0 0 60 82 0 h
+1 g 3908 868 N -82 0 0 35 82 0 h
+1 g 3908 903 N -82 0 0 25 82 0 h
+1 g 3908 928 N -82 0 0 19 82 0 h
+1 g 3908 947 N -82 0 0 16 82 0 h
+1 g 3908 963 N -82 0 0 14 82 0 h
+1 g 3908 977 N -82 0 0 11 82 0 h
+1 g 3908 988 N -82 0 0 10 82 0 h
+1 g 3908 998 N -82 0 0 9 82 0 h
+1 g 3908 1007 N -82 0 0 61 82 0 h
+1 g 3908 1068 N -82 0 0 35 82 0 h
+1 g 3908 1103 N -82 0 0 25 82 0 h
+1 g 3908 1128 N -82 0 0 19 82 0 h
+1 g 3908 1147 N -82 0 0 16 82 0 h
+1 g 3908 1163 N -82 0 0 13 82 0 h
+1 g 3908 1176 N -82 0 0 12 82 0 h
+1 g 3908 1188 N -82 0 0 10 82 0 h
+1 g 3908 1198 N -82 0 0 9 82 0 h
+1 g 3908 1207 N -82 0 0 60 82 0 h
+1 g 3908 1267 N -82 0 0 36 82 0 h
+1 g 3908 1303 N -82 0 0 25 82 0 h
+1 g 3908 1328 N -82 0 0 19 82 0 h
+1 g 3908 1347 N -82 0 0 16 82 0 h
+1 g 3908 1363 N -82 0 0 13 82 0 h
+1 g 3908 1376 N -82 0 0 12 82 0 h
+1 g 3908 1388 N -82 0 0 10 82 0 h
+1 g 3908 1398 N -82 0 0 9 82 0 h
+1 g 3908 1407 N -82 0 0 60 82 0 h
+1 g 3908 1467 N -82 0 0 35 82 0 h
+1 g 3908 1502 N -82 0 0 25 82 0 h
+1 g 3908 1527 N -82 0 0 20 82 0 h
+1 g 3908 1547 N -82 0 0 15 82 0 h
+1 g 3908 1562 N -82 0 0 14 82 0 h
+1 g 3908 1576 N -82 0 0 11 82 0 h
+1 g 3908 1587 N -82 0 0 11 82 0 h
+1 g 3908 1598 N -82 0 0 9 82 0 h
+1 g 3990 408 N -82 0 0 60 82 0 h
+.7274 g 3990 468 N -82 0 0 36 82 0 h
+1 g 3990 504 N -82 0 0 24 82 0 h
+1 g 3990 528 N -82 0 0 20 82 0 h
+1 g 3990 548 N -82 0 0 16 82 0 h
+1 g 3990 564 N -82 0 0 13 82 0 h
+1 g 3990 577 N -82 0 0 12 82 0 h
+1 g 3990 589 N -82 0 0 10 82 0 h
+1 g 3990 599 N -82 0 0 9 82 0 h
+1 g 3990 608 N -82 0 0 60 82 0 h
+1 g 3990 668 N -82 0 0 35 82 0 h
+1 g 3990 703 N -82 0 0 25 82 0 h
+1 g 3990 728 N -82 0 0 20 82 0 h
+1 g 3990 748 N -82 0 0 15 82 0 h
+1 g 3990 763 N -82 0 0 14 82 0 h
+1 g 3990 777 N -82 0 0 11 82 0 h
+1 g 3990 788 N -82 0 0 11 82 0 h
+1 g 3990 799 N -82 0 0 9 82 0 h
+1 g 3990 808 N -82 0 0 60 82 0 h
+1 g 3990 868 N -82 0 0 35 82 0 h
+1 g 3990 903 N -82 0 0 25 82 0 h
+1 g 3990 928 N -82 0 0 19 82 0 h
+1 g 3990 947 N -82 0 0 16 82 0 h
+1 g 3990 963 N -82 0 0 14 82 0 h
+1 g 3990 977 N -82 0 0 11 82 0 h
+1 g 3990 988 N -82 0 0 10 82 0 h
+1 g 3990 998 N -82 0 0 9 82 0 h
+1 g 3990 1007 N -82 0 0 61 82 0 h
+1 g 3990 1068 N -82 0 0 35 82 0 h
+1 g 3990 1103 N -82 0 0 25 82 0 h
+1 g 3990 1128 N -82 0 0 19 82 0 h
+1 g 3990 1147 N -82 0 0 16 82 0 h
+1 g 3990 1163 N -82 0 0 13 82 0 h
+1 g 3990 1176 N -82 0 0 12 82 0 h
+1 g 3990 1188 N -82 0 0 10 82 0 h
+1 g 3990 1198 N -82 0 0 9 82 0 h
+1 g 3990 1207 N -82 0 0 60 82 0 h
+1 g 3990 1267 N -82 0 0 36 82 0 h
+1 g 3990 1303 N -82 0 0 25 82 0 h
+1 g 3990 1328 N -82 0 0 19 82 0 h
+1 g 3990 1347 N -82 0 0 16 82 0 h
+1 g 3990 1363 N -82 0 0 13 82 0 h
+1 g 3990 1376 N -82 0 0 12 82 0 h
+1 g 3990 1388 N -82 0 0 10 82 0 h
+1 g 3990 1398 N -82 0 0 9 82 0 h
+1 g 3990 1407 N -82 0 0 60 82 0 h
+1 g 3990 1467 N -82 0 0 35 82 0 h
+1 g 3990 1502 N -82 0 0 25 82 0 h
+1 g 3990 1527 N -82 0 0 20 82 0 h
+1 g 3990 1547 N -82 0 0 15 82 0 h
+1 g 3990 1562 N -82 0 0 14 82 0 h
+1 g 3990 1576 N -82 0 0 11 82 0 h
+1 g 3990 1587 N -82 0 0 11 82 0 h
+1 g 3990 1598 N -82 0 0 9 82 0 h
+%pm3d_map_end
+1.000 UL
+LT0
+%pm3d_map_begin
+%pm3d_map_end
+3.000 UL
+LT6
+2680 766 M
+82 -75 V
+82 -32 V
+82 -35 V
+82 -35 V
+82 -25 V
+81 -36 V
+82 0 V
+82 0 V
+82 -24 V
+82 -36 V
+82 0 V
+82 0 V
+81 0 V
+82 0 V
+82 0 V
+82 0 V
+%pm3d_map_begin
+%pm3d_map_end
+1.000 UL
+LTb
+2680 785 M
+82 -48 V
+82 -28 V
+82 -35 V
+82 -32 V
+82 -34 V
+81 -20 V
+82 -23 V
+82 -14 V
+82 -7 V
+82 -16 V
+82 6 V
+82 -20 V
+81 -15 V
+82 -31 V
+82 0 V
+82 0 V
+1.000 UL
+LTb
+4727 409 M
+0 1198 V
+1.000 UL
+LTb
+2681 1607 M
+2046 0 V
+1.000 UL
+LTa
+2681 409 M
+0 1198 V
+1.000 UL
+LTb
+2681 409 M
+0 82 V
+1.000 UL
+LTb
+2681 305 M
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2681 1607 M
+0 -82 V
+1.000 UL
+LTa
+3091 409 M
+0 1198 V
+1.000 UL
+LTb
+3091 409 M
+0 82 V
+1.000 UL
+LTb
+3091 305 M
+( 5) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+3091 1607 M
+0 -82 V
+1.000 UL
+LTa
+3500 409 M
+0 1198 V
+1.000 UL
+LTb
+3500 409 M
+0 82 V
+1.000 UL
+LTb
+3500 305 M
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+3500 1607 M
+0 -82 V
+1.000 UL
+LTa
+3908 409 M
+0 1198 V
+1.000 UL
+LTb
+3908 409 M
+0 82 V
+1.000 UL
+LTb
+3908 305 M
+( 15) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+3908 1607 M
+0 -82 V
+1.000 UL
+LTa
+4317 409 M
+0 1198 V
+1.000 UL
+LTb
+4317 409 M
+0 82 V
+1.000 UL
+LTb
+4317 305 M
+( 20) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4317 1607 M
+0 -82 V
+1.000 UL
+LTa
+4727 409 M
+0 1198 V
+1.000 UL
+LTb
+4727 409 M
+0 82 V
+1.000 UL
+LTb
+4727 305 M
+( 25) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 1607 M
+0 -82 V
+1.000 UL
+LTa
+2681 1607 M
+2046 0 V
+1.000 UL
+LTb
+2681 1607 M
+82 0 V
+-144 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 1607 M
+-82 0 V
+1.000 UL
+LTa
+2681 1407 M
+2046 0 V
+1.000 UL
+LTb
+2681 1407 M
+82 0 V
+-144 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 1407 M
+-82 0 V
+1.000 UL
+LTa
+2681 1207 M
+2046 0 V
+1.000 UL
+LTb
+2681 1207 M
+82 0 V
+-144 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 1207 M
+-82 0 V
+1.000 UL
+LTa
+2681 1008 M
+2046 0 V
+1.000 UL
+LTb
+2681 1008 M
+82 0 V
+-144 0 R
+(1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 1008 M
+-82 0 V
+1.000 UL
+LTa
+2681 809 M
+2046 0 V
+1.000 UL
+LTb
+2681 809 M
+82 0 V
+-144 0 R
+(100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 809 M
+-82 0 V
+1.000 UL
+LTa
+2681 609 M
+2046 0 V
+1.000 UL
+LTb
+2681 609 M
+82 0 V
+-144 0 R
+(10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 609 M
+-82 0 V
+1.000 UL
+LTa
+2681 409 M
+2046 0 V
+1.000 UL
+LTb
+2681 409 M
+82 0 V
+-144 0 R
+(1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4727 409 M
+-82 0 V
+1.000 UP
+stroke
+grestore % colour palette end
+1.000 UL
+LTb
+gsave %% colour palette begin
+/maxcolors 0 def
+/HSV2RGB {  exch dup 0.0 eq {pop exch pop dup dup} % achromatic gray
+  { /HSVs exch def /HSVv exch def 6.0 mul dup floor dup 3 1 roll sub
+     /HSVf exch def /HSVi exch cvi def /HSVp HSVv 1.0 HSVs sub mul def
+	 /HSVq HSVv 1.0 HSVs HSVf mul sub mul def 
+	 /HSVt HSVv 1.0 HSVs 1.0 HSVf sub mul sub mul def
+	 /HSVi HSVi 6 mod def 0 HSVi eq {HSVv HSVt HSVp}
+	 {1 HSVi eq {HSVq HSVv HSVp}{2 HSVi eq {HSVp HSVv HSVt}
+	 {3 HSVi eq {HSVp HSVq HSVv}{4 HSVi eq {HSVt HSVp HSVv}
+	 {HSVv HSVp HSVq} ifelse} ifelse} ifelse} ifelse} ifelse
+  } ifelse} def
+/Constrain {
+  dup 0 lt {0 exch pop}{dup 1 gt {1 exch pop} if} ifelse} def
+/YIQ2RGB {
+  3 copy -1.702 mul exch -1.105 mul add add Constrain 4 1 roll
+  3 copy -0.647 mul exch -0.272 mul add add Constrain 5 1 roll
+  0.621 mul exch -0.956 mul add add Constrain 3 1 roll } def
+/CMY2RGB {  1 exch sub exch 1 exch sub 3 2 roll 1 exch sub 3 1 roll exch } def
+/XYZ2RGB {  3 copy -0.9017 mul exch -0.1187 mul add exch 0.0585 mul exch add
+  Constrain 4 1 roll 3 copy -0.0279 mul exch 1.999 mul add exch
+  -0.9844 mul add Constrain 5 1 roll -0.2891 mul exch -0.5338 mul add
+  exch 1.91 mul exch add Constrain 3 1 roll} def
+/SelectSpace {ColorSpace (HSV) eq {HSV2RGB}{ColorSpace (XYZ) eq {
+  XYZ2RGB}{ColorSpace (CMY) eq {CMY2RGB}{ColorSpace (YIQ) eq {YIQ2RGB}
+  if} ifelse} ifelse} ifelse} def
+/InterpolatedColor false def
+/cF32 {dup 0.42 le {4 mul} {dup 0.92 le {-2 mul 1.84 add} {0.08 div 11.5 sub} ifelse} ifelse} bind def	% 4x;1;-2x+1.84;x/0.08-11.5
+/cF31 {2 mul 0.84 sub} bind def	% 2*x-0.84
+/cF30 {0.32 div 0.78125 sub} bind def	% x/0.32-0.78125
+/maxcolorsLast {maxcolors 1 sub maxcolors div} def
+/pm3dround {maxcolors 0 gt {dup maxcolorsLast ge {pop 1}
+{maxcolors mul floor maxcolors div} ifelse} if} def
+/pm3dGamma 1.0 1.5 div def
+/ColorSpace (RGB) def
+Color true and { % COLOUR vs. GRAY map
+  InterpolatedColor { %% Interpolation vs. RGB-Formula
+    /g {stroke pm3dround /grayv exch def interpolate
+        SelectSpace setrgbcolor} bind def
+  }{
+  /g {stroke pm3dround dup cF32 Constrain exch dup cF31 Constrain exch cF30 Constrain 
+       SelectSpace setrgbcolor} bind def
+  } ifelse
+}{
+  /g {stroke pm3dround pm3dGamma exp setgray} bind def
+} ifelse
+/h {rlineto rlineto rlineto fill} bind def
+1.000 UL
+LTb
+5024 1607 M
+0 -1198 V
+1.000 UL
+LTb
+7070 409 M
+-2046 0 V
+1.000 UL
+LTb
+5024 1607 M
+1.000 UL
+LTb
+5024 409 M
+LTb
+6047 185 M
+(Depth) Cshow
+LTb
+6046 1727 M
+(max-degree) Cshow
+1.000 UP
+%pm3d_map_begin
+1 g 5023 408 N -82 0 0 60 82 0 h
+1 g 5023 468 N -82 0 0 36 82 0 h
+.6813 g 5023 504 N -82 0 0 24 82 0 h
+.6635 g 5023 528 N -82 0 0 20 82 0 h
+1 g 5023 548 N -82 0 0 16 82 0 h
+.5702 g 5023 564 N -82 0 0 13 82 0 h
+.6287 g 5023 577 N -82 0 0 12 82 0 h
+.6205 g 5023 589 N -82 0 0 10 82 0 h
+.6132 g 5023 599 N -82 0 0 9 82 0 h
+.588 g 5023 608 N -82 0 0 60 82 0 h
+.5531 g 5023 668 N -82 0 0 35 82 0 h
+.5123 g 5023 703 N -82 0 0 25 82 0 h
+.5594 g 5023 728 N -82 0 0 20 82 0 h
+.5238 g 5023 748 N -82 0 0 15 82 0 h
+.5655 g 5023 763 N -82 0 0 14 82 0 h
+.4968 g 5023 777 N -82 0 0 11 82 0 h
+.4944 g 5023 788 N -82 0 0 11 82 0 h
+1 g 5023 799 N -82 0 0 9 82 0 h
+.5618 g 5023 808 N -82 0 0 60 82 0 h
+.6264 g 5023 868 N -82 0 0 35 82 0 h
+.6067 g 5023 903 N -82 0 0 25 82 0 h
+1 g 5023 928 N -82 0 0 19 82 0 h
+.6474 g 5023 947 N -82 0 0 16 82 0 h
+1 g 5023 963 N -82 0 0 14 82 0 h
+1 g 5023 977 N -82 0 0 11 82 0 h
+1 g 5023 988 N -82 0 0 10 82 0 h
+1 g 5023 998 N -82 0 0 9 82 0 h
+1 g 5023 1007 N -82 0 0 61 82 0 h
+1 g 5023 1068 N -82 0 0 35 82 0 h
+1 g 5023 1103 N -82 0 0 25 82 0 h
+1 g 5023 1128 N -82 0 0 19 82 0 h
+1 g 5023 1147 N -82 0 0 16 82 0 h
+1 g 5023 1163 N -82 0 0 13 82 0 h
+1 g 5023 1176 N -82 0 0 12 82 0 h
+1 g 5023 1188 N -82 0 0 10 82 0 h
+1 g 5023 1198 N -82 0 0 9 82 0 h
+1 g 5023 1207 N -82 0 0 60 82 0 h
+1 g 5023 1267 N -82 0 0 36 82 0 h
+1 g 5023 1303 N -82 0 0 25 82 0 h
+1 g 5023 1328 N -82 0 0 19 82 0 h
+1 g 5023 1347 N -82 0 0 16 82 0 h
+1 g 5023 1363 N -82 0 0 13 82 0 h
+1 g 5023 1376 N -82 0 0 12 82 0 h
+1 g 5023 1388 N -82 0 0 10 82 0 h
+1 g 5023 1398 N -82 0 0 9 82 0 h
+1 g 5023 1407 N -82 0 0 60 82 0 h
+1 g 5023 1467 N -82 0 0 35 82 0 h
+1 g 5023 1502 N -82 0 0 25 82 0 h
+1 g 5023 1527 N -82 0 0 20 82 0 h
+1 g 5023 1547 N -82 0 0 15 82 0 h
+1 g 5023 1562 N -82 0 0 14 82 0 h
+1 g 5023 1576 N -82 0 0 11 82 0 h
+1 g 5023 1587 N -82 0 0 11 82 0 h
+1 g 5023 1598 N -82 0 0 9 82 0 h
+1 g 5105 408 N -82 0 0 60 82 0 h
+.4259 g 5105 468 N -82 0 0 36 82 0 h
+.3743 g 5105 504 N -82 0 0 24 82 0 h
+.3534 g 5105 528 N -82 0 0 20 82 0 h
+.3321 g 5105 548 N -82 0 0 16 82 0 h
+.3287 g 5105 564 N -82 0 0 13 82 0 h
+.3268 g 5105 577 N -82 0 0 12 82 0 h
+.3113 g 5105 589 N -82 0 0 10 82 0 h
+.3161 g 5105 599 N -82 0 0 9 82 0 h
+.3119 g 5105 608 N -82 0 0 60 82 0 h
+.3101 g 5105 668 N -82 0 0 35 82 0 h
+.3253 g 5105 703 N -82 0 0 25 82 0 h
+.3349 g 5105 728 N -82 0 0 20 82 0 h
+.3528 g 5105 748 N -82 0 0 15 82 0 h
+.3629 g 5105 763 N -82 0 0 14 82 0 h
+.3837 g 5105 777 N -82 0 0 11 82 0 h
+.3887 g 5105 788 N -82 0 0 11 82 0 h
+.4158 g 5105 799 N -82 0 0 9 82 0 h
+.493 g 5105 808 N -82 0 0 60 82 0 h
+.651 g 5105 868 N -82 0 0 35 82 0 h
+1 g 5105 903 N -82 0 0 25 82 0 h
+1 g 5105 928 N -82 0 0 19 82 0 h
+1 g 5105 947 N -82 0 0 16 82 0 h
+.6315 g 5105 963 N -82 0 0 14 82 0 h
+1 g 5105 977 N -82 0 0 11 82 0 h
+1 g 5105 988 N -82 0 0 10 82 0 h
+1 g 5105 998 N -82 0 0 9 82 0 h
+1 g 5105 1007 N -82 0 0 61 82 0 h
+1 g 5105 1068 N -82 0 0 35 82 0 h
+1 g 5105 1103 N -82 0 0 25 82 0 h
+1 g 5105 1128 N -82 0 0 19 82 0 h
+1 g 5105 1147 N -82 0 0 16 82 0 h
+1 g 5105 1163 N -82 0 0 13 82 0 h
+1 g 5105 1176 N -82 0 0 12 82 0 h
+1 g 5105 1188 N -82 0 0 10 82 0 h
+1 g 5105 1198 N -82 0 0 9 82 0 h
+1 g 5105 1207 N -82 0 0 60 82 0 h
+1 g 5105 1267 N -82 0 0 36 82 0 h
+1 g 5105 1303 N -82 0 0 25 82 0 h
+1 g 5105 1328 N -82 0 0 19 82 0 h
+1 g 5105 1347 N -82 0 0 16 82 0 h
+1 g 5105 1363 N -82 0 0 13 82 0 h
+1 g 5105 1376 N -82 0 0 12 82 0 h
+1 g 5105 1388 N -82 0 0 10 82 0 h
+1 g 5105 1398 N -82 0 0 9 82 0 h
+1 g 5105 1407 N -82 0 0 60 82 0 h
+1 g 5105 1467 N -82 0 0 35 82 0 h
+1 g 5105 1502 N -82 0 0 25 82 0 h
+1 g 5105 1527 N -82 0 0 20 82 0 h
+1 g 5105 1547 N -82 0 0 15 82 0 h
+1 g 5105 1562 N -82 0 0 14 82 0 h
+1 g 5105 1576 N -82 0 0 11 82 0 h
+1 g 5105 1587 N -82 0 0 11 82 0 h
+1 g 5105 1598 N -82 0 0 9 82 0 h
+1 g 5187 408 N -82 0 0 60 82 0 h
+.3358 g 5187 468 N -82 0 0 36 82 0 h
+.2821 g 5187 504 N -82 0 0 24 82 0 h
+.2612 g 5187 528 N -82 0 0 20 82 0 h
+.258 g 5187 548 N -82 0 0 16 82 0 h
+.257 g 5187 564 N -82 0 0 13 82 0 h
+.2553 g 5187 577 N -82 0 0 12 82 0 h
+.2537 g 5187 589 N -82 0 0 10 82 0 h
+.2478 g 5187 599 N -82 0 0 9 82 0 h
+.2743 g 5187 608 N -82 0 0 60 82 0 h
+.3103 g 5187 668 N -82 0 0 35 82 0 h
+.3497 g 5187 703 N -82 0 0 25 82 0 h
+.3827 g 5187 728 N -82 0 0 20 82 0 h
+.4213 g 5187 748 N -82 0 0 15 82 0 h
+.4556 g 5187 763 N -82 0 0 14 82 0 h
+.4977 g 5187 777 N -82 0 0 11 82 0 h
+.5066 g 5187 788 N -82 0 0 11 82 0 h
+.6132 g 5187 799 N -82 0 0 9 82 0 h
+.6287 g 5187 808 N -82 0 0 60 82 0 h
+1 g 5187 868 N -82 0 0 35 82 0 h
+1 g 5187 903 N -82 0 0 25 82 0 h
+1 g 5187 928 N -82 0 0 19 82 0 h
+1 g 5187 947 N -82 0 0 16 82 0 h
+1 g 5187 963 N -82 0 0 14 82 0 h
+1 g 5187 977 N -82 0 0 11 82 0 h
+1 g 5187 988 N -82 0 0 10 82 0 h
+1 g 5187 998 N -82 0 0 9 82 0 h
+1 g 5187 1007 N -82 0 0 61 82 0 h
+1 g 5187 1068 N -82 0 0 35 82 0 h
+1 g 5187 1103 N -82 0 0 25 82 0 h
+1 g 5187 1128 N -82 0 0 19 82 0 h
+1 g 5187 1147 N -82 0 0 16 82 0 h
+1 g 5187 1163 N -82 0 0 13 82 0 h
+1 g 5187 1176 N -82 0 0 12 82 0 h
+1 g 5187 1188 N -82 0 0 10 82 0 h
+1 g 5187 1198 N -82 0 0 9 82 0 h
+1 g 5187 1207 N -82 0 0 60 82 0 h
+1 g 5187 1267 N -82 0 0 36 82 0 h
+1 g 5187 1303 N -82 0 0 25 82 0 h
+1 g 5187 1328 N -82 0 0 19 82 0 h
+1 g 5187 1347 N -82 0 0 16 82 0 h
+1 g 5187 1363 N -82 0 0 13 82 0 h
+1 g 5187 1376 N -82 0 0 12 82 0 h
+1 g 5187 1388 N -82 0 0 10 82 0 h
+1 g 5187 1398 N -82 0 0 9 82 0 h
+1 g 5187 1407 N -82 0 0 60 82 0 h
+1 g 5187 1467 N -82 0 0 35 82 0 h
+1 g 5187 1502 N -82 0 0 25 82 0 h
+1 g 5187 1527 N -82 0 0 20 82 0 h
+1 g 5187 1547 N -82 0 0 15 82 0 h
+1 g 5187 1562 N -82 0 0 14 82 0 h
+1 g 5187 1576 N -82 0 0 11 82 0 h
+1 g 5187 1587 N -82 0 0 11 82 0 h
+1 g 5187 1598 N -82 0 0 9 82 0 h
+1 g 5269 408 N -82 0 0 60 82 0 h
+.3326 g 5269 468 N -82 0 0 36 82 0 h
+.2906 g 5269 504 N -82 0 0 24 82 0 h
+.2794 g 5269 528 N -82 0 0 20 82 0 h
+.2811 g 5269 548 N -82 0 0 16 82 0 h
+.2872 g 5269 564 N -82 0 0 13 82 0 h
+.2958 g 5269 577 N -82 0 0 12 82 0 h
+.2976 g 5269 589 N -82 0 0 10 82 0 h
+.3093 g 5269 599 N -82 0 0 9 82 0 h
+.3509 g 5269 608 N -82 0 0 60 82 0 h
+.4171 g 5269 668 N -82 0 0 35 82 0 h
+.4945 g 5269 703 N -82 0 0 25 82 0 h
+.5318 g 5269 728 N -82 0 0 20 82 0 h
+.5985 g 5269 748 N -82 0 0 15 82 0 h
+1 g 5269 763 N -82 0 0 14 82 0 h
+1 g 5269 777 N -82 0 0 11 82 0 h
+1 g 5269 788 N -82 0 0 11 82 0 h
+1 g 5269 799 N -82 0 0 9 82 0 h
+1 g 5269 808 N -82 0 0 60 82 0 h
+1 g 5269 868 N -82 0 0 35 82 0 h
+1 g 5269 903 N -82 0 0 25 82 0 h
+1 g 5269 928 N -82 0 0 19 82 0 h
+1 g 5269 947 N -82 0 0 16 82 0 h
+1 g 5269 963 N -82 0 0 14 82 0 h
+1 g 5269 977 N -82 0 0 11 82 0 h
+1 g 5269 988 N -82 0 0 10 82 0 h
+1 g 5269 998 N -82 0 0 9 82 0 h
+1 g 5269 1007 N -82 0 0 61 82 0 h
+1 g 5269 1068 N -82 0 0 35 82 0 h
+1 g 5269 1103 N -82 0 0 25 82 0 h
+1 g 5269 1128 N -82 0 0 19 82 0 h
+1 g 5269 1147 N -82 0 0 16 82 0 h
+1 g 5269 1163 N -82 0 0 13 82 0 h
+1 g 5269 1176 N -82 0 0 12 82 0 h
+1 g 5269 1188 N -82 0 0 10 82 0 h
+1 g 5269 1198 N -82 0 0 9 82 0 h
+1 g 5269 1207 N -82 0 0 60 82 0 h
+1 g 5269 1267 N -82 0 0 36 82 0 h
+1 g 5269 1303 N -82 0 0 25 82 0 h
+1 g 5269 1328 N -82 0 0 19 82 0 h
+1 g 5269 1347 N -82 0 0 16 82 0 h
+1 g 5269 1363 N -82 0 0 13 82 0 h
+1 g 5269 1376 N -82 0 0 12 82 0 h
+1 g 5269 1388 N -82 0 0 10 82 0 h
+1 g 5269 1398 N -82 0 0 9 82 0 h
+1 g 5269 1407 N -82 0 0 60 82 0 h
+1 g 5269 1467 N -82 0 0 35 82 0 h
+1 g 5269 1502 N -82 0 0 25 82 0 h
+1 g 5269 1527 N -82 0 0 20 82 0 h
+1 g 5269 1547 N -82 0 0 15 82 0 h
+1 g 5269 1562 N -82 0 0 14 82 0 h
+1 g 5269 1576 N -82 0 0 11 82 0 h
+1 g 5269 1587 N -82 0 0 11 82 0 h
+1 g 5269 1598 N -82 0 0 9 82 0 h
+1 g 5351 408 N -82 0 0 60 82 0 h
+.3806 g 5351 468 N -82 0 0 36 82 0 h
+.3568 g 5351 504 N -82 0 0 24 82 0 h
+.3522 g 5351 528 N -82 0 0 20 82 0 h
+.3597 g 5351 548 N -82 0 0 16 82 0 h
+.3875 g 5351 564 N -82 0 0 13 82 0 h
+.3836 g 5351 577 N -82 0 0 12 82 0 h
+.4116 g 5351 589 N -82 0 0 10 82 0 h
+.4064 g 5351 599 N -82 0 0 9 82 0 h
+.4668 g 5351 608 N -82 0 0 60 82 0 h
+.5958 g 5351 668 N -82 0 0 35 82 0 h
+.6793 g 5351 703 N -82 0 0 25 82 0 h
+1 g 5351 728 N -82 0 0 20 82 0 h
+1 g 5351 748 N -82 0 0 15 82 0 h
+1 g 5351 763 N -82 0 0 14 82 0 h
+1 g 5351 777 N -82 0 0 11 82 0 h
+1 g 5351 788 N -82 0 0 11 82 0 h
+1 g 5351 799 N -82 0 0 9 82 0 h
+1 g 5351 808 N -82 0 0 60 82 0 h
+1 g 5351 868 N -82 0 0 35 82 0 h
+1 g 5351 903 N -82 0 0 25 82 0 h
+1 g 5351 928 N -82 0 0 19 82 0 h
+1 g 5351 947 N -82 0 0 16 82 0 h
+1 g 5351 963 N -82 0 0 14 82 0 h
+1 g 5351 977 N -82 0 0 11 82 0 h
+1 g 5351 988 N -82 0 0 10 82 0 h
+1 g 5351 998 N -82 0 0 9 82 0 h
+1 g 5351 1007 N -82 0 0 61 82 0 h
+1 g 5351 1068 N -82 0 0 35 82 0 h
+1 g 5351 1103 N -82 0 0 25 82 0 h
+1 g 5351 1128 N -82 0 0 19 82 0 h
+1 g 5351 1147 N -82 0 0 16 82 0 h
+1 g 5351 1163 N -82 0 0 13 82 0 h
+1 g 5351 1176 N -82 0 0 12 82 0 h
+1 g 5351 1188 N -82 0 0 10 82 0 h
+1 g 5351 1198 N -82 0 0 9 82 0 h
+1 g 5351 1207 N -82 0 0 60 82 0 h
+1 g 5351 1267 N -82 0 0 36 82 0 h
+1 g 5351 1303 N -82 0 0 25 82 0 h
+1 g 5351 1328 N -82 0 0 19 82 0 h
+1 g 5351 1347 N -82 0 0 16 82 0 h
+1 g 5351 1363 N -82 0 0 13 82 0 h
+1 g 5351 1376 N -82 0 0 12 82 0 h
+1 g 5351 1388 N -82 0 0 10 82 0 h
+1 g 5351 1398 N -82 0 0 9 82 0 h
+1 g 5351 1407 N -82 0 0 60 82 0 h
+1 g 5351 1467 N -82 0 0 35 82 0 h
+1 g 5351 1502 N -82 0 0 25 82 0 h
+1 g 5351 1527 N -82 0 0 20 82 0 h
+1 g 5351 1547 N -82 0 0 15 82 0 h
+1 g 5351 1562 N -82 0 0 14 82 0 h
+1 g 5351 1576 N -82 0 0 11 82 0 h
+1 g 5351 1587 N -82 0 0 11 82 0 h
+1 g 5351 1598 N -82 0 0 9 82 0 h
+1 g 5433 408 N -81 0 0 60 81 0 h
+.4475 g 5433 468 N -81 0 0 36 81 0 h
+.4494 g 5433 504 N -81 0 0 24 81 0 h
+.4484 g 5433 528 N -81 0 0 20 81 0 h
+.4776 g 5433 548 N -81 0 0 16 81 0 h
+.4895 g 5433 564 N -81 0 0 13 81 0 h
+.5176 g 5433 577 N -81 0 0 12 81 0 h
+.5206 g 5433 589 N -81 0 0 10 81 0 h
+.5133 g 5433 599 N -81 0 0 9 81 0 h
+.6261 g 5433 608 N -81 0 0 60 81 0 h
+1 g 5433 668 N -81 0 0 35 81 0 h
+1 g 5433 703 N -81 0 0 25 81 0 h
+1 g 5433 728 N -81 0 0 20 81 0 h
+1 g 5433 748 N -81 0 0 15 81 0 h
+1 g 5433 763 N -81 0 0 14 81 0 h
+1 g 5433 777 N -81 0 0 11 81 0 h
+1 g 5433 788 N -81 0 0 11 81 0 h
+1 g 5433 799 N -81 0 0 9 81 0 h
+1 g 5433 808 N -81 0 0 60 81 0 h
+1 g 5433 868 N -81 0 0 35 81 0 h
+1 g 5433 903 N -81 0 0 25 81 0 h
+1 g 5433 928 N -81 0 0 19 81 0 h
+1 g 5433 947 N -81 0 0 16 81 0 h
+1 g 5433 963 N -81 0 0 14 81 0 h
+1 g 5433 977 N -81 0 0 11 81 0 h
+1 g 5433 988 N -81 0 0 10 81 0 h
+1 g 5433 998 N -81 0 0 9 81 0 h
+1 g 5433 1007 N -81 0 0 61 81 0 h
+1 g 5433 1068 N -81 0 0 35 81 0 h
+1 g 5433 1103 N -81 0 0 25 81 0 h
+1 g 5433 1128 N -81 0 0 19 81 0 h
+1 g 5433 1147 N -81 0 0 16 81 0 h
+1 g 5433 1163 N -81 0 0 13 81 0 h
+1 g 5433 1176 N -81 0 0 12 81 0 h
+1 g 5433 1188 N -81 0 0 10 81 0 h
+1 g 5433 1198 N -81 0 0 9 81 0 h
+1 g 5433 1207 N -81 0 0 60 81 0 h
+1 g 5433 1267 N -81 0 0 36 81 0 h
+1 g 5433 1303 N -81 0 0 25 81 0 h
+1 g 5433 1328 N -81 0 0 19 81 0 h
+1 g 5433 1347 N -81 0 0 16 81 0 h
+1 g 5433 1363 N -81 0 0 13 81 0 h
+1 g 5433 1376 N -81 0 0 12 81 0 h
+1 g 5433 1388 N -81 0 0 10 81 0 h
+1 g 5433 1398 N -81 0 0 9 81 0 h
+1 g 5433 1407 N -81 0 0 60 81 0 h
+1 g 5433 1467 N -81 0 0 35 81 0 h
+1 g 5433 1502 N -81 0 0 25 81 0 h
+1 g 5433 1527 N -81 0 0 20 81 0 h
+1 g 5433 1547 N -81 0 0 15 81 0 h
+1 g 5433 1562 N -81 0 0 14 81 0 h
+1 g 5433 1576 N -81 0 0 11 81 0 h
+1 g 5433 1587 N -81 0 0 11 81 0 h
+1 g 5433 1598 N -81 0 0 9 81 0 h
+1 g 5514 408 N -82 0 0 60 82 0 h
+.5775 g 5514 468 N -82 0 0 36 82 0 h
+.5702 g 5514 504 N -82 0 0 24 82 0 h
+.5523 g 5514 528 N -82 0 0 20 82 0 h
+1 g 5514 548 N -82 0 0 16 82 0 h
+.5702 g 5514 564 N -82 0 0 13 82 0 h
+1 g 5514 577 N -82 0 0 12 82 0 h
+1 g 5514 589 N -82 0 0 10 82 0 h
+.6132 g 5514 599 N -82 0 0 9 82 0 h
+.6813 g 5514 608 N -82 0 0 60 82 0 h
+1 g 5514 668 N -82 0 0 35 82 0 h
+1 g 5514 703 N -82 0 0 25 82 0 h
+1 g 5514 728 N -82 0 0 20 82 0 h
+1 g 5514 748 N -82 0 0 15 82 0 h
+1 g 5514 763 N -82 0 0 14 82 0 h
+1 g 5514 777 N -82 0 0 11 82 0 h
+1 g 5514 788 N -82 0 0 11 82 0 h
+1 g 5514 799 N -82 0 0 9 82 0 h
+1 g 5514 808 N -82 0 0 60 82 0 h
+1 g 5514 868 N -82 0 0 35 82 0 h
+1 g 5514 903 N -82 0 0 25 82 0 h
+1 g 5514 928 N -82 0 0 19 82 0 h
+1 g 5514 947 N -82 0 0 16 82 0 h
+1 g 5514 963 N -82 0 0 14 82 0 h
+1 g 5514 977 N -82 0 0 11 82 0 h
+1 g 5514 988 N -82 0 0 10 82 0 h
+1 g 5514 998 N -82 0 0 9 82 0 h
+1 g 5514 1007 N -82 0 0 61 82 0 h
+1 g 5514 1068 N -82 0 0 35 82 0 h
+1 g 5514 1103 N -82 0 0 25 82 0 h
+1 g 5514 1128 N -82 0 0 19 82 0 h
+1 g 5514 1147 N -82 0 0 16 82 0 h
+1 g 5514 1163 N -82 0 0 13 82 0 h
+1 g 5514 1176 N -82 0 0 12 82 0 h
+1 g 5514 1188 N -82 0 0 10 82 0 h
+1 g 5514 1198 N -82 0 0 9 82 0 h
+1 g 5514 1207 N -82 0 0 60 82 0 h
+1 g 5514 1267 N -82 0 0 36 82 0 h
+1 g 5514 1303 N -82 0 0 25 82 0 h
+1 g 5514 1328 N -82 0 0 19 82 0 h
+1 g 5514 1347 N -82 0 0 16 82 0 h
+1 g 5514 1363 N -82 0 0 13 82 0 h
+1 g 5514 1376 N -82 0 0 12 82 0 h
+1 g 5514 1388 N -82 0 0 10 82 0 h
+1 g 5514 1398 N -82 0 0 9 82 0 h
+1 g 5514 1407 N -82 0 0 60 82 0 h
+1 g 5514 1467 N -82 0 0 35 82 0 h
+1 g 5514 1502 N -82 0 0 25 82 0 h
+1 g 5514 1527 N -82 0 0 20 82 0 h
+1 g 5514 1547 N -82 0 0 15 82 0 h
+1 g 5514 1562 N -82 0 0 14 82 0 h
+1 g 5514 1576 N -82 0 0 11 82 0 h
+1 g 5514 1587 N -82 0 0 11 82 0 h
+1 g 5514 1598 N -82 0 0 9 82 0 h
+1 g 5596 408 N -82 0 0 60 82 0 h
+.6635 g 5596 468 N -82 0 0 36 82 0 h
+.6132 g 5596 504 N -82 0 0 24 82 0 h
+1 g 5596 528 N -82 0 0 20 82 0 h
+1 g 5596 548 N -82 0 0 16 82 0 h
+.6383 g 5596 564 N -82 0 0 13 82 0 h
+1 g 5596 577 N -82 0 0 12 82 0 h
+1 g 5596 589 N -82 0 0 10 82 0 h
+1 g 5596 599 N -82 0 0 9 82 0 h
+1 g 5596 608 N -82 0 0 60 82 0 h
+1 g 5596 668 N -82 0 0 35 82 0 h
+1 g 5596 703 N -82 0 0 25 82 0 h
+1 g 5596 728 N -82 0 0 20 82 0 h
+1 g 5596 748 N -82 0 0 15 82 0 h
+1 g 5596 763 N -82 0 0 14 82 0 h
+1 g 5596 777 N -82 0 0 11 82 0 h
+1 g 5596 788 N -82 0 0 11 82 0 h
+1 g 5596 799 N -82 0 0 9 82 0 h
+1 g 5596 808 N -82 0 0 60 82 0 h
+1 g 5596 868 N -82 0 0 35 82 0 h
+1 g 5596 903 N -82 0 0 25 82 0 h
+1 g 5596 928 N -82 0 0 19 82 0 h
+1 g 5596 947 N -82 0 0 16 82 0 h
+1 g 5596 963 N -82 0 0 14 82 0 h
+1 g 5596 977 N -82 0 0 11 82 0 h
+1 g 5596 988 N -82 0 0 10 82 0 h
+1 g 5596 998 N -82 0 0 9 82 0 h
+1 g 5596 1007 N -82 0 0 61 82 0 h
+1 g 5596 1068 N -82 0 0 35 82 0 h
+1 g 5596 1103 N -82 0 0 25 82 0 h
+1 g 5596 1128 N -82 0 0 19 82 0 h
+1 g 5596 1147 N -82 0 0 16 82 0 h
+1 g 5596 1163 N -82 0 0 13 82 0 h
+1 g 5596 1176 N -82 0 0 12 82 0 h
+1 g 5596 1188 N -82 0 0 10 82 0 h
+1 g 5596 1198 N -82 0 0 9 82 0 h
+1 g 5596 1207 N -82 0 0 60 82 0 h
+1 g 5596 1267 N -82 0 0 36 82 0 h
+1 g 5596 1303 N -82 0 0 25 82 0 h
+1 g 5596 1328 N -82 0 0 19 82 0 h
+1 g 5596 1347 N -82 0 0 16 82 0 h
+1 g 5596 1363 N -82 0 0 13 82 0 h
+1 g 5596 1376 N -82 0 0 12 82 0 h
+1 g 5596 1388 N -82 0 0 10 82 0 h
+1 g 5596 1398 N -82 0 0 9 82 0 h
+1 g 5596 1407 N -82 0 0 60 82 0 h
+1 g 5596 1467 N -82 0 0 35 82 0 h
+1 g 5596 1502 N -82 0 0 25 82 0 h
+1 g 5596 1527 N -82 0 0 20 82 0 h
+1 g 5596 1547 N -82 0 0 15 82 0 h
+1 g 5596 1562 N -82 0 0 14 82 0 h
+1 g 5596 1576 N -82 0 0 11 82 0 h
+1 g 5596 1587 N -82 0 0 11 82 0 h
+1 g 5596 1598 N -82 0 0 9 82 0 h
+1 g 5678 408 N -82 0 0 60 82 0 h
+.7065 g 5678 468 N -82 0 0 36 82 0 h
+1 g 5678 504 N -82 0 0 24 82 0 h
+1 g 5678 528 N -82 0 0 20 82 0 h
+1 g 5678 548 N -82 0 0 16 82 0 h
+1 g 5678 564 N -82 0 0 13 82 0 h
+1 g 5678 577 N -82 0 0 12 82 0 h
+1 g 5678 589 N -82 0 0 10 82 0 h
+1 g 5678 599 N -82 0 0 9 82 0 h
+1 g 5678 608 N -82 0 0 60 82 0 h
+1 g 5678 668 N -82 0 0 35 82 0 h
+1 g 5678 703 N -82 0 0 25 82 0 h
+1 g 5678 728 N -82 0 0 20 82 0 h
+1 g 5678 748 N -82 0 0 15 82 0 h
+1 g 5678 763 N -82 0 0 14 82 0 h
+1 g 5678 777 N -82 0 0 11 82 0 h
+1 g 5678 788 N -82 0 0 11 82 0 h
+1 g 5678 799 N -82 0 0 9 82 0 h
+1 g 5678 808 N -82 0 0 60 82 0 h
+1 g 5678 868 N -82 0 0 35 82 0 h
+1 g 5678 903 N -82 0 0 25 82 0 h
+1 g 5678 928 N -82 0 0 19 82 0 h
+1 g 5678 947 N -82 0 0 16 82 0 h
+1 g 5678 963 N -82 0 0 14 82 0 h
+1 g 5678 977 N -82 0 0 11 82 0 h
+1 g 5678 988 N -82 0 0 10 82 0 h
+1 g 5678 998 N -82 0 0 9 82 0 h
+1 g 5678 1007 N -82 0 0 61 82 0 h
+1 g 5678 1068 N -82 0 0 35 82 0 h
+1 g 5678 1103 N -82 0 0 25 82 0 h
+1 g 5678 1128 N -82 0 0 19 82 0 h
+1 g 5678 1147 N -82 0 0 16 82 0 h
+1 g 5678 1163 N -82 0 0 13 82 0 h
+1 g 5678 1176 N -82 0 0 12 82 0 h
+1 g 5678 1188 N -82 0 0 10 82 0 h
+1 g 5678 1198 N -82 0 0 9 82 0 h
+1 g 5678 1207 N -82 0 0 60 82 0 h
+1 g 5678 1267 N -82 0 0 36 82 0 h
+1 g 5678 1303 N -82 0 0 25 82 0 h
+1 g 5678 1328 N -82 0 0 19 82 0 h
+1 g 5678 1347 N -82 0 0 16 82 0 h
+1 g 5678 1363 N -82 0 0 13 82 0 h
+1 g 5678 1376 N -82 0 0 12 82 0 h
+1 g 5678 1388 N -82 0 0 10 82 0 h
+1 g 5678 1398 N -82 0 0 9 82 0 h
+1 g 5678 1407 N -82 0 0 60 82 0 h
+1 g 5678 1467 N -82 0 0 35 82 0 h
+1 g 5678 1502 N -82 0 0 25 82 0 h
+1 g 5678 1527 N -82 0 0 20 82 0 h
+1 g 5678 1547 N -82 0 0 15 82 0 h
+1 g 5678 1562 N -82 0 0 14 82 0 h
+1 g 5678 1576 N -82 0 0 11 82 0 h
+1 g 5678 1587 N -82 0 0 11 82 0 h
+1 g 5678 1598 N -82 0 0 9 82 0 h
+%pm3d_map_end
+1.000 UL
+LT0
+%pm3d_map_begin
+%pm3d_map_end
+3.000 UL
+LT6
+5023 753 M
+82 -110 V
+82 -54 V
+82 -41 V
+82 -20 V
+82 -24 V
+81 0 V
+82 0 V
+82 -36 V
+%pm3d_map_begin
+%pm3d_map_end
+1.000 UL
+LTb
+5023 787 M
+82 -106 V
+82 -66 V
+82 -42 V
+82 -27 V
+82 -20 V
+81 11 V
+82 -29 V
+82 -40 V
+1.000 UL
+LTb
+7070 409 M
+0 1198 V
+1.000 UL
+LTb
+5024 1607 M
+2046 0 V
+1.000 UL
+LTa
+5024 409 M
+0 1198 V
+1.000 UL
+LTb
+5024 409 M
+0 82 V
+1.000 UL
+LTb
+5024 305 M
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5024 1607 M
+0 -82 V
+1.000 UL
+LTa
+5434 409 M
+0 1198 V
+1.000 UL
+LTb
+5434 409 M
+0 82 V
+1.000 UL
+LTb
+5434 305 M
+( 5) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5434 1607 M
+0 -82 V
+1.000 UL
+LTa
+5843 409 M
+0 1198 V
+1.000 UL
+LTb
+5843 409 M
+0 82 V
+1.000 UL
+LTb
+5843 305 M
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5843 1607 M
+0 -82 V
+1.000 UL
+LTa
+6251 409 M
+0 1198 V
+1.000 UL
+LTb
+6251 409 M
+0 82 V
+1.000 UL
+LTb
+6251 305 M
+( 15) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+6251 1607 M
+0 -82 V
+1.000 UL
+LTa
+6660 409 M
+0 1198 V
+1.000 UL
+LTb
+6660 409 M
+0 82 V
+1.000 UL
+LTb
+6660 305 M
+( 20) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+6660 1607 M
+0 -82 V
+1.000 UL
+LTa
+7070 409 M
+0 1198 V
+1.000 UL
+LTb
+7070 409 M
+0 82 V
+1.000 UL
+LTb
+7070 305 M
+( 25) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 1607 M
+0 -82 V
+1.000 UL
+LTa
+5024 1607 M
+2046 0 V
+1.000 UL
+LTb
+5024 1607 M
+82 0 V
+-144 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 1607 M
+-82 0 V
+1.000 UL
+LTa
+5024 1407 M
+2046 0 V
+1.000 UL
+LTb
+5024 1407 M
+82 0 V
+-144 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 1407 M
+-82 0 V
+1.000 UL
+LTa
+5024 1207 M
+2046 0 V
+1.000 UL
+LTb
+5024 1207 M
+82 0 V
+-144 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 1207 M
+-82 0 V
+1.000 UL
+LTa
+5024 1008 M
+2046 0 V
+1.000 UL
+LTb
+5024 1008 M
+82 0 V
+-144 0 R
+(1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 1008 M
+-82 0 V
+1.000 UL
+LTa
+5024 809 M
+2046 0 V
+1.000 UL
+LTb
+5024 809 M
+82 0 V
+-144 0 R
+(100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 809 M
+-82 0 V
+1.000 UL
+LTa
+5024 609 M
+2046 0 V
+1.000 UL
+LTb
+5024 609 M
+82 0 V
+-144 0 R
+(10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 609 M
+-82 0 V
+1.000 UL
+LTa
+5024 409 M
+2046 0 V
+1.000 UL
+LTb
+5024 409 M
+82 0 V
+-144 0 R
+(1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7070 409 M
+-82 0 V
+1.000 UP
+stroke
+grestore % colour palette end
+1.000 UL
+LTb
+gsave %% colour palette begin
+/maxcolors 0 def
+/HSV2RGB {  exch dup 0.0 eq {pop exch pop dup dup} % achromatic gray
+  { /HSVs exch def /HSVv exch def 6.0 mul dup floor dup 3 1 roll sub
+     /HSVf exch def /HSVi exch cvi def /HSVp HSVv 1.0 HSVs sub mul def
+	 /HSVq HSVv 1.0 HSVs HSVf mul sub mul def 
+	 /HSVt HSVv 1.0 HSVs 1.0 HSVf sub mul sub mul def
+	 /HSVi HSVi 6 mod def 0 HSVi eq {HSVv HSVt HSVp}
+	 {1 HSVi eq {HSVq HSVv HSVp}{2 HSVi eq {HSVp HSVv HSVt}
+	 {3 HSVi eq {HSVp HSVq HSVv}{4 HSVi eq {HSVt HSVp HSVv}
+	 {HSVv HSVp HSVq} ifelse} ifelse} ifelse} ifelse} ifelse
+  } ifelse} def
+/Constrain {
+  dup 0 lt {0 exch pop}{dup 1 gt {1 exch pop} if} ifelse} def
+/YIQ2RGB {
+  3 copy -1.702 mul exch -1.105 mul add add Constrain 4 1 roll
+  3 copy -0.647 mul exch -0.272 mul add add Constrain 5 1 roll
+  0.621 mul exch -0.956 mul add add Constrain 3 1 roll } def
+/CMY2RGB {  1 exch sub exch 1 exch sub 3 2 roll 1 exch sub 3 1 roll exch } def
+/XYZ2RGB {  3 copy -0.9017 mul exch -0.1187 mul add exch 0.0585 mul exch add
+  Constrain 4 1 roll 3 copy -0.0279 mul exch 1.999 mul add exch
+  -0.9844 mul add Constrain 5 1 roll -0.2891 mul exch -0.5338 mul add
+  exch 1.91 mul exch add Constrain 3 1 roll} def
+/SelectSpace {ColorSpace (HSV) eq {HSV2RGB}{ColorSpace (XYZ) eq {
+  XYZ2RGB}{ColorSpace (CMY) eq {CMY2RGB}{ColorSpace (YIQ) eq {YIQ2RGB}
+  if} ifelse} ifelse} ifelse} def
+/InterpolatedColor false def
+/cF32 {dup 0.42 le {4 mul} {dup 0.92 le {-2 mul 1.84 add} {0.08 div 11.5 sub} ifelse} ifelse} bind def	% 4x;1;-2x+1.84;x/0.08-11.5
+/cF31 {2 mul 0.84 sub} bind def	% 2*x-0.84
+/cF30 {0.32 div 0.78125 sub} bind def	% x/0.32-0.78125
+/maxcolorsLast {maxcolors 1 sub maxcolors div} def
+/pm3dround {maxcolors 0 gt {dup maxcolorsLast ge {pop 1}
+{maxcolors mul floor maxcolors div} ifelse} if} def
+/pm3dGamma 1.0 1.5 div def
+/ColorSpace (RGB) def
+Color true and { % COLOUR vs. GRAY map
+  InterpolatedColor { %% Interpolation vs. RGB-Formula
+    /g {stroke pm3dround /grayv exch def interpolate
+        SelectSpace setrgbcolor} bind def
+  }{
+  /g {stroke pm3dround dup cF32 Constrain exch dup cF31 Constrain exch cF30 Constrain 
+       SelectSpace setrgbcolor} bind def
+  } ifelse
+}{
+  /g {stroke pm3dround pm3dGamma exp setgray} bind def
+} ifelse
+/h {rlineto rlineto rlineto fill} bind def
+stroke gsave	%% draw gray scale smooth box
+maxcolors 0 gt {/imax maxcolors def} {/imax 1024 def} ifelse
+9506 872 translate 109 594 scale 0 setlinewidth
+/ystep 1 imax div def /y0 0 def /ii 0 def
+{ 1 y0 sub g 0 y0 N 1 0 V 0 ystep V -1 0 f
+/y0 y0 ystep add def /ii ii 1 add def
+ii imax ge {exit} if } loop
+grestore 0 setgray
+1.000 UL
+LTb
+9506 872 M
+109 0 V
+0 594 V
+-109 0 V
+0 -594 V
+1.000 UL
+LTb
+1.000 UL
+LTb
+9615 872 M
+-63 0 V
+111 0 R
+(1e-7) Lshow
+1.000 UL
+LTb
+9506 872 M
+63 0 V
+46 84 R
+-63 0 V
+111 0 R
+(1e-6) Lshow
+1.000 UL
+LTb
+9506 956 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(1e-5) Lshow
+1.000 UL
+LTb
+9506 1041 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(1e-4) Lshow
+1.000 UL
+LTb
+9506 1126 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(1e-3) Lshow
+1.000 UL
+LTb
+9506 1211 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(0.01) Lshow
+1.000 UL
+LTb
+9506 1296 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(0.1) Lshow
+1.000 UL
+LTb
+9506 1381 M
+63 0 V
+46 85 R
+-63 0 V
+111 0 R
+(1) Lshow
+1.000 UL
+LTb
+9506 1466 M
+63 0 V
+1.000 UL
+LTb
+7368 1607 M
+0 -1198 V
+1.000 UL
+LTb
+9414 409 M
+-2046 0 V
+1.000 UL
+LTb
+7368 1607 M
+1.000 UL
+LTb
+7368 409 M
+LTb
+8391 185 M
+(Depth) Cshow
+LTb
+8390 1727 M
+(min-dom/wdeg) Cshow
+1.000 UP
+%pm3d_map_begin
+1 g 7367 408 N -82 0 0 60 82 0 h
+1 g 7367 468 N -82 0 0 36 82 0 h
+.6443 g 7367 504 N -82 0 0 24 82 0 h
+1 g 7367 528 N -82 0 0 20 82 0 h
+1 g 7367 548 N -82 0 0 16 82 0 h
+.5332 g 7367 564 N -82 0 0 13 82 0 h
+1 g 7367 577 N -82 0 0 12 82 0 h
+1 g 7367 589 N -82 0 0 10 82 0 h
+.5332 g 7367 599 N -82 0 0 9 82 0 h
+.5201 g 7367 608 N -82 0 0 60 82 0 h
+.4818 g 7367 668 N -82 0 0 35 82 0 h
+.4659 g 7367 703 N -82 0 0 25 82 0 h
+.498 g 7367 728 N -82 0 0 20 82 0 h
+.5193 g 7367 748 N -82 0 0 15 82 0 h
+.5558 g 7367 763 N -82 0 0 14 82 0 h
+.5196 g 7367 777 N -82 0 0 11 82 0 h
+.5827 g 7367 788 N -82 0 0 11 82 0 h
+.5069 g 7367 799 N -82 0 0 9 82 0 h
+.5679 g 7367 808 N -82 0 0 60 82 0 h
+1 g 7367 868 N -82 0 0 35 82 0 h
+1 g 7367 903 N -82 0 0 25 82 0 h
+1 g 7367 928 N -82 0 0 19 82 0 h
+1 g 7367 947 N -82 0 0 16 82 0 h
+1 g 7367 963 N -82 0 0 14 82 0 h
+1 g 7367 977 N -82 0 0 11 82 0 h
+1 g 7367 988 N -82 0 0 10 82 0 h
+1 g 7367 998 N -82 0 0 9 82 0 h
+1 g 7367 1007 N -82 0 0 61 82 0 h
+1 g 7367 1068 N -82 0 0 35 82 0 h
+1 g 7367 1103 N -82 0 0 25 82 0 h
+1 g 7367 1128 N -82 0 0 19 82 0 h
+1 g 7367 1147 N -82 0 0 16 82 0 h
+1 g 7367 1163 N -82 0 0 13 82 0 h
+1 g 7367 1176 N -82 0 0 12 82 0 h
+1 g 7367 1188 N -82 0 0 10 82 0 h
+1 g 7367 1198 N -82 0 0 9 82 0 h
+1 g 7367 1207 N -82 0 0 60 82 0 h
+1 g 7367 1267 N -82 0 0 36 82 0 h
+1 g 7367 1303 N -82 0 0 25 82 0 h
+1 g 7367 1328 N -82 0 0 19 82 0 h
+1 g 7367 1347 N -82 0 0 16 82 0 h
+1 g 7367 1363 N -82 0 0 13 82 0 h
+1 g 7367 1376 N -82 0 0 12 82 0 h
+1 g 7367 1388 N -82 0 0 10 82 0 h
+1 g 7367 1398 N -82 0 0 9 82 0 h
+1 g 7367 1407 N -82 0 0 60 82 0 h
+1 g 7367 1467 N -82 0 0 35 82 0 h
+1 g 7367 1502 N -82 0 0 25 82 0 h
+1 g 7367 1527 N -82 0 0 20 82 0 h
+1 g 7367 1547 N -82 0 0 15 82 0 h
+1 g 7367 1562 N -82 0 0 14 82 0 h
+1 g 7367 1576 N -82 0 0 11 82 0 h
+1 g 7367 1587 N -82 0 0 11 82 0 h
+1 g 7367 1598 N -82 0 0 9 82 0 h
+1 g 7449 408 N -82 0 0 60 82 0 h
+.3856 g 7449 468 N -82 0 0 36 82 0 h
+.4446 g 7449 504 N -82 0 0 24 82 0 h
+.348 g 7449 528 N -82 0 0 20 82 0 h
+.3822 g 7449 548 N -82 0 0 16 82 0 h
+.336 g 7449 564 N -82 0 0 13 82 0 h
+.3466 g 7449 577 N -82 0 0 12 82 0 h
+.3408 g 7449 589 N -82 0 0 10 82 0 h
+.331 g 7449 599 N -82 0 0 9 82 0 h
+.3281 g 7449 608 N -82 0 0 60 82 0 h
+.3288 g 7449 668 N -82 0 0 35 82 0 h
+.3537 g 7449 703 N -82 0 0 25 82 0 h
+.3683 g 7449 728 N -82 0 0 20 82 0 h
+.3849 g 7449 748 N -82 0 0 15 82 0 h
+.3985 g 7449 763 N -82 0 0 14 82 0 h
+.4052 g 7449 777 N -82 0 0 11 82 0 h
+.4599 g 7449 788 N -82 0 0 11 82 0 h
+.5305 g 7449 799 N -82 0 0 9 82 0 h
+.5454 g 7449 808 N -82 0 0 60 82 0 h
+1 g 7449 868 N -82 0 0 35 82 0 h
+1 g 7449 903 N -82 0 0 25 82 0 h
+1 g 7449 928 N -82 0 0 19 82 0 h
+1 g 7449 947 N -82 0 0 16 82 0 h
+1 g 7449 963 N -82 0 0 14 82 0 h
+1 g 7449 977 N -82 0 0 11 82 0 h
+1 g 7449 988 N -82 0 0 10 82 0 h
+1 g 7449 998 N -82 0 0 9 82 0 h
+1 g 7449 1007 N -82 0 0 61 82 0 h
+1 g 7449 1068 N -82 0 0 35 82 0 h
+1 g 7449 1103 N -82 0 0 25 82 0 h
+1 g 7449 1128 N -82 0 0 19 82 0 h
+1 g 7449 1147 N -82 0 0 16 82 0 h
+1 g 7449 1163 N -82 0 0 13 82 0 h
+1 g 7449 1176 N -82 0 0 12 82 0 h
+1 g 7449 1188 N -82 0 0 10 82 0 h
+1 g 7449 1198 N -82 0 0 9 82 0 h
+1 g 7449 1207 N -82 0 0 60 82 0 h
+1 g 7449 1267 N -82 0 0 36 82 0 h
+1 g 7449 1303 N -82 0 0 25 82 0 h
+1 g 7449 1328 N -82 0 0 19 82 0 h
+1 g 7449 1347 N -82 0 0 16 82 0 h
+1 g 7449 1363 N -82 0 0 13 82 0 h
+1 g 7449 1376 N -82 0 0 12 82 0 h
+1 g 7449 1388 N -82 0 0 10 82 0 h
+1 g 7449 1398 N -82 0 0 9 82 0 h
+1 g 7449 1407 N -82 0 0 60 82 0 h
+1 g 7449 1467 N -82 0 0 35 82 0 h
+1 g 7449 1502 N -82 0 0 25 82 0 h
+1 g 7449 1527 N -82 0 0 20 82 0 h
+1 g 7449 1547 N -82 0 0 15 82 0 h
+1 g 7449 1562 N -82 0 0 14 82 0 h
+1 g 7449 1576 N -82 0 0 11 82 0 h
+1 g 7449 1587 N -82 0 0 11 82 0 h
+1 g 7449 1598 N -82 0 0 9 82 0 h
+1 g 7531 408 N -82 0 0 60 82 0 h
+.2907 g 7531 468 N -82 0 0 36 82 0 h
+.3499 g 7531 504 N -82 0 0 24 82 0 h
+.2803 g 7531 528 N -82 0 0 20 82 0 h
+.3136 g 7531 548 N -82 0 0 16 82 0 h
+.282 g 7531 564 N -82 0 0 13 82 0 h
+.3042 g 7531 577 N -82 0 0 12 82 0 h
+.281 g 7531 589 N -82 0 0 10 82 0 h
+.2746 g 7531 599 N -82 0 0 9 82 0 h
+.2975 g 7531 608 N -82 0 0 60 82 0 h
+.3228 g 7531 668 N -82 0 0 35 82 0 h
+.3572 g 7531 703 N -82 0 0 25 82 0 h
+.3833 g 7531 728 N -82 0 0 20 82 0 h
+.4289 g 7531 748 N -82 0 0 15 82 0 h
+.4495 g 7531 763 N -82 0 0 14 82 0 h
+.5042 g 7531 777 N -82 0 0 11 82 0 h
+1 g 7531 788 N -82 0 0 11 82 0 h
+1 g 7531 799 N -82 0 0 9 82 0 h
+.7066 g 7531 808 N -82 0 0 60 82 0 h
+.6579 g 7531 868 N -82 0 0 35 82 0 h
+1 g 7531 903 N -82 0 0 25 82 0 h
+1 g 7531 928 N -82 0 0 19 82 0 h
+1 g 7531 947 N -82 0 0 16 82 0 h
+1 g 7531 963 N -82 0 0 14 82 0 h
+1 g 7531 977 N -82 0 0 11 82 0 h
+1 g 7531 988 N -82 0 0 10 82 0 h
+1 g 7531 998 N -82 0 0 9 82 0 h
+1 g 7531 1007 N -82 0 0 61 82 0 h
+1 g 7531 1068 N -82 0 0 35 82 0 h
+1 g 7531 1103 N -82 0 0 25 82 0 h
+1 g 7531 1128 N -82 0 0 19 82 0 h
+1 g 7531 1147 N -82 0 0 16 82 0 h
+1 g 7531 1163 N -82 0 0 13 82 0 h
+1 g 7531 1176 N -82 0 0 12 82 0 h
+1 g 7531 1188 N -82 0 0 10 82 0 h
+1 g 7531 1198 N -82 0 0 9 82 0 h
+1 g 7531 1207 N -82 0 0 60 82 0 h
+1 g 7531 1267 N -82 0 0 36 82 0 h
+1 g 7531 1303 N -82 0 0 25 82 0 h
+1 g 7531 1328 N -82 0 0 19 82 0 h
+1 g 7531 1347 N -82 0 0 16 82 0 h
+1 g 7531 1363 N -82 0 0 13 82 0 h
+1 g 7531 1376 N -82 0 0 12 82 0 h
+1 g 7531 1388 N -82 0 0 10 82 0 h
+1 g 7531 1398 N -82 0 0 9 82 0 h
+1 g 7531 1407 N -82 0 0 60 82 0 h
+1 g 7531 1467 N -82 0 0 35 82 0 h
+1 g 7531 1502 N -82 0 0 25 82 0 h
+1 g 7531 1527 N -82 0 0 20 82 0 h
+1 g 7531 1547 N -82 0 0 15 82 0 h
+1 g 7531 1562 N -82 0 0 14 82 0 h
+1 g 7531 1576 N -82 0 0 11 82 0 h
+1 g 7531 1587 N -82 0 0 11 82 0 h
+1 g 7531 1598 N -82 0 0 9 82 0 h
+1 g 7613 408 N -82 0 0 60 82 0 h
+.264 g 7613 468 N -82 0 0 36 82 0 h
+.333 g 7613 504 N -82 0 0 24 82 0 h
+.2591 g 7613 528 N -82 0 0 20 82 0 h
+.2944 g 7613 548 N -82 0 0 16 82 0 h
+.2658 g 7613 564 N -82 0 0 13 82 0 h
+.287 g 7613 577 N -82 0 0 12 82 0 h
+.2769 g 7613 589 N -82 0 0 10 82 0 h
+.2936 g 7613 599 N -82 0 0 9 82 0 h
+.3083 g 7613 608 N -82 0 0 60 82 0 h
+.3624 g 7613 668 N -82 0 0 35 82 0 h
+.4125 g 7613 703 N -82 0 0 25 82 0 h
+.4587 g 7613 728 N -82 0 0 20 82 0 h
+.6024 g 7613 748 N -82 0 0 15 82 0 h
+.5563 g 7613 763 N -82 0 0 14 82 0 h
+1 g 7613 777 N -82 0 0 11 82 0 h
+1 g 7613 788 N -82 0 0 11 82 0 h
+1 g 7613 799 N -82 0 0 9 82 0 h
+1 g 7613 808 N -82 0 0 60 82 0 h
+1 g 7613 868 N -82 0 0 35 82 0 h
+1 g 7613 903 N -82 0 0 25 82 0 h
+1 g 7613 928 N -82 0 0 19 82 0 h
+1 g 7613 947 N -82 0 0 16 82 0 h
+1 g 7613 963 N -82 0 0 14 82 0 h
+1 g 7613 977 N -82 0 0 11 82 0 h
+1 g 7613 988 N -82 0 0 10 82 0 h
+1 g 7613 998 N -82 0 0 9 82 0 h
+1 g 7613 1007 N -82 0 0 61 82 0 h
+1 g 7613 1068 N -82 0 0 35 82 0 h
+1 g 7613 1103 N -82 0 0 25 82 0 h
+1 g 7613 1128 N -82 0 0 19 82 0 h
+1 g 7613 1147 N -82 0 0 16 82 0 h
+1 g 7613 1163 N -82 0 0 13 82 0 h
+1 g 7613 1176 N -82 0 0 12 82 0 h
+1 g 7613 1188 N -82 0 0 10 82 0 h
+1 g 7613 1198 N -82 0 0 9 82 0 h
+1 g 7613 1207 N -82 0 0 60 82 0 h
+1 g 7613 1267 N -82 0 0 36 82 0 h
+1 g 7613 1303 N -82 0 0 25 82 0 h
+1 g 7613 1328 N -82 0 0 19 82 0 h
+1 g 7613 1347 N -82 0 0 16 82 0 h
+1 g 7613 1363 N -82 0 0 13 82 0 h
+1 g 7613 1376 N -82 0 0 12 82 0 h
+1 g 7613 1388 N -82 0 0 10 82 0 h
+1 g 7613 1398 N -82 0 0 9 82 0 h
+1 g 7613 1407 N -82 0 0 60 82 0 h
+1 g 7613 1467 N -82 0 0 35 82 0 h
+1 g 7613 1502 N -82 0 0 25 82 0 h
+1 g 7613 1527 N -82 0 0 20 82 0 h
+1 g 7613 1547 N -82 0 0 15 82 0 h
+1 g 7613 1562 N -82 0 0 14 82 0 h
+1 g 7613 1576 N -82 0 0 11 82 0 h
+1 g 7613 1587 N -82 0 0 11 82 0 h
+1 g 7613 1598 N -82 0 0 9 82 0 h
+1 g 7695 408 N -82 0 0 60 82 0 h
+.2621 g 7695 468 N -82 0 0 36 82 0 h
+.3235 g 7695 504 N -82 0 0 24 82 0 h
+.2714 g 7695 528 N -82 0 0 20 82 0 h
+.3288 g 7695 548 N -82 0 0 16 82 0 h
+.2842 g 7695 564 N -82 0 0 13 82 0 h
+.3126 g 7695 577 N -82 0 0 12 82 0 h
+.2965 g 7695 589 N -82 0 0 10 82 0 h
+.3162 g 7695 599 N -82 0 0 9 82 0 h
+.3504 g 7695 608 N -82 0 0 60 82 0 h
+.4208 g 7695 668 N -82 0 0 35 82 0 h
+.4783 g 7695 703 N -82 0 0 25 82 0 h
+.5812 g 7695 728 N -82 0 0 20 82 0 h
+.6126 g 7695 748 N -82 0 0 15 82 0 h
+1 g 7695 763 N -82 0 0 14 82 0 h
+1 g 7695 777 N -82 0 0 11 82 0 h
+1 g 7695 788 N -82 0 0 11 82 0 h
+1 g 7695 799 N -82 0 0 9 82 0 h
+1 g 7695 808 N -82 0 0 60 82 0 h
+1 g 7695 868 N -82 0 0 35 82 0 h
+1 g 7695 903 N -82 0 0 25 82 0 h
+1 g 7695 928 N -82 0 0 19 82 0 h
+1 g 7695 947 N -82 0 0 16 82 0 h
+1 g 7695 963 N -82 0 0 14 82 0 h
+1 g 7695 977 N -82 0 0 11 82 0 h
+1 g 7695 988 N -82 0 0 10 82 0 h
+1 g 7695 998 N -82 0 0 9 82 0 h
+1 g 7695 1007 N -82 0 0 61 82 0 h
+1 g 7695 1068 N -82 0 0 35 82 0 h
+1 g 7695 1103 N -82 0 0 25 82 0 h
+1 g 7695 1128 N -82 0 0 19 82 0 h
+1 g 7695 1147 N -82 0 0 16 82 0 h
+1 g 7695 1163 N -82 0 0 13 82 0 h
+1 g 7695 1176 N -82 0 0 12 82 0 h
+1 g 7695 1188 N -82 0 0 10 82 0 h
+1 g 7695 1198 N -82 0 0 9 82 0 h
+1 g 7695 1207 N -82 0 0 60 82 0 h
+1 g 7695 1267 N -82 0 0 36 82 0 h
+1 g 7695 1303 N -82 0 0 25 82 0 h
+1 g 7695 1328 N -82 0 0 19 82 0 h
+1 g 7695 1347 N -82 0 0 16 82 0 h
+1 g 7695 1363 N -82 0 0 13 82 0 h
+1 g 7695 1376 N -82 0 0 12 82 0 h
+1 g 7695 1388 N -82 0 0 10 82 0 h
+1 g 7695 1398 N -82 0 0 9 82 0 h
+1 g 7695 1407 N -82 0 0 60 82 0 h
+1 g 7695 1467 N -82 0 0 35 82 0 h
+1 g 7695 1502 N -82 0 0 25 82 0 h
+1 g 7695 1527 N -82 0 0 20 82 0 h
+1 g 7695 1547 N -82 0 0 15 82 0 h
+1 g 7695 1562 N -82 0 0 14 82 0 h
+1 g 7695 1576 N -82 0 0 11 82 0 h
+1 g 7695 1587 N -82 0 0 11 82 0 h
+1 g 7695 1598 N -82 0 0 9 82 0 h
+1 g 7777 408 N -81 0 0 60 81 0 h
+.2821 g 7777 468 N -81 0 0 36 81 0 h
+.3499 g 7777 504 N -81 0 0 24 81 0 h
+.2971 g 7777 528 N -81 0 0 20 81 0 h
+.3415 g 7777 548 N -81 0 0 16 81 0 h
+.3326 g 7777 564 N -81 0 0 13 81 0 h
+.3377 g 7777 577 N -81 0 0 12 81 0 h
+.3611 g 7777 589 N -81 0 0 10 81 0 h
+.3651 g 7777 599 N -81 0 0 9 81 0 h
+.4215 g 7777 608 N -81 0 0 60 81 0 h
+.4905 g 7777 668 N -81 0 0 35 81 0 h
+1 g 7777 703 N -81 0 0 25 81 0 h
+1 g 7777 728 N -81 0 0 20 81 0 h
+1 g 7777 748 N -81 0 0 15 81 0 h
+1 g 7777 763 N -81 0 0 14 81 0 h
+1 g 7777 777 N -81 0 0 11 81 0 h
+1 g 7777 788 N -81 0 0 11 81 0 h
+1 g 7777 799 N -81 0 0 9 81 0 h
+1 g 7777 808 N -81 0 0 60 81 0 h
+1 g 7777 868 N -81 0 0 35 81 0 h
+1 g 7777 903 N -81 0 0 25 81 0 h
+1 g 7777 928 N -81 0 0 19 81 0 h
+1 g 7777 947 N -81 0 0 16 81 0 h
+1 g 7777 963 N -81 0 0 14 81 0 h
+1 g 7777 977 N -81 0 0 11 81 0 h
+1 g 7777 988 N -81 0 0 10 81 0 h
+1 g 7777 998 N -81 0 0 9 81 0 h
+1 g 7777 1007 N -81 0 0 61 81 0 h
+1 g 7777 1068 N -81 0 0 35 81 0 h
+1 g 7777 1103 N -81 0 0 25 81 0 h
+1 g 7777 1128 N -81 0 0 19 81 0 h
+1 g 7777 1147 N -81 0 0 16 81 0 h
+1 g 7777 1163 N -81 0 0 13 81 0 h
+1 g 7777 1176 N -81 0 0 12 81 0 h
+1 g 7777 1188 N -81 0 0 10 81 0 h
+1 g 7777 1198 N -81 0 0 9 81 0 h
+1 g 7777 1207 N -81 0 0 60 81 0 h
+1 g 7777 1267 N -81 0 0 36 81 0 h
+1 g 7777 1303 N -81 0 0 25 81 0 h
+1 g 7777 1328 N -81 0 0 19 81 0 h
+1 g 7777 1347 N -81 0 0 16 81 0 h
+1 g 7777 1363 N -81 0 0 13 81 0 h
+1 g 7777 1376 N -81 0 0 12 81 0 h
+1 g 7777 1388 N -81 0 0 10 81 0 h
+1 g 7777 1398 N -81 0 0 9 81 0 h
+1 g 7777 1407 N -81 0 0 60 81 0 h
+1 g 7777 1467 N -81 0 0 35 81 0 h
+1 g 7777 1502 N -81 0 0 25 81 0 h
+1 g 7777 1527 N -81 0 0 20 81 0 h
+1 g 7777 1547 N -81 0 0 15 81 0 h
+1 g 7777 1562 N -81 0 0 14 81 0 h
+1 g 7777 1576 N -81 0 0 11 81 0 h
+1 g 7777 1587 N -81 0 0 11 81 0 h
+1 g 7777 1598 N -81 0 0 9 81 0 h
+1 g 7858 408 N -82 0 0 60 82 0 h
+.3048 g 7858 468 N -82 0 0 36 82 0 h
+.3924 g 7858 504 N -82 0 0 24 82 0 h
+.348 g 7858 528 N -82 0 0 20 82 0 h
+.3996 g 7858 548 N -82 0 0 16 82 0 h
+.3992 g 7858 564 N -82 0 0 13 82 0 h
+.4091 g 7858 577 N -82 0 0 12 82 0 h
+.4293 g 7858 589 N -82 0 0 10 82 0 h
+.4471 g 7858 599 N -82 0 0 9 82 0 h
+.5216 g 7858 608 N -82 0 0 60 82 0 h
+.5643 g 7858 668 N -82 0 0 35 82 0 h
+1 g 7858 703 N -82 0 0 25 82 0 h
+1 g 7858 728 N -82 0 0 20 82 0 h
+1 g 7858 748 N -82 0 0 15 82 0 h
+1 g 7858 763 N -82 0 0 14 82 0 h
+1 g 7858 777 N -82 0 0 11 82 0 h
+1 g 7858 788 N -82 0 0 11 82 0 h
+1 g 7858 799 N -82 0 0 9 82 0 h
+1 g 7858 808 N -82 0 0 60 82 0 h
+1 g 7858 868 N -82 0 0 35 82 0 h
+1 g 7858 903 N -82 0 0 25 82 0 h
+1 g 7858 928 N -82 0 0 19 82 0 h
+1 g 7858 947 N -82 0 0 16 82 0 h
+1 g 7858 963 N -82 0 0 14 82 0 h
+1 g 7858 977 N -82 0 0 11 82 0 h
+1 g 7858 988 N -82 0 0 10 82 0 h
+1 g 7858 998 N -82 0 0 9 82 0 h
+1 g 7858 1007 N -82 0 0 61 82 0 h
+1 g 7858 1068 N -82 0 0 35 82 0 h
+1 g 7858 1103 N -82 0 0 25 82 0 h
+1 g 7858 1128 N -82 0 0 19 82 0 h
+1 g 7858 1147 N -82 0 0 16 82 0 h
+1 g 7858 1163 N -82 0 0 13 82 0 h
+1 g 7858 1176 N -82 0 0 12 82 0 h
+1 g 7858 1188 N -82 0 0 10 82 0 h
+1 g 7858 1198 N -82 0 0 9 82 0 h
+1 g 7858 1207 N -82 0 0 60 82 0 h
+1 g 7858 1267 N -82 0 0 36 82 0 h
+1 g 7858 1303 N -82 0 0 25 82 0 h
+1 g 7858 1328 N -82 0 0 19 82 0 h
+1 g 7858 1347 N -82 0 0 16 82 0 h
+1 g 7858 1363 N -82 0 0 13 82 0 h
+1 g 7858 1376 N -82 0 0 12 82 0 h
+1 g 7858 1388 N -82 0 0 10 82 0 h
+1 g 7858 1398 N -82 0 0 9 82 0 h
+1 g 7858 1407 N -82 0 0 60 82 0 h
+1 g 7858 1467 N -82 0 0 35 82 0 h
+1 g 7858 1502 N -82 0 0 25 82 0 h
+1 g 7858 1527 N -82 0 0 20 82 0 h
+1 g 7858 1547 N -82 0 0 15 82 0 h
+1 g 7858 1562 N -82 0 0 14 82 0 h
+1 g 7858 1576 N -82 0 0 11 82 0 h
+1 g 7858 1587 N -82 0 0 11 82 0 h
+1 g 7858 1598 N -82 0 0 9 82 0 h
+1 g 7940 408 N -82 0 0 60 82 0 h
+.3516 g 7940 468 N -82 0 0 36 82 0 h
+.4186 g 7940 504 N -82 0 0 24 82 0 h
+.3838 g 7940 528 N -82 0 0 20 82 0 h
+.4446 g 7940 548 N -82 0 0 16 82 0 h
+.4471 g 7940 564 N -82 0 0 13 82 0 h
+.5236 g 7940 577 N -82 0 0 12 82 0 h
+.5153 g 7940 589 N -82 0 0 10 82 0 h
+.508 g 7940 599 N -82 0 0 9 82 0 h
+.6114 g 7940 608 N -82 0 0 60 82 0 h
+.6664 g 7940 668 N -82 0 0 35 82 0 h
+1 g 7940 703 N -82 0 0 25 82 0 h
+1 g 7940 728 N -82 0 0 20 82 0 h
+1 g 7940 748 N -82 0 0 15 82 0 h
+1 g 7940 763 N -82 0 0 14 82 0 h
+1 g 7940 777 N -82 0 0 11 82 0 h
+1 g 7940 788 N -82 0 0 11 82 0 h
+1 g 7940 799 N -82 0 0 9 82 0 h
+1 g 7940 808 N -82 0 0 60 82 0 h
+1 g 7940 868 N -82 0 0 35 82 0 h
+1 g 7940 903 N -82 0 0 25 82 0 h
+1 g 7940 928 N -82 0 0 19 82 0 h
+1 g 7940 947 N -82 0 0 16 82 0 h
+1 g 7940 963 N -82 0 0 14 82 0 h
+1 g 7940 977 N -82 0 0 11 82 0 h
+1 g 7940 988 N -82 0 0 10 82 0 h
+1 g 7940 998 N -82 0 0 9 82 0 h
+1 g 7940 1007 N -82 0 0 61 82 0 h
+1 g 7940 1068 N -82 0 0 35 82 0 h
+1 g 7940 1103 N -82 0 0 25 82 0 h
+1 g 7940 1128 N -82 0 0 19 82 0 h
+1 g 7940 1147 N -82 0 0 16 82 0 h
+1 g 7940 1163 N -82 0 0 13 82 0 h
+1 g 7940 1176 N -82 0 0 12 82 0 h
+1 g 7940 1188 N -82 0 0 10 82 0 h
+1 g 7940 1198 N -82 0 0 9 82 0 h
+1 g 7940 1207 N -82 0 0 60 82 0 h
+1 g 7940 1267 N -82 0 0 36 82 0 h
+1 g 7940 1303 N -82 0 0 25 82 0 h
+1 g 7940 1328 N -82 0 0 19 82 0 h
+1 g 7940 1347 N -82 0 0 16 82 0 h
+1 g 7940 1363 N -82 0 0 13 82 0 h
+1 g 7940 1376 N -82 0 0 12 82 0 h
+1 g 7940 1388 N -82 0 0 10 82 0 h
+1 g 7940 1398 N -82 0 0 9 82 0 h
+1 g 7940 1407 N -82 0 0 60 82 0 h
+1 g 7940 1467 N -82 0 0 35 82 0 h
+1 g 7940 1502 N -82 0 0 25 82 0 h
+1 g 7940 1527 N -82 0 0 20 82 0 h
+1 g 7940 1547 N -82 0 0 15 82 0 h
+1 g 7940 1562 N -82 0 0 14 82 0 h
+1 g 7940 1576 N -82 0 0 11 82 0 h
+1 g 7940 1587 N -82 0 0 11 82 0 h
+1 g 7940 1598 N -82 0 0 9 82 0 h
+1 g 8022 408 N -82 0 0 60 82 0 h
+.4155 g 8022 468 N -82 0 0 36 82 0 h
+.4955 g 8022 504 N -82 0 0 24 82 0 h
+.4975 g 8022 528 N -82 0 0 20 82 0 h
+.5696 g 8022 548 N -82 0 0 16 82 0 h
+.5583 g 8022 564 N -82 0 0 13 82 0 h
+.5918 g 8022 577 N -82 0 0 12 82 0 h
+.5405 g 8022 589 N -82 0 0 10 82 0 h
+1 g 8022 599 N -82 0 0 9 82 0 h
+.6962 g 8022 608 N -82 0 0 60 82 0 h
+1 g 8022 668 N -82 0 0 35 82 0 h
+1 g 8022 703 N -82 0 0 25 82 0 h
+1 g 8022 728 N -82 0 0 20 82 0 h
+1 g 8022 748 N -82 0 0 15 82 0 h
+1 g 8022 763 N -82 0 0 14 82 0 h
+1 g 8022 777 N -82 0 0 11 82 0 h
+1 g 8022 788 N -82 0 0 11 82 0 h
+1 g 8022 799 N -82 0 0 9 82 0 h
+1 g 8022 808 N -82 0 0 60 82 0 h
+1 g 8022 868 N -82 0 0 35 82 0 h
+1 g 8022 903 N -82 0 0 25 82 0 h
+1 g 8022 928 N -82 0 0 19 82 0 h
+1 g 8022 947 N -82 0 0 16 82 0 h
+1 g 8022 963 N -82 0 0 14 82 0 h
+1 g 8022 977 N -82 0 0 11 82 0 h
+1 g 8022 988 N -82 0 0 10 82 0 h
+1 g 8022 998 N -82 0 0 9 82 0 h
+1 g 8022 1007 N -82 0 0 61 82 0 h
+1 g 8022 1068 N -82 0 0 35 82 0 h
+1 g 8022 1103 N -82 0 0 25 82 0 h
+1 g 8022 1128 N -82 0 0 19 82 0 h
+1 g 8022 1147 N -82 0 0 16 82 0 h
+1 g 8022 1163 N -82 0 0 13 82 0 h
+1 g 8022 1176 N -82 0 0 12 82 0 h
+1 g 8022 1188 N -82 0 0 10 82 0 h
+1 g 8022 1198 N -82 0 0 9 82 0 h
+1 g 8022 1207 N -82 0 0 60 82 0 h
+1 g 8022 1267 N -82 0 0 36 82 0 h
+1 g 8022 1303 N -82 0 0 25 82 0 h
+1 g 8022 1328 N -82 0 0 19 82 0 h
+1 g 8022 1347 N -82 0 0 16 82 0 h
+1 g 8022 1363 N -82 0 0 13 82 0 h
+1 g 8022 1376 N -82 0 0 12 82 0 h
+1 g 8022 1388 N -82 0 0 10 82 0 h
+1 g 8022 1398 N -82 0 0 9 82 0 h
+1 g 8022 1407 N -82 0 0 60 82 0 h
+1 g 8022 1467 N -82 0 0 35 82 0 h
+1 g 8022 1502 N -82 0 0 25 82 0 h
+1 g 8022 1527 N -82 0 0 20 82 0 h
+1 g 8022 1547 N -82 0 0 15 82 0 h
+1 g 8022 1562 N -82 0 0 14 82 0 h
+1 g 8022 1576 N -82 0 0 11 82 0 h
+1 g 8022 1587 N -82 0 0 11 82 0 h
+1 g 8022 1598 N -82 0 0 9 82 0 h
+1 g 8104 408 N -82 0 0 60 82 0 h
+.4901 g 8104 468 N -82 0 0 36 82 0 h
+.6013 g 8104 504 N -82 0 0 24 82 0 h
+.5583 g 8104 528 N -82 0 0 20 82 0 h
+.5445 g 8104 548 N -82 0 0 16 82 0 h
+1 g 8104 564 N -82 0 0 13 82 0 h
+1 g 8104 577 N -82 0 0 12 82 0 h
+1 g 8104 589 N -82 0 0 10 82 0 h
+1 g 8104 599 N -82 0 0 9 82 0 h
+1 g 8104 608 N -82 0 0 60 82 0 h
+1 g 8104 668 N -82 0 0 35 82 0 h
+1 g 8104 703 N -82 0 0 25 82 0 h
+1 g 8104 728 N -82 0 0 20 82 0 h
+1 g 8104 748 N -82 0 0 15 82 0 h
+1 g 8104 763 N -82 0 0 14 82 0 h
+1 g 8104 777 N -82 0 0 11 82 0 h
+1 g 8104 788 N -82 0 0 11 82 0 h
+1 g 8104 799 N -82 0 0 9 82 0 h
+1 g 8104 808 N -82 0 0 60 82 0 h
+1 g 8104 868 N -82 0 0 35 82 0 h
+1 g 8104 903 N -82 0 0 25 82 0 h
+1 g 8104 928 N -82 0 0 19 82 0 h
+1 g 8104 947 N -82 0 0 16 82 0 h
+1 g 8104 963 N -82 0 0 14 82 0 h
+1 g 8104 977 N -82 0 0 11 82 0 h
+1 g 8104 988 N -82 0 0 10 82 0 h
+1 g 8104 998 N -82 0 0 9 82 0 h
+1 g 8104 1007 N -82 0 0 61 82 0 h
+1 g 8104 1068 N -82 0 0 35 82 0 h
+1 g 8104 1103 N -82 0 0 25 82 0 h
+1 g 8104 1128 N -82 0 0 19 82 0 h
+1 g 8104 1147 N -82 0 0 16 82 0 h
+1 g 8104 1163 N -82 0 0 13 82 0 h
+1 g 8104 1176 N -82 0 0 12 82 0 h
+1 g 8104 1188 N -82 0 0 10 82 0 h
+1 g 8104 1198 N -82 0 0 9 82 0 h
+1 g 8104 1207 N -82 0 0 60 82 0 h
+1 g 8104 1267 N -82 0 0 36 82 0 h
+1 g 8104 1303 N -82 0 0 25 82 0 h
+1 g 8104 1328 N -82 0 0 19 82 0 h
+1 g 8104 1347 N -82 0 0 16 82 0 h
+1 g 8104 1363 N -82 0 0 13 82 0 h
+1 g 8104 1376 N -82 0 0 12 82 0 h
+1 g 8104 1388 N -82 0 0 10 82 0 h
+1 g 8104 1398 N -82 0 0 9 82 0 h
+1 g 8104 1407 N -82 0 0 60 82 0 h
+1 g 8104 1467 N -82 0 0 35 82 0 h
+1 g 8104 1502 N -82 0 0 25 82 0 h
+1 g 8104 1527 N -82 0 0 20 82 0 h
+1 g 8104 1547 N -82 0 0 15 82 0 h
+1 g 8104 1562 N -82 0 0 14 82 0 h
+1 g 8104 1576 N -82 0 0 11 82 0 h
+1 g 8104 1587 N -82 0 0 11 82 0 h
+1 g 8104 1598 N -82 0 0 9 82 0 h
+1 g 8186 408 N -82 0 0 60 82 0 h
+.6013 g 8186 468 N -82 0 0 36 82 0 h
+1 g 8186 504 N -82 0 0 24 82 0 h
+1 g 8186 528 N -82 0 0 20 82 0 h
+1 g 8186 548 N -82 0 0 16 82 0 h
+1 g 8186 564 N -82 0 0 13 82 0 h
+1 g 8186 577 N -82 0 0 12 82 0 h
+1 g 8186 589 N -82 0 0 10 82 0 h
+1 g 8186 599 N -82 0 0 9 82 0 h
+1 g 8186 608 N -82 0 0 60 82 0 h
+1 g 8186 668 N -82 0 0 35 82 0 h
+1 g 8186 703 N -82 0 0 25 82 0 h
+1 g 8186 728 N -82 0 0 20 82 0 h
+1 g 8186 748 N -82 0 0 15 82 0 h
+1 g 8186 763 N -82 0 0 14 82 0 h
+1 g 8186 777 N -82 0 0 11 82 0 h
+1 g 8186 788 N -82 0 0 11 82 0 h
+1 g 8186 799 N -82 0 0 9 82 0 h
+1 g 8186 808 N -82 0 0 60 82 0 h
+1 g 8186 868 N -82 0 0 35 82 0 h
+1 g 8186 903 N -82 0 0 25 82 0 h
+1 g 8186 928 N -82 0 0 19 82 0 h
+1 g 8186 947 N -82 0 0 16 82 0 h
+1 g 8186 963 N -82 0 0 14 82 0 h
+1 g 8186 977 N -82 0 0 11 82 0 h
+1 g 8186 988 N -82 0 0 10 82 0 h
+1 g 8186 998 N -82 0 0 9 82 0 h
+1 g 8186 1007 N -82 0 0 61 82 0 h
+1 g 8186 1068 N -82 0 0 35 82 0 h
+1 g 8186 1103 N -82 0 0 25 82 0 h
+1 g 8186 1128 N -82 0 0 19 82 0 h
+1 g 8186 1147 N -82 0 0 16 82 0 h
+1 g 8186 1163 N -82 0 0 13 82 0 h
+1 g 8186 1176 N -82 0 0 12 82 0 h
+1 g 8186 1188 N -82 0 0 10 82 0 h
+1 g 8186 1198 N -82 0 0 9 82 0 h
+1 g 8186 1207 N -82 0 0 60 82 0 h
+1 g 8186 1267 N -82 0 0 36 82 0 h
+1 g 8186 1303 N -82 0 0 25 82 0 h
+1 g 8186 1328 N -82 0 0 19 82 0 h
+1 g 8186 1347 N -82 0 0 16 82 0 h
+1 g 8186 1363 N -82 0 0 13 82 0 h
+1 g 8186 1376 N -82 0 0 12 82 0 h
+1 g 8186 1388 N -82 0 0 10 82 0 h
+1 g 8186 1398 N -82 0 0 9 82 0 h
+1 g 8186 1407 N -82 0 0 60 82 0 h
+1 g 8186 1467 N -82 0 0 35 82 0 h
+1 g 8186 1502 N -82 0 0 25 82 0 h
+1 g 8186 1527 N -82 0 0 20 82 0 h
+1 g 8186 1547 N -82 0 0 15 82 0 h
+1 g 8186 1562 N -82 0 0 14 82 0 h
+1 g 8186 1576 N -82 0 0 11 82 0 h
+1 g 8186 1587 N -82 0 0 11 82 0 h
+1 g 8186 1598 N -82 0 0 9 82 0 h
+1 g 8268 408 N -82 0 0 60 82 0 h
+.6695 g 8268 468 N -82 0 0 36 82 0 h
+1 g 8268 504 N -82 0 0 24 82 0 h
+1 g 8268 528 N -82 0 0 20 82 0 h
+1 g 8268 548 N -82 0 0 16 82 0 h
+1 g 8268 564 N -82 0 0 13 82 0 h
+1 g 8268 577 N -82 0 0 12 82 0 h
+1 g 8268 589 N -82 0 0 10 82 0 h
+1 g 8268 599 N -82 0 0 9 82 0 h
+1 g 8268 608 N -82 0 0 60 82 0 h
+1 g 8268 668 N -82 0 0 35 82 0 h
+1 g 8268 703 N -82 0 0 25 82 0 h
+1 g 8268 728 N -82 0 0 20 82 0 h
+1 g 8268 748 N -82 0 0 15 82 0 h
+1 g 8268 763 N -82 0 0 14 82 0 h
+1 g 8268 777 N -82 0 0 11 82 0 h
+1 g 8268 788 N -82 0 0 11 82 0 h
+1 g 8268 799 N -82 0 0 9 82 0 h
+1 g 8268 808 N -82 0 0 60 82 0 h
+1 g 8268 868 N -82 0 0 35 82 0 h
+1 g 8268 903 N -82 0 0 25 82 0 h
+1 g 8268 928 N -82 0 0 19 82 0 h
+1 g 8268 947 N -82 0 0 16 82 0 h
+1 g 8268 963 N -82 0 0 14 82 0 h
+1 g 8268 977 N -82 0 0 11 82 0 h
+1 g 8268 988 N -82 0 0 10 82 0 h
+1 g 8268 998 N -82 0 0 9 82 0 h
+1 g 8268 1007 N -82 0 0 61 82 0 h
+1 g 8268 1068 N -82 0 0 35 82 0 h
+1 g 8268 1103 N -82 0 0 25 82 0 h
+1 g 8268 1128 N -82 0 0 19 82 0 h
+1 g 8268 1147 N -82 0 0 16 82 0 h
+1 g 8268 1163 N -82 0 0 13 82 0 h
+1 g 8268 1176 N -82 0 0 12 82 0 h
+1 g 8268 1188 N -82 0 0 10 82 0 h
+1 g 8268 1198 N -82 0 0 9 82 0 h
+1 g 8268 1207 N -82 0 0 60 82 0 h
+1 g 8268 1267 N -82 0 0 36 82 0 h
+1 g 8268 1303 N -82 0 0 25 82 0 h
+1 g 8268 1328 N -82 0 0 19 82 0 h
+1 g 8268 1347 N -82 0 0 16 82 0 h
+1 g 8268 1363 N -82 0 0 13 82 0 h
+1 g 8268 1376 N -82 0 0 12 82 0 h
+1 g 8268 1388 N -82 0 0 10 82 0 h
+1 g 8268 1398 N -82 0 0 9 82 0 h
+1 g 8268 1407 N -82 0 0 60 82 0 h
+1 g 8268 1467 N -82 0 0 35 82 0 h
+1 g 8268 1502 N -82 0 0 25 82 0 h
+1 g 8268 1527 N -82 0 0 20 82 0 h
+1 g 8268 1547 N -82 0 0 15 82 0 h
+1 g 8268 1562 N -82 0 0 14 82 0 h
+1 g 8268 1576 N -82 0 0 11 82 0 h
+1 g 8268 1587 N -82 0 0 11 82 0 h
+1 g 8268 1598 N -82 0 0 9 82 0 h
+%pm3d_map_end
+1.000 UL
+LT0
+%pm3d_map_begin
+%pm3d_map_end
+3.000 UL
+LT6
+7367 709 M
+82 -78 V
+82 -42 V
+82 -41 V
+82 -20 V
+82 -24 V
+81 -36 V
+82 0 V
+82 0 V
+82 0 V
+82 0 V
+82 0 V
+%pm3d_map_begin
+%pm3d_map_end
+1.000 UL
+LTb
+7367 733 M
+82 -67 V
+82 -48 V
+82 -35 V
+82 -23 V
+82 -21 V
+81 -22 V
+82 -9 V
+82 -11 V
+82 -4 V
+82 -25 V
+82 0 V
+1.000 UL
+LTb
+9414 409 M
+0 1198 V
+1.000 UL
+LTb
+7368 1607 M
+2046 0 V
+1.000 UL
+LTa
+7368 409 M
+0 1198 V
+1.000 UL
+LTb
+7368 409 M
+0 82 V
+1.000 UL
+LTb
+7368 305 M
+( 0) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7368 1607 M
+0 -82 V
+1.000 UL
+LTa
+7778 409 M
+0 1198 V
+1.000 UL
+LTb
+7778 409 M
+0 82 V
+1.000 UL
+LTb
+7778 305 M
+( 5) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+7778 1607 M
+0 -82 V
+1.000 UL
+LTa
+8187 409 M
+0 1198 V
+1.000 UL
+LTb
+8187 409 M
+0 82 V
+1.000 UL
+LTb
+8187 305 M
+( 10) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+8187 1607 M
+0 -82 V
+1.000 UL
+LTa
+8595 409 M
+0 1198 V
+1.000 UL
+LTb
+8595 409 M
+0 82 V
+1.000 UL
+LTb
+8595 305 M
+( 15) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+8595 1607 M
+0 -82 V
+1.000 UL
+LTa
+9004 409 M
+0 1198 V
+1.000 UL
+LTb
+9004 409 M
+0 82 V
+1.000 UL
+LTb
+9004 305 M
+( 20) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9004 1607 M
+0 -82 V
+1.000 UL
+LTa
+9414 409 M
+0 1198 V
+1.000 UL
+LTb
+9414 409 M
+0 82 V
+1.000 UL
+LTb
+9414 305 M
+( 25) Cshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 1607 M
+0 -82 V
+1.000 UL
+LTa
+7368 1607 M
+2046 0 V
+1.000 UL
+LTb
+7368 1607 M
+82 0 V
+-144 0 R
+(1e+6) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 1607 M
+-82 0 V
+1.000 UL
+LTa
+7368 1407 M
+2046 0 V
+1.000 UL
+LTb
+7368 1407 M
+82 0 V
+-144 0 R
+(1e+5) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 1407 M
+-82 0 V
+1.000 UL
+LTa
+7368 1207 M
+2046 0 V
+1.000 UL
+LTb
+7368 1207 M
+82 0 V
+-144 0 R
+(1e+4) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 1207 M
+-82 0 V
+1.000 UL
+LTa
+7368 1008 M
+2046 0 V
+1.000 UL
+LTb
+7368 1008 M
+82 0 V
+-144 0 R
+(1000) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 1008 M
+-82 0 V
+1.000 UL
+LTa
+7368 809 M
+2046 0 V
+1.000 UL
+LTb
+7368 809 M
+82 0 V
+-144 0 R
+(100) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 809 M
+-82 0 V
+1.000 UL
+LTa
+7368 609 M
+2046 0 V
+1.000 UL
+LTb
+7368 609 M
+82 0 V
+-144 0 R
+(10) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 609 M
+-82 0 V
+1.000 UL
+LTa
+7368 409 M
+2046 0 V
+1.000 UL
+LTb
+7368 409 M
+82 0 V
+-144 0 R
+(1) Rshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+9414 409 M
+-82 0 V
+1.000 UP
+stroke
+grestore % colour palette end
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: sans-serif
+%%Pages: 1

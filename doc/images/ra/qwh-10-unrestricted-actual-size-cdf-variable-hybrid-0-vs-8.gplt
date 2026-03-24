@@ -1,0 +1,53 @@
+set grid
+set terminal postscript eps color landscape "Century Schoolbook" 10
+set logscale x
+set logscale y
+#set xlabel 'Refutation Size'
+#set ylabel 'Probability(Refutation Size > x)'
+set size 0.69, 0.97
+set multiplot
+set size ratio -1
+
+set xtics ("" 1, "" 10, "" 100, "" 1000, "" 10000, "" 100000, "" 1000000)
+
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title 'hybrid=0'
+set ylabel 'min-domain'
+set size 0.52
+set origin 0, 0.47
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domain/actual-size-cdf.txt' title 'max-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/min-domain/actual-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-conflicts' with lines lw 3
+
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set title 'hybrid=8'
+set ylabel ''
+set size 0.52
+set origin 0.36, 0.47
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domain/actual-size-cdf.txt' title 'max-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/min-domain/actual-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-conflicts' with lines lw 3
+
+set xtics rotate (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+
+set ytics  ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title ''
+set ylabel 'min-dom/wdeg'
+set size 0.505
+set origin 0, 0
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'max-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/random/min-domwdeg/actual-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-conflicts' with lines lw 3
+
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set title ''
+set ylabel ''
+set size 0.505
+set origin 0.36, 0
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'max-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/random/min-domwdeg/actual-size-cdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-conflicts' with lines lw 3

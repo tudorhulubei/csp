@@ -1,0 +1,15 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook"
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set logscale cb
+set xlabel "Optimal refutation variables"
+set ylabel "Actual refutation variables"
+set title "min-dom/wdeg"
+set multiplot
+set size 0.97, 1.25
+set origin 0, -0.1
+splot [0:20][20:0]\
+    'queens/20/restricted/min-domwdeg/nsirv-heatmap.txt' notitle with pm3d

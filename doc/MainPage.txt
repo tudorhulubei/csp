@@ -1,0 +1,888 @@
+/** \mainpage
+
+
+\section introduction Introduction
+
+The CSP Library is a set of classes that can be used to efficiently
+represent and solve Constraint Satisfaction Problems (CSPs).
+
+This library is not a general purpose solver.  It does not support
+many features that are useful in representing real life problems (like
+continuous domains, intervals, composite representations, etc).  It is
+however an useful test-bench for experimenting with new algorithms and
+ideas, do performance measurements, etc.  In time, some of the missing
+features might be added, but currently this is a low priority.
+
+The design behind the CSP Library emphasizes flexibility, rather than
+raw performance.  The goal has been to create a library that can be
+easy to use in new experiments, by providing an infrastructure in
+which researchers can play with new algorithms and ideas.  It has not
+been designed to squeeze every single drop of performance out of a
+certain algorithm.
+
+The library implements retraction methods, such as Chronological or
+CBJ.  It can hide parts of a problem and allow search to temporarily
+work on a subproblem.  It allows chaining of any number of heuristics
+for the purpose of breaking ties, as well as multiple constraints
+between the same pair of variables.  It supports global constraints
+and has the ability to create problems with any type of values, not
+just integers.  The library can represent small problems as well as
+large ones and has no artificial limitations implemented solely for
+the purpose of improving performance on certain types of problems or
+benchmarks.  The library sports a sophisticated, low-overhead logging
+mechanism that can be compiled in optimized code with minimal impact.
+All this flexibility comes at a slight cost in performance.  That is
+not to say, however, that the CSP Library is inefficient - it is not.
+However, hand coded algorithms that work on integers only and allocate
+everything statically will probably be faster.
+
+
+
+\section representation Representation
+
+A CSP can be viewed as a collection of values, variables and
+constraints.  Each variable has a domain of values, and a list of
+constraints in which it is involved.  Each constraint contains a list
+of variables that it involves
+
+The library represents values as objects derived from csp::Value,
+variables as objects derived from csp::Variable, constraints as
+objects derived from csp::Constraint, and problems as objects derived
+from csp::Problem.  Each value, variable, and constraint has an id
+that is unique within a problem and can be obtained by calling the
+appropriate id() function.
+
+
+\subsection naming_conventions Naming Conventions
+
+The CSP Library takes advantage of the namespace support in recent
+versions of the GNU C++ Compiler.  All the definitions provided by the
+library are inside the csp namespace (or inside other namespaces
+defined inside it) and therefore you need to explicitly specify the
+correct namespace whenever you need to access something (base classes,
+function templates, etc.).  Alternatively, you can use the "using
+namespace" construct.
+
+This is a current list of namespaces used by the library:
+
+The csp namespace contains the core library objects as well as some
+useful library tools, like bit arrays, a resource usage monitoring
+class, the library logging mechanism, etc.
+
+csp::branchings contains branching methods.
+csp::filters contains filters.
+csp::heuristics::values contains value ordering heuristics.
+csp::heuristics::variables contains variable ordering heuristics.
+csp::heuristics::constraints contains constraint ordering heuristics.
+csp::variables contains different types of CSP variables.
+csp::values contains different types of CSP values.
+
+A typical user-defined CSP variable (provided you need something more
+fancy than the usual csp::Int) looks like this:
+
+\verbatim
+namespace Queens
+{
+    class Variable : public csp::Variable
+    {
+         ...
+    };
+} // namespace Queens
+\endverbatim
+
+Note the definition of the Queens namespace.  While this can be
+omitted in a small program, without it you will pollute the global
+namespace, which is not a good idea.  All the examples provided with
+the CSP Library are defined inside their own namespace.
+
+
+\subsection values Values
+
+Values in the CSP Library are represented as objects derived from
+csp::Value.  The CSP Library comes by default with a set of classes
+(csp::values::Int, csp::values::Long, csp::values::Float,
+csp::values::Double, csp::values::String) that are wrappers for the
+basic C/C++ values (with the exception of the csp::Long class which
+represents a 64bit value regardless of the machine architecture).
+Using these classes is highly recommended.
+
+In your problem representation, you can either use these predefined
+value classes, or define your own.  
+
+
+\subsection variables Variables
+
+Each csp::Variable contains a domain of values, as well as a vector of
+pointers to the csp::Constraint objects in which the variable is
+involved.  The values are stored (as pointers) in an object of type
+csp::Domain, which is derived from the STL container
+std::list<csp::Value*>.  As a result, all the operations provided by
+the list container are also available in the csp::Domain object,
+allowing constant time insertion and removal of elements at the
+beginning or the end, or in the middle.
+
+A variable can be instantiated or not instantiated.  Instantiation is
+done explicitly in the branching method (when a value is assigned to
+it), while de-instantiation is done automatically when search
+backtracks.  Note that while instantiation clearly implies that the
+domain of the variable contains just one value, the fact that the
+domain of a variable contains just one value does not necessarily mean
+that the variable is instantiated - it might be that its domain has
+been reduced to one value.
+
+By default the CSP Library provides a set of classes
+(csp::variables::Int, csp::variables::Long, csp::variables::Float,
+csp::variables::Double, csp::variables::String) that are wrappers for
+the basic C/C++ types.  Using these classes is highly recommended.
+
+\verbatim
+namespace Queens
+{
+    typedef csp::variables::Int Variable;
+} // namespace Queens
+\endverbatim
+
+If your needs are more sophisticated (as it is the case with the
+Queens example, or even more so with the Random problem generator
+example), you can define your own variables:
+
+\verbatim
+namespace Queens {
+    class Variable : public csp::variables::Int
+    {
+      public:
+        Variable(int index);
+        int index() const;
+	...
+      private:
+        int m_index;
+    };
+} // namespace Queens
+\endverbatim
+
+
+\subsection constraints Constraints
+
+Constraints are represented as objects derived from csp::Constraint.
+Each constraint contains a vector of pointers to variables
+(csp::Variable) involved in the constraint.  It provides functions to
+add new variables to the constraint, iterate through the set of
+variables, etc.
+
+This is an example of how to declare a new constraint.  Depending on
+the type of constraint being implemented (binary, global, intensional,
+extensional, etc.) and the type of filter used for a given problem,
+either the check() method or the propagate() methods will have to be
+implemented.  See the discussion in csp::Constraint for more details.
+
+\verbatim
+namespace Queens
+{
+    class Constraint :
+        public csp::Constraint
+    {
+      public:
+        Constraint() : csp::Constraint() { ... }
+        virtual bool check() const { ... }
+        virtual bool propagate(...) { ... }
+    };
+}
+\endverbatim
+
+
+\subsection problems Problems
+
+Constraint satisfaction problems are represented as objects derived
+from the base class csp::Problem.  csp::Problem acts as a database of
+variables and constraints.  Each problem contains two hash tables, one
+with pointers to variables, and one with pointers to constraints.  The
+hashing is based on the object ids.
+
+When a new problem is defined, the constructor should create variables
+and constraints and register them with the csp::Problem object used
+through the csp::Problem::add() functions.
+
+
+\subsection heuristics Heuristics
+
+The library implements ordering heuristics as objects derived from the
+base class csp::OrderingHeuristic.  Value, variable and constraint
+heuristics are derived from the corresponding
+csp::ValueOrderingHeuristic, csp::VariableOrderingHeuristic and
+csp::ConstraintOrderingHeuristic classes, all of which inherit from
+csp::OrderingHeuristic.
+
+The branching method keeps two lists of pointers, one to objects
+implementing variable ordering heuristics and the other one to objects
+implementing value ordering heuristics.
+
+Each ordering heuristic object must provide a select() method that
+will be used during search to select variables and values according to
+the heuristics in place.  The select() method receives a list of
+variables (or domain of values) and returns a list/domain containing
+only the preferred ones.
+
+Heuristics are called in turn, depending on the order in which they
+have been registered.  The select() method of the first heuristic in
+the list gets a list containing all the unassigned variables and
+returns a list of "preferred" variables among those on the list.  The
+resulted list is passed on to the next heuristic, and so on until
+either the list of "preferred" variables shrinks down to one element
+or we run out of heuristics, in which case the first variable in the
+resulting list is selected.  A similar algorithm is used for the
+selection of values.
+
+The CSP Library provides a few general purpose variable and value
+ordering heuristics, defined in the csp::heuristics::variables and
+csp::heuristics::values namespaces.  New ordering heuristics can be
+defined by the user by deriving them from the appropriate base class.
+
+For the Queens example included with the library, the best results are
+obtained by combining two heuristics:
+csp::heuristics::variables::Domain and Queens::MinValue, with
+Queens::MinValue defined in the Queens example as it is specific to
+the Queens problem.
+
+
+\subsection branching_methods Branching Methods
+
+The library comes with most standard branching methods.  However,
+researchers may want to implement new branching methods to experiment
+with various ideas.  The best way to go about implementing a new
+branching method is to start with the existing one.  Since all
+branching methods inherit from csp::Branching, it is a good idea to
+take a look at that class first and familiarize yourself with its
+structure.
+
+Most of the work a branching method must perform is done in
+csp::Branching::branch().  First, you will have to select a variable
+using csp::Branching::selectVariable().  After that you are on your
+own - just decompose the problem in whatever way you want.  Once you
+are done changing the domains of the variables you selected at the
+current level (usually one, but not necessarily so), you need to
+propagate those changes in the rest of the constraint network.  This
+can be done in two ways: through csp::Branching::propagate() or
+through csp::Branching::propagateAndSearch().
+
+csp::Branching::propagate() prunes the domains of the uninstantiated
+variables and then returns, leaving the domains of the variables
+modified (if successful).  You can then perform some additional
+processing at the current depth of the search and do some additional
+propagations if you want.  This is suitable for instance for binary
+branching, where each value that has been tried is removed from the
+domain of the current variable before proceeding with the recursive
+search, and the effects of those removals are cumulated.
+
+csp::Branching::propagateAndSearch() prunes the domains of the
+uninstantiated variables, performs a recursive search, then restores
+everything and returns.
+
+The decomposition is usually done around a variable.  The branching
+method selects a variable and decides how to decompose a problem based
+on the domain of that variable or some other information (while that
+is almost always the case, the CSP Library does not restrict you here
+in any way).  You can select a variable by calling
+csp::Branching::selectVariable().  This function will pick an
+uninstantiated variable based on the current variable ordering
+heuristics, if any (if there are no variable ordering heuristics, the
+an arbitrary uninstantiated variable will be selected).  When a
+variable is no longer needed, it should be unselected by calling
+csp::Branching::unselectVariable().
+
+Some branching methods, such as k-way branching, work by instantiating
+the selected variable, in turn, to each value in its domain and
+solving the resulting sub-problem recursively.  Other decomposition
+algorithms, such as network consistency, split the domain of a
+variable in several smaller sub-domains and then solve the resulting
+sub-problems recursively.  Similar to variables, values are selected
+and unselected using csp::Branching::selectValue() and
+csp::Branching::unselectValue(), respectively.  The value selection
+will be done according to the value ordering heuristics in place.
+
+The next thing you need to know is the role of
+csp::Branching::moreWork().  This function should be called before
+every new recursive search to check whether the search should proceed
+or not.  Reasons for not continuing include timeouts, explicit
+requests from the solution callback to stop, etc.
+
+
+\subsection filters Filters
+
+The core of the filter is the propagate() function.  It takes as
+parameters the list of the variables still uninstantiated at that
+depth as well as a set of changes made to the those variables by the
+branching method.  The job of csp::Filter::propagate() is to make sure
+that the problem is still consistent, i.e. that each constraint in the
+problem can still be satisfied.  Values for which, given the level of
+consistency enforced, csp::Filter::propagate() can demonstrate that
+they do not belong to any solution, should be removed.
+
+The most important thing to remember when implementing a filter is
+that you need to call csp::Variable::saveDiffs() for all the
+uninstantiated variables before you do anything that modifies them.
+If the filtering succeeds (i.e. consistency can be restored) you need
+to call csp::Variable::postponeDiffs() for all the uninstantiated
+variables.  The reason for that is that you want the changes performed
+by the filter to be effective when you branch next time.  After that,
+Variable::restoreState() will restore the domain of the variables.  If
+the filtering fails, then you need to call Variable::restoreDiffs()
+explicitly to restore the domain of all the variables before
+returning from csp::Filter::propagate().
+
+
+\subsection propagate How Propagation Works
+
+There are two ways in which a propagation can occur at a given depth
+in the decomposition.  One is by calling
+csp::Branching::propagateAndSearch(), which will filter the problem,
+then perform a recursive decomposition/search.  After the recursive
+search, the domains of the variables are restored to what they were
+before the call.  The propagation performed in
+csp::Branching::propagateAndSearch() is what we call a restored
+propagation.
+
+The second way in which a propagation can occur is by means of a
+direct call to csp::Branching::propagate().  Such a call will filter
+the problem and, unless unsuccessful, will return *without* restoring
+the domains of the variables - the modifications performed are
+permanent for the current depth.  We call that an unrestored
+propagation.  The only way to restore the domains of the variables is
+by returning to the previous depth of the decomposition (which will
+restore the domains of all the variables to what they were at the
+previous depth, not just before the last successful unrestored
+propagation).  Successive calls to csp::Branching::propagate() at a
+given depth (again, if successful) can perform additional changes to
+the domains of the current and future variables.  All those changes
+are accumulated and will be restored upon return from
+csp::Branching::branch().  That is, there is no way you could
+differentiate between (or have access to) the changes performed by an
+individual unrestored propagations.
+
+The library considers the changes made by succesful unrestored
+propagations as permanent at the current depth, and even though you
+could in theory implement your own mechanism for keeping track of the
+changes made by each succesful unrestored propagation, such a thing
+will confuse the library and result in an undefined behavior.
+
+A final note - unsuccessful propagations always undo whatever changes
+they made.
+
+
+\subsection variable_types Variable Types
+
+Instantiated Variable - a variable whose domain has been reduced to
+one value and has successfully passed through a propagation.
+
+Past Variable - a variable that has been modified at a previous depth
+(but has not necessarily been instantiated).
+
+Current Variable - a variable that has been modified at the current
+depth (possibly instantiated).  If a variable has been modified at the
+current depth and a successful unrestored propagation has been
+executed, then that variable is considered a past variable since its
+domain cannot be restored to what it originally was at the current
+depth without backtracking (returning at the previous depth).
+
+Future Variable - a variable that is not instantiated - i.e. we still
+have to work on it.
+
+Note that as weird as it might sound, a variable can be at the same
+time past, current and future.  That is because nothing in the library
+forces you to instantiate a variable the first time you touch it.  The
+Network Consistency decomposition (NC) is a very good example: suppose
+at depth 0 you choose to decompose around variable X, which has a
+domain of size 8; you split its domain in half, then decompose
+recursively on the first half, then on the second; at depth 1, you
+pick X again - this time its domain is 4; you split it in half, then
+decompose recursively.  As you can see, just before going to depth 2,
+X is a past variable (it has been modified in the past), it is a
+current variable (it has been modified at the current depth), and it
+is a future variable (it will be modified in the future - we are not
+yet done with it since its domain size will be 2 at depth 2).
+
+One rule that you have to respect when decomposing a problem is that
+THE SIZE OF THE DOMAIN CAN ONLY DECREASE.  I cannot emphasize this
+enough - at a given depth, you cannot add to the domain of a variable
+a value that was not there at the time csp::Branching::branch() was
+called for that depth.  You are allowed to do whatever you want with
+the domain of the variable inside csp::Branching::branch(), but wjhen
+you call csp::Branching::propagate(),
+csp::Branching::propagateAndSearch() or return from
+csp::Branching::branch(), the domain of each variable should contain
+all the values it contained at the time csp::Branching::branch() was
+called.  Moreover, if successful unrestored propagations occurred at
+that depth, the domains have to be restored to whatever values they
+had after the last successful unrestored propagation (i.e. you cannot
+place back into the domain of a variable any value that has been
+permanently removed from it at the current depth).  Permanent changes
+are just that: PERMANENT.
+
+So, going back to the issue of domain modifications - those
+modifications are noticed by the library every time you call
+csp::Branching::propagate() of csp::Branching::propagateAndSearch().
+In-between you can do whatever you want, but once you are ready to
+return, call csp::Branching::propagate(), or
+csp::Branching::propagateAndSearch() make sure the domains of all the
+variables respect the above rules.  Wiping out the domain of a
+variable is obviously not allowed either.
+
+
+\subsection transitions Transitions
+
+The following algorithm describes all the transitions possible for a
+variable at a given depth.  Again, the library revises the states of
+the variables before a propagation (be it restored or unrestored).
+
+First, an explanation of terms:
+
+Singleton Variables
+
+A singleton is a variable whose domain has been reduced to a single
+value.  It also refers to variables whose domain contained one value
+upon entry in csp::Branching::branch(), either because the current
+depth is 0 and it so happens that a variable has just one value, or,
+more often, because the domain of a variable has been reduced to one
+value in the propagation performed right before
+csp::Branching::branch().
+
+
+Modified Variables
+
+A modified variable is one whose domain has been modified at the
+current depth, or has been modified since the last successful
+unrestored propagation, but in either case it has NOT been reduced to
+a single value.
+
+
+Unmodified Variables
+
+If there have been successful unrestored propagations at the current
+depth, then an unmodified variable is one whose domain has not been
+modified since the last successful unrestored propagation at this
+depth, or was restored to what it was immediately after the last such
+propagation.
+
+If there have been no successful unrestored propagations at the
+current depth, then an unmodified variable is one whose domain has not
+been modified since csp::Branching::branch() was called at this depth,
+or has been restored to what it was then.
+
+
+Since the library revises the variables in the order singleton,
+modified, unmodified, it follows that an unmodified variable has at
+least two values in its domain (otherwise it would qualify as
+singleton).
+
+And now, the transitions and their effects on the past, current and
+future variable flags when the transition is detected in
+csp::Branching::propagate():
+
+
+Singleton -> Singleton
+\verbatim
+        past    flag: unchanged
+        current flag: on->on
+        future  flag: off->off
+\endverbatim
+
+
+Singleton -> Modified
+\verbatim
+        past    flag: unchanged
+        current flag: on->on
+        future  flag: off->on
+\endverbatim
+
+
+Singleton -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: on->off
+        future  flag: off->on
+\endverbatim
+
+
+Modified -> Singleton
+\verbatim
+        past    flag: unchanged
+        current flag: on->on
+        future  flag: on->off
+\endverbatim
+
+
+Unmodified -> Singleton
+\verbatim
+        past    flag: unchanged
+        current flag: off->on
+        future  flag: on->off
+\endverbatim
+
+
+Modified -> Modified
+\verbatim
+        past    flag: unchanged
+        current flag: on->on
+        future  flag: on->on
+\endverbatim
+
+
+Unmodified -> Modified
+\verbatim
+        past    flag: unchanged
+        current flag: off->on
+        future  flag: on->on
+\endverbatim
+
+
+Modified -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: on->off
+        future  flag: on->on
+\endverbatim
+
+
+Unmodified -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: off->off
+        future  flag: on->on
+\endverbatim
+
+csp::Branching::propagate() modifies the state of the problem
+*without* doing a recursive search (i.e. the changes will remain in
+place), these flags refer to the variables as viewed from the current
+depth.
+
+Note that before entering on a new search, if there are future
+variables whose domains contain a single value (as a result of the
+propagation performed in csp::Branching::propagateAndSearch()) those
+variables can be automatically selected/instantiated and another
+propagation executed.  This way the library can potentially cut the
+depth of the search.  This is an optional feature.
+
+When changes are detected in csp::Branching::propagateAndSearch(), the
+library revises the state of all the variables, enforces consistency,
+and, if successful, branches recursively.  When the recursive
+branching/search ends, the state of all the variables is restored and
+csp::Branching::propagateAndSearch() returns.  Even though the
+transitions occur at depth d they are performed in this case for the
+benefit of depth d+1, and the library marks the variables accordingly
+(i.e. compared to the transitions described for
+csp::Branching::propagate(), these ones are shifted backward in time).
+More explicitly, the transition is between the state of the variable
+at depth d to the state at depth d+1.
+
+Here the transitions are directly from the state the variable was before
+being revisited to the state the variable needs to be on the next depth.
+Basically we only care about the left side of the ->, but we show the
+right side as well, for completeness.
+
+
+Explanatory rules:
+
+1. Nothing is current, because we are computing the state the variable
+   should be in *before* the branching method has a chance to
+   select/modify anything.
+
+2. If a variable becomes a singleton at the current depth, it means it
+   has been modified at the current depth and obviously will be a past
+   variable at the next depth.  It cannot be future, since we are done
+   with it.
+
+3. If a variable becomes modified at the current depth, it means it
+   has been modified at the current depth and obviously will be a past
+   variable at the next depth.  It will also be future, since it is
+   not singleton, i.e. we are not done with it.
+
+4. If a variable is unmodified at the current depth, then its
+   past flag is unchanged.  Its future flag stays on (remember
+   that unmodified implies that the variable has at least two
+   values).
+
+
+Singleton -> Singleton
+\verbatim
+        past    flag: ?->on
+        current flag: on->off
+        future  flag: on->off
+\endverbatim
+
+
+Singleton -> Modified
+\verbatim
+        past    flag: on->on
+        current flag: on->off
+        future  flag: off->on
+\endverbatim
+
+
+Singleton -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: on->off
+        future  flag: on->on
+\endverbatim
+
+
+Modified -> Singleton
+\verbatim
+        past    flag: ?->on
+        current flag: on->off
+        future  flag: on->off
+\endverbatim
+
+
+Unmodified -> Singleton
+\verbatim
+        past    flag: ?->on
+        current flag: off->off
+        future  flag: on->off
+\endverbatim
+
+
+Modified -> Modified
+\verbatim
+        past    flag: ?->on
+        current flag: on->off
+        future  flag: on->on
+\endverbatim
+
+
+Unmodified -> Modified
+\verbatim
+        past    flag: ?->on
+        current flag: off->off
+        future  flag: on->on
+\endverbatim
+
+
+Modified -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: on->off
+        future  flag: on->on
+\endverbatim
+
+
+Unmodified -> Unmodified
+\verbatim
+        past    flag: unchanged
+        current flag: off->off
+        future  flag: on->on
+\endverbatim
+
+Since the transitions occur at the previous depth and are detected
+just before moving to the next depth (before the branching method has
+a chance to select and modify any variable), obviously no variable
+will be marked current initially.
+
+The previous set of transitions is for the case where the propagation
+succeeds.  Unfortunately, we do not know that in advance, and anyway,
+it is simpler to view this as a two steps process.  That is, we first
+update the state of the variables as if they were to remain at the
+same depth, do the propagation, and, if successful, complete the work
+by performing the transitions for the next depth:
+
+All the variables have their current attribute turned off, and those
+that are singleton or modified will become past variables.  The
+singleton variables have their future variable reset.
+
+Singleton:
+\verbatim
+        past    flag: ?->on
+        current flag: on->off
+        future  flag: off->off
+\endverbatim
+
+Modified:
+\verbatim
+        past    flag: ?->on
+        current flag: on->off
+        future  flag: on->on
+\endverbatim
+
+Unmodified:
+\verbatim
+        past    flag: unchanged
+        current flag: off->off
+        future  flag: on->on
+\endverbatim
+
+
+\subsection memory_management Memory Management
+
+Memory management is pretty straightforward.  Variables and
+constraints are allocated in the constructor of the problem you define
+(by deriving from csp::Problem.  The deallocation is done
+automatically in csp::~Problem for performance considerations.  The
+variable implementations included with the library allocate and
+deallocate the Value objects themselves, but derived classes can
+change that, if needed.  For everything else, it is your
+responsibility to deallocate whatever you allocated, as it is
+customary in C++.
+
+
+\subsection predictable_behavior Predictable Behavior
+
+If you want to guarantee a predictable behavior for various algorithms
+in the library, it is important to preserve the order of the values
+and variables in their corresponding lists whenever these lists are
+modified and later restored.
+
+For instance, suppose a variable is involved in 3 constraints (1, 3,
+and 4, in that order).  At some point, the library infers that
+constraint number 4 will always be satisfied and deactivates it.
+Later on, the library backtracks and reactivates it.  It would be best
+if we not only restore the list of constraints to contain 1, 3 and 4,
+but also restore the original order of the constraints in the list.
+While this is irrelevant from a correctness standpoint, it might be
+important when comparing results obtained with the CSP Library with
+results obtained using other implementations of the algorithms, since
+obscure issues like this will clearly affect your results.
+
+Guaranteeing a predictable behavior is however, inefficient and the
+library does not do it by default.  If the variable csp::g_predictable
+is set to `true', then alternate versions of various functions in the
+library are used such that the predictable behavior is enforced.
+
+
+\section naming_scheme Naming Scheme
+
+This section presents the naming scheme used for CSP search algorithms
+by describing them in terms of a branching method combined with an
+algorithm that enforces consistency, a retraction method and various
+ordering heuristics.
+
+The constraint community has been very prolific in creating algorithms
+for solving constraint satisfaction problems (CSPs).  These algorithms
+and their properties are well understood, but their names have
+oftentimes been used to mean different things [1].  This document is
+an attempt at addressing that.
+
+[1] One example that comes to mind is the "Solution Reuse in Dynamic
+Constraint Satisfaction Problems" by Gerard Verfaillie and Thomas
+Schiex, where by "forward-checking" the authors mean the part of the
+algorithm that enforces consistency, when most everybody else in the
+community thinks of "forward-checking" as a search algorithm in its
+own right.  The authors decision to use that name is understandable,
+as the consistency algorithm employed by "forward-checking" search
+does not seem to have a name of its own.
+
+Most CSP search algorithms are a combination of several different
+things: a branching method, a consistency enforcement algorithm (aka
+filter), a retraction method, and various variable and value ordering
+heuristics.
+
+Filters take care of making sure that during search variables contain
+as few unsupported values as possible.  Some consistency algorithms
+are very weak, for instance "backward-checking" ("BC" for short)
+merely verifies that the value to be assigned to the current variable
+is consistent with all previously assigned variables.  More powerful
+consistency algorithms (like the one used in the search algorithm
+known as "forward-checking") can prune from the domain of future
+variables those values that are inconsistent with the value assigned
+to current variables.  We will call this consistency algorithm
+"forward-pruning", "FP" for short.  There is also an entire family of
+arc-consistency algorithms, AC-n, that make sure every value in the
+domain of a variable has a support.  Finally, more computationally
+expensive algorithms can even enforce path-consistency.
+
+The branching method is that part of the search algorithm that decides
+how a problem is split in subproblems and how often consistency is
+restored.
+
+Retraction methods, such as chronological or conflict-directed back
+jumping (CBJ), attempt to optimize search by backtracking directly to
+the most recent point in the search that caused a failure.
+
+The CSP Library makes a clear distinction between these components
+that make up a search algorithm and defines an interface between them
+that allows users to easily combine them into a variety of search
+algorithms.
+
+The most basic branching method is "k-way".  At every depth in the
+search, a variable is selected.  The branching method tries each value
+in the domain of that variable, effectively performing, at every
+depth, n recursive searches on n different subproblems.  Backtracking
+is the search algorithm made up of the "k-way" branching method using
+"backward-checking" before each recursive search to verify
+consistency.
+
+The algorithm known as "forward-checking" uses the exact same
+branching method.  What is different between "backtracking" and
+"forward-checking" is the filter used.  Backtracking checks
+consistency using the "backward-checking" filter.  "Forward-checking"
+enforces consistency using the "forward-pruning" filter.
+
+Following our definition of a search algorithm as including a
+branching method and a filter, we can now define our well known search
+algorithms:
+
+\verbatim
+Branching Method + Consistency Algorithm = Search Algorithm
+k-way            + backward-checking     = backtracking
+k-way            + forward-pruning       = forward-checking
+\endverbatim
+
+A more sophisticated branching method is the one employed by the MAC
+algorithm, which attempts to restore consistency even after a failed
+value has been removed from the domain of the current variable (but
+before another value is selected).  In addition to that, once a value
+fails, rather than selecting another value from the domain of the same
+variable (which is what "k-way" branching would do), the branching
+method used by MAC allows a different variable to be selected.  This
+method of branching is known in the comunity as binary branching.
+
+While the original MAC algorithm used AC-3 as its filter, there is
+nothing that prevents us from combining binary branching with any
+other consistency algorithm.  We could combine it with FP, or even BC.
+And of course, the well known MAC algorithm can be defined as a
+combination of the binary branching method and any of the AC-n
+arc-consistency algorithms/filters:
+
+\verbatim
+Branching Method + Consistency Algorithm = Search Algorithm
+Binary           + AC-1                  = MAC-1
+..               + ....                  = .....
+Binary           + AC-7                  = MAC-7
+\endverbatim
+
+What differentiates MAC from backtracking (aside from the use of a
+different filter) are the two ideas implemented by binary branching.
+These ideas can oftentimes be "ported" to other branching methods,
+such as "local-changes" ("LC"), or to
+"inferred-disjunctive-constraints" ("IDC") [3].
+
+[3] Both "LC" and "IDC" are branching methods, rather than search
+algorithms.  For instance, in order to create a search algorithm that
+uses "LC" as a branching method, we would have to combine it with a
+filter.  In the original LC paper, the experiments described used two
+filters: "BC" and "FP".
+
+These are the names we could use for the resulting search algorithms:
+
+LC+BC: "local-changes" branching with the "backward-checking" filter
+
+LC+FP: "local-changes" branching with the "forward-pruning" filter
+
+LC+AC3: "local-changes" branching with the "AC-3" filter
+
+LCMC+BC: "local-changes" branching enhanced with the binary branching
+ideas and using "backward-checking" as a filter.
+
+LCMC+FP: "local-changes" branching enhanced with the binary branching
+ideas and using "forward-pruning" as a filter.
+
+LCMC+AC3 or LCMAC-3: "local-changes" branching enhanced with the
+binary branching ideas and using "AC-3" as a filter.
+
+It is important to note that "LCMC" is _not_ a combination of 2
+separate branching methods.  "LCMC" is a slight variation of the LC
+branching method that incorporates the two ideas found in binary
+branching.  It can, and it must, just like any other branching method
+described here, be combined with a filter, a retraction and
+(optionally) some variable and value ordering heuristics, to build a
+complete search algorithm.
+
+*/

@@ -1,0 +1,16 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+#set logscale y
+#set xlabel 'Instance Size'
+#set ylabel 'Average # Mistakes'
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+
+set xlabel 'Instance-based Effort (number of nodes)'
+set ylabel "Average Number of Mistakes per Instance"
+plot [:1e+7][:80]\
+    'random/17x8/heatmaps/random/0.840000-0.093750/actual-size-mistakes-average.txt' title 'random @ 0.093750' smooth bezier with lines lw 3,\
+    'random/17x8/heatmaps/random/0.840000-0.250000/actual-size-mistakes-average.txt' title 'random @ 0.250000' smooth bezier with lines lw 3,\
+    'random/17x8/heatmaps/min-domwdeg/0.840000-0.093750/actual-size-mistakes-average.txt' title 'min-dom/wdeg @ 0.093750' smooth bezier with lines lw 3,\
+    'random/17x8/heatmaps/min-domwdeg/0.840000-0.250000/actual-size-mistakes-average.txt' title 'min-dom/wdeg @ 0.250000' smooth bezier with lines lw 3

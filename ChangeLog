@@ -1,0 +1,221 @@
+2004-06-19  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/decompositions/KWay.h: Renamed to KWay from Basic.
+
+2004-02-13  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/filters/AC1.cc (propagate): Fixed to not use variables in
+	the Problem object, but rather the list passed to propagate().
+
+2004-01-30  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/filters/Dummy.h: New filter, doesn't do anything, useful for
+	implementing Generate And Test.
+
+2004-01-22  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/heuristics/values/SolutionProbability.cc: Fixed so that it
+	properly clears the hash of variable domain sizes upon return from
+	select() and before trying out each value.
+
+2004-01-20  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/heuristics/values/Inconsistency.cc: Renamed from
+	MinInconsistency.  Implemented reverse logic.
+
+	* src/heuristics/variables/Degree.h: Renamed from
+	MaxDegree.  Implemented reverse logic.
+
+	* src/heuristics/variables/DomainDegreeRatio.h: Renamed from
+	MinDomainDegree.  Implemented reverse logic.
+
+	* src/heuristics/variables/Domain.cc: Renamed from MinDomain.
+	Implemented the reverse logic as well (max-domain).
+
+	* src/heuristics/variables/SolutionProbability.cc
+	(computeConstraintProbabilities): Fixedd a bug causing new
+	constraint probabilities to fail to get into the hash.
+
+	* src/heuristics/variables/SolutionProbability.h: Renamed from
+	MaxSolutionProbability to reflect the fact that it can now do both
+	Max and Min.
+
+	* src/heuristics/values/SolutionProbability.h: Renamed from
+	MaxSolutionProbability to reflect the fact that it can now do both
+	Max and Min.
+
+2004-01-15  Tudor Hulubei  <tudor@hulubei.net>
+
+	* src/heuristics/variables/SolutionProbability.cc: New,
+	experimental variable ordering heuristic.
+	(computeConstraintProbabilities): Changed to only take into
+	account active constraints.
+
+2004-01-04  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC2000.cc (prune): Fixed a logic bug.
+
+        * src/filters/AC2000.cc (propagate): Fixed a small memory leak.
+
+2004-01-01  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC2001.h: New filter.
+
+        * src/filters/AC2000.h: New filter.
+
+        * src/decompositions/IDC.h: The choice factor is now a constructor
+        parameter.
+
+2003-12-31  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC8.h: New filter, similar to AC-3 but with a queue
+        of variables rather than constraints.
+
+2003-12-11  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/decompositions/MAC.h: Renamed to MC.h in the process of
+        cleaning up the naming scheme.
+
+        * src/decompositions/IDCMAC.h: Renamed to IDCMC.h.  Same reason.
+
+        * src/decompositions/LCMAC.h: Renamed to LCMC.h.  Same reason.
+
+2003-12-08  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC3[p].cc (init): Fixed so that it does the initial
+        filtration on _all_ the variables, rather than _none_.  Damn, how
+        the hell did I miss this?
+
+        * src/filters/AC1.cc (init): Same fix for AC1.
+
+2003-12-04  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/heuristics/variables/MaxDegree.cc: Fixed to keep the lists
+        sorted.
+
+        * src/heuristics/variables/MinDomainDegree.cc: Fixed to keep the
+        lists sorted.
+
+        * src/heuristics/variables/MinDomain.cc: Fixed to keep the lists
+        sorted.
+
+        * src/heuristics/values/MinInconsistency.cc: Fixed to keep the
+        domain sorted.
+
+2003-12-03  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC3.cc (propagate): Fixed so that it doesn't rely
+        anymore on the order in which the variables happen to be listed in
+        the constraint.
+
+2003-11-28  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/decompositions/LC.cc: Added support for selecting a new
+        variable after the current value failed in the current variable.
+
+        * configure.ac.in: If no optimization/debugging flags are given,
+        turn optimizations on.
+
+2003-11-27  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/filters/AC5.cc: Same fixes as for AC-3.
+
+        * src/filters/AC3.h: Fixed so that it doesn't use IDs anymore.
+        * src/filters/AC3.h: Fixed so that it doesn't assume at most one
+        constraint between each pair of variables.
+
+2003-11-25  Tudor Hulubei  <tudor@hulubei.net>
+
+        * configure.ac.in: Renamed all HAVE_ symbols in csp_config.h to
+        CSP_HAVE_ so that we can safely install the header w/o causing
+        trouble in packages including it.
+
+        * autogen.sh: Similar changes.
+
+2003-11-01  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/tools/Resources.cc (printTime): Display milliseconds.
+
+        * src/heuristics/values/MinInconsistency.h: Fixed to use ids
+        properly (used to be implemented as if the problem would allocate
+        ids for all the variables).
+
+2003-10-24  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/tools/Log.h: New file, logging mechanism added.
+
+2003-10-22  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/Makefile.am: Added support for GCC 3.4's precompiled headers
+        feature.
+
+2003-10-21  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/tools/Resources.h: stop() renamed to record(), as it can be
+        called several times.
+
+2003-10-20  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/tools/Resources.h: Almost completely reworked.
+
+2003-10-17  Tudor Hulubei  <tudor@hulubei.net>
+
+        * src/tools/Mutex.h (Mutex): New class.  We'll need this for
+        parallel CSPs and for other things, like logging.
+
+        * The source of the AIEDAM 2003 version of the Goldilocks problem
+        has been added in the doc directory.
+
+        * RPM packages can now be built.
+
+        * Copyright notices fixed everywhere.
+
+2003-10-15  Tudor Hulubei  <tudor@hulubei.net>
+
+        * configure.ac.in: config.h changed to csp_config.h, to avoid
+        confusion when used from an installed directory (there may be
+        several config.h files in the system, we want to make sure csp.h
+        always includes the right one).
+
+        * CSP_INTERNALS added to trigger a certain definition of CSP_API
+        when compiling the library itself, and another one when compiling
+        code that uses the library.
+
+        * CSP_API added to all classes and friends.
+
+2003-10-14  Tudor Hulubei  <tudor@hulubei.net>
+
+        * Makefile.am (MAINTAINERCLEANFILES): Added to better conform to
+        the GNU Standards.
+
+        * autogen.sh: New file, replaces 'prepare'.
+
+        * prepare (DOT_IN_FILES): removed.
+
+1999-08-03  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * The CP'99 version of the Goldilocks paper has been updated based
+        on the reviewers' feedback.
+
+        * Minor fixes to make the library compile with gcc 2.95.
+
+1999-06-26  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * prepare: New file, easing the first steps after a CVS checkout.
+
+1998-11-01  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * src/filters/AC3.cc (filter): Code reorganization.  The queue now
+        contains a structure (AsymmetricConstraint) with both the
+        constraint pointer and the `reversed' flag.  This should make it a
+        lot easier to play with the queue (constraint heuristics & stuff)
+        w/o screwing up.
+
+1998-09-05  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * configure.in: Now able to compile w/o mpi.
+
+1998-03-03  Tudor Hulubei  <tudor@cs.unh.edu>
+
+        * configure.in: make -jN+1 when N processors are detected.
+

@@ -1,0 +1,56 @@
+set grid
+set terminal postscript eps color landscape "Century Schoolbook" 10
+set logscale x
+set logscale y
+#set xlabel 'Refutation Size'
+#set ylabel 'Probability(Refutation Size > x)'
+set size 0.69, 0.97
+set multiplot
+set size ratio -1
+
+set xtics ("" 1, "" 10, "" 100, "" 1000, "" 10000, "" 100000, "" 1000000)
+
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title 'hybrid=0'
+set ylabel 'max-conflicts'
+set size 0.52
+set origin 0, 0.47
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domddeg/actual-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/brelaz/actual-size-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3
+
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set title 'hybrid=8'
+set ylabel ''
+set size 0.52
+set origin 0.36, 0.47
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domddeg/actual-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/brelaz/actual-size-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/max-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3
+
+set xtics rotate (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6)
+
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+set title ''
+set ylabel 'min-conflicts'
+set size 0.505
+set origin 0, 0
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domddeg/actual-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/brelaz/actual-size-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=0/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3
+
+set ytics  ("" 1e-6, "" 1e-5, "" 1e-4, "" 1e-3, "" 1e-2, "" 1e-1, "" 1)
+set ylabel ''
+set size 0.505
+set origin 0.36, 0
+plot [1:1000000][0.000001:1]\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domddeg/actual-size-cdf.txt' title 'min-dom/ddeg' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/brelaz/actual-size-cdf.txt' title 'brelaz' with lines lw 3,\
+    '~/Experiments/qwh/10/modelling/unrestricted/hybrid=8/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg' with lines lw 3

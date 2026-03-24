@@ -1,0 +1,17 @@
+Begin3
+Title:          CSP Library
+Version:        @VERSION@
+Entered-date:   20MAR06
+Description:    CSP is a C++ library can be used to efficiently represent
+                and solve Constraint Satisfaction Problems.  It can also
+                be used in designing and testing new algorithms.
+                The Info/Postscript/HTML documentation is included.
+Keywords:       CSP, constraint satisfaction, solver
+Author:         tudor@hulubei.net (Tudor Hulubei)
+Maintained-by:  tudor@hulubei.net (Tudor Hulubei)
+Primary-site:   http://www.hulubei.net/tudor/csp
+                380k csp-@VERSION@.tar.gz
+Alternate-site:
+Original-site:
+Copying-policy: LGPL
+End

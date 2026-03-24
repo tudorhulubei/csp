@@ -1,0 +1,14 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+#set logscale x
+#set logscale y
+#set size 1, 0.6
+
+#set title 'random'
+set xlabel 'Number of Mistakes'
+set ylabel "PDF"
+plot\
+    '~/Experiments/random/30x10/sparse/random/random/mistakes-pdf.txt' title 'random' with lines lw 3,\
+    '~/Experiments/random/30x10/sparse/random/min-domain/mistakes-pdf.txt' title 'min-domain' with lines lw 3,\
+    '~/Experiments/random/30x10/sparse/random/max-degree/mistakes-pdf.txt' title 'max-ddeg' with linespoints lw 3,\
+    '~/Experiments/random/30x10/sparse/random/min-domwdeg/mistakes-pdf.txt' title 'min-dom/wdeg' with lines lw 3

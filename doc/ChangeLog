@@ -1,0 +1,19 @@
+1999-10-07  Tudor Hulubei  <tudor@cs.unh.edu>
+
+	* texinfo.tex: Updated to version 1999-10-01.07.
+
+1999-08-04  Tudor Hulubei  <tudor@cs.unh.edu>
+
+	* Makefile.am: Added rule to build the CP'99 version of the
+	Goldilocks paper.
+
+1998-09-11  Tudor Hulubei  <tudor@cs.unh.edu>
+
+	* csp.texinfo: Added a chapter on writing filters.
+
+1998-09-10  Tudor Hulubei  <tudor@cs.unh.edu>
+
+	* csp.texinfo: Added a chapter on writing decomposition algorithms.
+
+	* csp.texinfo: Replaced all occurences of "method" with "function" 
+	which is the preferred term in C++.

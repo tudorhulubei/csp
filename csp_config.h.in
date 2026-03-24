@@ -1,0 +1,304 @@
+/* csp_config.h.in.  Generated from configure.ac by autoheader.  */
+
+
+/*
+ * Copyright (C) 1997-1999, 2003-2006 Tudor Hulubei <tudor@hulubei.net>.
+ * $Id: configure.ac.in,v 1.69 2009/05/06 05:33:51 tudor Exp $
+ */
+
+#ifndef _CSP_csp_config_H
+#define _CSP_csp_config_H
+
+
+#include "csp_config_top.h"
+    
+
+/* Define if building universal (internal helper macro) */
+#undef AC_APPLE_UNIVERSAL_BUILD
+
+/* Define to 1 if you have the <cfloat> header file. */
+#undef CSP_HAVE_CFLOAT
+
+/* Define to 1 if you have the <climits> header file. */
+#undef CSP_HAVE_CLIMITS
+
+/* Define to 1 if you have the <cmath> header file. */
+#undef CSP_HAVE_CMATH
+
+/* Define to 1 if you have the <cstddef> header file. */
+#undef CSP_HAVE_CSTDDEF
+
+/* Define to 1 if you have the <dlfcn.h> header file. */
+#undef CSP_HAVE_DLFCN_H
+
+/* Define to 1 if you have the <ext/functional> header file. */
+#undef CSP_HAVE_EXT_FUNCTIONAL
+
+/* Define to 1 if you have the <ext/hash_map> header file. */
+#undef CSP_HAVE_EXT_HASH_MAP
+
+/* Define to 1 if you have the <ext/hash_set> header file. */
+#undef CSP_HAVE_EXT_HASH_SET
+
+/* Define to 1 if you have the `getcwd' function. */
+#undef CSP_HAVE_GETCWD
+
+/* Define to 1 if you have the `gettimeofday' function. */
+#undef CSP_HAVE_GETTIMEOFDAY
+
+/* Define to 1 if you have the <inttypes.h> header file. */
+#undef CSP_HAVE_INTTYPES_H
+
+/* Defined if the GMP library is to be linked in */
+#undef CSP_HAVE_LIBGMP
+
+/* Defined if the GMP C++ library is to be linked in */
+#undef CSP_HAVE_LIBGMPXX
+
+/* Define to 1 if you have the <memory.h> header file. */
+#undef CSP_HAVE_MEMORY_H
+
+/* Define to 1 if you have the <stdexcept> header file. */
+#undef CSP_HAVE_STDEXCEPT
+
+/* Define to 1 if you have the <stdint.h> header file. */
+#undef CSP_HAVE_STDINT_H
+
+/* Define to 1 if you have the <stdlib.h> header file. */
+#undef CSP_HAVE_STDLIB_H
+
+/* Define to 1 if you have the `strcasecmp' function. */
+#undef CSP_HAVE_STRCASECMP
+
+/* Define to 1 if you have the <strings.h> header file. */
+#undef CSP_HAVE_STRINGS_H
+
+/* Define to 1 if you have the <string.h> header file. */
+#undef CSP_HAVE_STRING_H
+
+/* Define to 1 if you have the `strncasecmp' function. */
+#undef CSP_HAVE_STRNCASECMP
+
+/* Define to 1 if you have the `strtod' function. */
+#undef CSP_HAVE_STRTOD
+
+/* Define to 1 if you have the `strtoul' function. */
+#undef CSP_HAVE_STRTOUL
+
+/* Define to 1 if you have the <sys/stat.h> header file. */
+#undef CSP_HAVE_SYS_STAT_H
+
+/* Define to 1 if you have the <sys/time.h> header file. */
+#undef CSP_HAVE_SYS_TIME_H
+
+/* Define to 1 if you have the <sys/types.h> header file. */
+#undef CSP_HAVE_SYS_TYPES_H
+
+/* Define to 1 if you have the <unistd.h> header file. */
+#undef CSP_HAVE_UNISTD_H
+
+/* Define to the sub-directory in which libtool stores uninstalled libraries.
+   */
+#undef LT_OBJDIR
+
+/* Name of package */
+#undef PACKAGE
+
+/* Define to the address where bug reports for this package should be sent. */
+#undef PACKAGE_BUGREPORT
+
+/* Define to the full name of this package. */
+#undef PACKAGE_NAME
+
+/* Define to the full name and version of this package. */
+#undef PACKAGE_STRING
+
+/* Define to the one symbol short name of this package. */
+#undef PACKAGE_TARNAME
+
+/* Define to the home page for this package. */
+#undef PACKAGE_URL
+
+/* Define to the version of this package. */
+#undef PACKAGE_VERSION
+
+/* Define as the return type of signal handlers (`int' or `void'). */
+#undef RETSIGTYPE
+
+/* Define to 1 if you have the ANSI C header files. */
+#undef STDC_HEADERS
+
+/* Define to 1 if you can safely include both <sys/time.h> and <time.h>. */
+#undef TIME_WITH_SYS_TIME
+
+/* Version number of package */
+#undef VERSION
+
+/* Define WORDS_BIGENDIAN to 1 if your processor stores words with the most
+   significant byte first (like Motorola and SPARC, unlike Intel). */
+#if defined AC_APPLE_UNIVERSAL_BUILD
+# if defined __BIG_ENDIAN__
+#  define WORDS_BIGENDIAN 1
+# endif
+#else
+# ifndef WORDS_BIGENDIAN
+#  undef WORDS_BIGENDIAN
+# endif
+#endif
+
+/* Define to `int' if <sys/types.h> does not define. */
+#undef pid_t
+
+/* Define to `unsigned int' if <sys/types.h> does not define. */
+#undef size_t
+
+
+#include "csp_config_bottom.h"
+
+
+#ifdef _AIX
+#include <pthreads.h>
+#endif
+
+#include <sys/types.h>
+
+/* Define to activate GNU extensions.  */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
+/* Define to get MT-safe behavior on many Unices.  */
+#ifndef _REENTRANT
+#define _REENTRANT
+#endif
+
+/* Define to get MT_SAFE behavior on AIX.  */
+#ifndef _THREAD_SAFE
+#define _THREAD_SAFE
+#endif
+
+/* Define to get 64bit I/O support.  */
+#ifndef _LARGEFILE64_SOURCE
+#define _LARGEFILE64_SOURCE
+#endif
+
+
+#ifdef _MSC_VER
+/* Disable a Microsoft Visual C++ warning about debug symbols greater
+   than 255 characters being truncated.  */
+#pragma warning(disable: 4503)
+#pragma warning(disable: 4786)
+
+/* Disable some Microsoft Visual C++ warning about using templates in DLLs.  */
+#pragma warning(disable: 4251)
+#pragma warning(disable: 4275)
+#endif /* _MSC_VER */
+
+
+#ifdef _WIN32
+
+#ifndef longlong
+#define longlong __int64
+#endif /* longlong */
+
+#ifndef ulonglong
+#define ulonglong unsigned __int64
+#endif /* ulonglong */
+
+#ifndef LLN
+#define LLN(x) x##I64
+#endif
+
+#ifndef ULLN
+#define ULLN(x) x##UI64
+#endif
+
+#else /* !_WIN32 */
+
+#ifndef longlong
+#define longlong long long
+#endif /* longlong */
+
+#ifndef ulonglong
+#define ulonglong unsigned long long
+#endif /* ulonglong */
+
+#ifndef LLN
+#define LLN(x) x##LL
+#endif
+
+#ifndef ULLN
+#define ULLN(x) x##ULL
+#endif
+
+#endif /* !_WIN32 */
+
+
+#define LONGLONG_MAX LLN(9223372036854775807)
+#define LONGLONG_MIN (-LONGLONG_MAX - 1)
+#define ULONGLONG_MAX ULLN(18446744073709551615)
+#define ULONGLONG_MIN ULLN(0)
+
+#ifndef SIZE_T_MAX
+#define SIZE_T_MAX (static_cast<size_t>(-1))
+#endif /* !SIZE_T_MAX */
+
+/*
+ * These are some preprocessor symbols that can be used to
+ * differentiate among various systems and compilers:
+ *
+ *   Apple Mac OS X: __APPLE__
+ *   Linux: linux
+ *   Sun Solaris: sun
+ *   HP-UX: hpux
+ *   AIX: _AIX
+ *   Microsoft Windows: _WIN32
+ *   Cygwin: __CYGWIN__
+ *   GNU C Compiler: __GNUC__
+ *   GNU C++ Compiler: __GNUG__
+ *   Intel C Compiler: __ICC
+ *   Microsoft Visual C++: _MSC_VER
+ */
+
+/* GNU C++ defines STL extensions in the __gnu_cxx namespace, whereas
+   Microsoft Visual C++ defines them in the stdext namespace.  No biggie.  */
+#ifdef _WIN32
+#define stlext stdext
+#else
+#define stlext __gnu_cxx
+#endif /* !_WIN32 */
+
+
+/*
+ * If this package is a library that exports functions, this code will
+ * cause them to apear to the outside world as being imported from a
+ * DLL, while the code inside this module will see them as exported.
+ * The CSP_INTERNALS symbol shouldn't be defined in any
+ * other module.
+ */
+#ifdef _WIN32
+/* Under Windows no symbols are exported unless explicitly requested.  */
+#ifdef CSP_INTERNALS
+#define CSP_API __declspec(dllexport)
+#define CSP_API_TEMPLATE
+#else  /* !CSP_INTERNALS */
+#define CSP_API __declspec(dllimport)
+#define CSP_API_TEMPLATE extern
+#endif /* !CSP_INTERNALS */
+#else  /* !_WIN32 */
+/* Unix exports all symbols by default.  */
+#define CSP_API
+#define CSP_API_TEMPLATE
+#endif /* !_WIN32 */
+
+/* Define if the GNU CGI library (CGICC) is installed.  */
+#undef CSP_HAVE_CGI
+
+/* Define if the MPI library is installed.  */
+#undef CSP_HAVE_MPI
+
+#endif /* _CSP_csp_config_H */
+
+/* Local Variables: */
+/* mode: C++ */
+/* End: */

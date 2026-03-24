@@ -1,0 +1,48 @@
+set grid
+set terminal postscript eps color portrait "Century Schoolbook" 9
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set multiplot
+#set size ratio -1
+set size 0.55, 0.43
+set logscale cb
+
+set ylabel "Actual refutation variables"
+set title "random"
+set origin 0, 0.66
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/random/nsirv-heatmap.txt' notitle with pm3d
+
+set title "min-domain"
+set origin 0.5, 0.66
+unset ylabel
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/min-domain/nsirv-heatmap.txt' notitle with pm3d
+
+set ylabel "Actual refutation variables"
+set title "max-ddeg"
+set origin 0, 0.33
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/max-degree/nsirv-heatmap.txt' notitle with pm3d
+
+set title "brelaz"
+set origin 0.5, 0.33
+unset ylabel
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/brelaz/nsirv-heatmap.txt' notitle with pm3d
+
+set xlabel "Optimal refutation variables"
+
+set title "min-dom/ddeg"
+set origin 0, 0
+set ylabel "Actual refutation variables"
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/min-domdeg/nsirv-heatmap.txt' notitle with pm3d
+
+set title "min-dom/wdeg"
+set origin 0.5, 0
+unset ylabel
+splot [0:20][20:0]\
+    'random/15x10/T0.31/restricted/min-domwdeg/nsirv-heatmap.txt' notitle with pm3d

@@ -1,0 +1,364 @@
+% This file is UTF-8 encoded.
+
+\typeout{Heavy-tailed Runtime Distributions: Heuristics, Models and Optimal Refutations}
+
+\documentclass[24pt, landscape, a0]{a0poster}
+\usepackage{times,colordvi,amsmath,epsfig,float,color,multicol,subfigure}
+\usepackage[latin1]{inputenc}
+\addtolength{\textwidth}{1cm}
+\addtolength{\oddsidemargin}{-1cm}
+\setlength{\columnsep}{3cm}
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{2ex}
+\pagestyle{empty}
+\renewcommand{\familydefault}{phv}
+
+
+\definecolor{NTNUBlue}{rgb}{0.0470,0,0.5294}
+
+\makeatletter
+
+\renewcommand{\section}{\@startsection
+        {section}%                          % the name
+        {1}%                                % the level
+        {0mm}%                              % the indent
+        {-\baselineskip}%                   % the beforeskip
+        {1mm}%                              % the afterskip
+        {\LARGE\color{NTNUBlue}\bfseries}}% % the style
+
+\renewcommand{\subsection}{\@startsection
+        {subsection}%                       % the name
+        {2}%                                % the level
+        {0mm}%                              % the indent
+        {-0.9\baselineskip}%                % the beforeskip
+        {1mm}%                              % the afterskip
+        {\Large\color{NTNUBlue}\bfseries}}% % the style
+\renewcommand{\subsubsection}{\@startsection
+        {subsubsection}%                    % the name
+        {3}%                                % the level
+        {0mm}%                              % the indent
+        {-0.7\baselineskip}%                % the beforeskip
+        {1mm}%                              % the afterskip
+        {\large\color{NTNUBlue}\bfseries}}% % the style
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+
+\parbox{1\textwidth}{
+   \begin{center}
+     \textrm{
+     {\veryHuge Heavy-tailed Runtime Distributions: Heuristics, Models and Optimal Refutations}\\[1ex]
+    \bigskip
+     {\LARGE Tudor Hulubei and Barry O'Sullivan}\\[1ex]
+     {\LARGE Cork Constraint Computation Centre, Ireland}\\[1ex]
+%     {\LARGE Department of Computer Science}\\[1ex]
+%     {\LARGE University College Cork}\\[1ex]
+     {\Large \texttt{tudor@hulubei.net, b.osullivan@4c.ucc.ie}}\\[1ex]}
+   \end{center}
+  }
+
+\begin{multicols}{3}
+
+
+%\documentclass{llncs}
+%\usepackage{graphicx}
+%\usepackage[mathcal]{eucal}
+%\usepackage{times}
+%\usepackage{amstext}
+%\usepackage[small]{caption}
+%\usepackage[bf]{subfigure}
+%\usepackage{citesort} % Breaks hyperref.
+
+\def\defs{\mathrel{\hat{=}}}
+\newcommand{\ac}{\textsc{ac}}
+\newcommand{\mac}{\textsc{mac}}
+\newcommand{\qcp}{\textsc{qcp}}
+\newcommand{\qwh}{\textsc{qwh}}
+\newcommand{\qwhten}{\textsc{qwh}-10}
+\newcommand{\sat}{\textsc{sat}}
+\newcommand{\csp}{\textsc{csp}}
+\newcommand{\csps}{\textsc{csp}s}
+
+
+% Margin comments - Barry O'Sullivan.
+\newcommand{\barry}[2][Barry]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% Margin comments - Tudor Hulubei.
+\newcommand{\tudor}[2][Tudor]
+{$^{\fboxsep=1pt\fbox{\tiny #1}}$%
+\marginpar{\fbox{\parbox[t]{\marginparwidth}{\tiny #2}}}}
+
+% \newtheorem{definition}{Definition}
+
+
+\section{Introduction}
+\large
+
+We perform an in-depth empirical study of runtime
+distributions associated with a continuum of problem formulations for
+\qwh-10 with 90\% holes defined
+between the points where a formulation is entirely specified in terms
+of binary inequality constraints to hybrid models specified using an
+increasing number of \textsc{AllDifferent} global
+constraints~\cite{Regin:1994}.  For each model we study a variety of
+variable and value ordering heuristics.  We compare their runtime
+distributions against runtime
+distributions~\cite{GomesSelmanCratoKautz:2000} where any mistakes
+made in search are refuted optimally~\cite{HulubeiOSullivan:2005}.
+
+
+\section{Experiments}
+\label{section:experiments}
+
+Our experiments were performed on satisfiable \qwhten\ problem
+instances with 90\% random balanced holes, and included 4 variable
+ordering heuristics: min-domain, min-dom/ddeg, brelaz and
+min-dom/wdeg, and 3 value ordering heuristics: random, min-conflicts
+and max-conflicts, totalling 12 algorithms (we broke ties randomly).
+%Most binary instances were too difficult to solve using random
+%variable orderings or variable ordering anti-heuristics, which is why
+%these heuristics have not been included.
+
+%We began our study of various ways to model a \csp\ by encoding
+%these problems using only binary constraints (propagated using \mac)
+%and then gradually replacing the binary constraints used to enforce
+%distinct cells on rows and columns with equivalent n-ary
+%\textsc{AllDifferent} constraints (which propagate generalised
+%arc-consistency).  In addition to the binary model, we represented
+%\qwhten\ using 3 different hybrid models by randomly selecting 2, 4,
+%and 8 (out of the 20 possible) rows and/or columns and replacing their
+%corresponding binary constraints with a single n-ary
+%\textsc{AllDifferent} constraint.  We will use $hybrid=X$ to denote a
+%certain model, with $X$ being 0 for the binary case and 2, 4, or 8 for
+%the others (16 and 20 are too easy).
+
+We refer to a \emph{mistake
+point}~\cite{HulubeiOSullivan:2005} as an assignment that cannot lead
+to a solution even though one existed before that assignment was made.
+An \emph{actual refutation} is the search tree corresponding to a
+mistake, as obtained by some algorithm, with the \emph{optimal
+refutation} for that mistake corresponding to a search tree of minimum
+size.  Finally, the \emph{quasi-optimal refutation} is the
+smallest refutation whose height does not exceed that of the actual
+refutation.
+
+
+\section{Summary of Results}
+\label{section:results}
+
+\begin{enumerate}
+
+\item For the problems considered,
+\emph{variations in the heuristics used have a far more significant
+effect on hybrid models} (i.e. models using both binary and global
+constraints) than they do on purely binary models
+(Figure~\ref{figure:survival-function-heuristics}).
+
+\item While algorithms tend to perform better on hybrid models,
+a straight line can still be observed in a log-log plot of their
+runtime distributions, even when mistakes are refuted optimally
+(Figure~\ref{figure:quasi-optimal-shorter}).  In other words,
+\emph{runtime distributions of hybrid models can remain inherently
+heavy-tailed}~\cite{HulubeiOSullivan:2006}.
+
+\item \emph{Models using global constraints are not always better than
+purely binary models.}  We encountered configurations where increasing
+the number of global constraints used to enforce distinct values on
+rows and columns (and removing the corresponding sets of binary
+constraints) does not lead to a monotonic decrease in search effort
+(Figure~\ref{figure:quasi-optimal-actual}).
+\emph{The discrepancy all but disappeared when we looked at the
+corresponding (quasi-)optimal refutations} for the exact same
+configuration.
+
+\item With the exception of a few unusual cases, using global
+constraints did improve search performance and, when that occured, the
+\emph{refutations encountered for hybrid models were much closer to
+their corresponding optimal} than for the binary model
+(Figure~\ref{figure:quasi-optimal-proximity-hybrid-0-vs-8}).
+
+\item For the problems considered, the variables used in refuting a
+mistake usually represent only a small fraction of the variables still
+uninstantiated at the time the mistake was made,
+\emph{yet this small subset of variables can most of the time be re-ordered to
+refute the mistake optimally} (Figure~\ref{figure:restricted}).
+
+\end{enumerate}
+
+
+\begin{figure}[H]
+\centering
+\subfigure[Binary and hybrid=8 models using a poor
+    (min-domain) and a good (min-dom/wdeg) variable ordering
+    (various value orderings).
+\label{figure:quasi-optimal-actual-variable-hybrid-0-vs-8}]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/quasi-optimal-actual-variable-hybrid-0-vs-8.ps}}}
+\hfill
+\hfill
+\subfigure[Binary and hybrid=8 models using a poor
+    (max-conflicts) and a good (min-conflicts) value ordering
+    (various variable orderings).
+\label{figure:quasi-optimal-actual-value-hybrid-0-vs-8}]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/quasi-optimal-actual-value-hybrid-0-vs-8.ps}}}
+\caption{\label{figure:survival-function-heuristics}Complement of the
+    CDF (y-axis) of the cumulative \emph{actual} effort (x-axis).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\subfigure[\emph{Actual} refutation effort.
+  \label{figure:quasi-optimal-actual}]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/quasi-optimal-actual-corners.ps}}}
+\hfill
+\hfill
+\subfigure[\emph{Shorter} refutation  effort.
+  \label{figure:quasi-optimal-shorter}]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/quasi-optimal-shorter-corners.ps}}}
+\caption{\label{figure:survival-function-actual-shorter}Complement of
+    the CDF (y-axis) of the actual (left) and shorter (right) effort
+    (x-axis).  We vary the value ordering across columns and variable
+    ordering across rows.}
+\end{figure}
+
+\begin{figure}[H]
+  {\centering
+    {\rotatebox{0}
+      {\includegraphics[width=30cm]{images/htrdhmor-poster/quasi-optimal-proximity-hybrid-0-vs-8.ps}}} \par}
+  \caption{Comparison of the complement of the CDF (y-axis) for the cumulative
+    \emph{actual} and \emph{shorter} effort (x-axis) for the binary and
+    hybrid=8 models.}
+\label{figure:quasi-optimal-proximity-hybrid-0-vs-8}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\subfigure[Comparison of the complement of the CDF (y-axis) for the
+  cumulative \emph{shorter} and \emph{restricted shorter (R-Shorter
+  in the plots)} (x-axis) refutations for the binary and hybrid=8
+  models.]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/restricted-corners.ps}}}
+\hfill
+\subfigure[Average number of variables involved in the \emph{actual}
+    refutations (y-axis) as a function of the number of variables
+    still uninstantiated at the time a mistake was made (x-axis).]
+{\rotatebox{0}
+  {\includegraphics[width=18cm]{images/htrdhmor-poster/restricted-variables-corners.ps}}}
+\caption{\label{figure:restricted}Statistics on restricted refutations.}
+\end{figure}
+
+
+%\section{Results}
+%\label{section:results}
+%
+%The plots in Figures~\ref{figure:quasi-optimal-actual}
+%and~\ref{figure:quasi-optimal-shorter} show the actual and
+%(quasi-)optimal runtime distributions of our 12 algorithms on the
+%binary and hybrid models.  We use the term \emph{shorter} to refer to
+%refutations that are either optimal, quasi-optimal, or simply the
+%shortest improved refutations we could find that were smaller than the
+%corresponding actual refutations, and the term \emph{restricted
+%shorter} to denote the smallest refutations we could find when the
+%search for optimal refutations was restricted to the variables
+%involved in the actual refutation.  We use the term \emph{cumulative
+%effort} to refer to the effort required to refute all the mistakes
+%encountered in a given instance.
+%
+%Figure~\ref{figure:quasi-optimal-actual} shows the runtime
+%distributions of our algorithms on the binary and hybrid models.
+%\mac+min-conflicts+min-dom/wdeg is the only algorithm that succeeds in
+%eliminating heavy tails for the binary
+%model~\cite{HulubeiOSullivan:2006} and keeps doing so as we add more
+%global constraints,  while all other algorithms remain
+%heavy-tailed for all hybrid models (hybrid=X with X$\le$8).
+%Moreover, Figure~\ref{figure:quasi-optimal-shorter} shows that, for
+%some algorithms, heavy tails do not disappear even when the mistakes
+%encountered are refuted optimally.  In other words, for almost all
+%hybrid models studied, even if we were able to use an oracle to refute
+%insoluble subtrees optimally, for some combinations of heuristics we
+%would still see heavy tails (\emph{inherent heavy-tailedness}).
+%
+%Figures~\ref{figure:quasi-optimal-actual}
+%and~\ref{figure:quasi-optimal-shorter} also show that as our models
+%become more sophisticated through the addition of global constraints,
+%the slopes of the runtime distributions decrease to the point they can
+%no longer be considered heavy-tailed.  However, more sophisticated
+%models do not always lead to better performance.  Combining
+%max-conflicts with min-dom/wdeg performs worse for the hybrid=4 model
+%than for the binary model (hybrid=0), as can be seen in
+%Figure~\ref{figure:quasi-optimal-actual}.  In the corresponding
+%optimal refutations, while the binary model still outperforms the
+%hybrid=4 model, it only does so by a very small margin.  Also, it
+%seems that more sophisticated models can benefit more from good
+%ordering heuristics than the equivalent binary models.
+%
+%Figure~\ref{figure:quasi-optimal-actual-variable-hybrid-0-vs-8} shows
+%that the performance improvements due to better value orderings
+%heuristics become significant when a good variable ordering
+%(min-dom/wdeg) is applied to the hybrid=8 model.  Similarly,
+%Figure~\ref{figure:quasi-optimal-actual-value-hybrid-0-vs-8} shows
+%that the performance improvements due to better variable ordering
+%heuristics become significant when a good value ordering heuristic
+%(min-conflicts) is applied to the hybrid=8 model.  These improvements
+%are closely correlated with the runtime distribution of the
+%(quasi-)optimal refutations (not shown for lack of space).  Hardly any
+%difference can be observed for the binary models.  This analysis
+%suggests that heuristics can infer more from more
+%sophisticated models.
+%
+%Figure~\ref{figure:quasi-optimal-proximity-hybrid-0-vs-8} shows
+%another advantage of using global constraints: compared with binary
+%models, actual refutations are closer to optimality.  Finally,
+%Figure~\ref{figure:restricted} shows that for the binary and hybrid=8
+%models, the (quasi-)optimal and restricted (quasi-)optimal refutations
+%have almost identical runtime distributions\footnote{Due to time and
+%technical constraints, we ran the \emph{quasi-optimal} experiment and
+%\emph{restricted} experiments in parallel, generating potentially
+%different instances, which explains why occasionally the restricted
+%effort appears to be less than the quasi-optimal.}.  Interestingly,
+%the average number of variables involved in the actual refutations is
+%only a small fraction of the total number of variables still
+%uninstantiated when the mistake was made
+%(Figure~\ref{figure:restricted-variables}).  These observations
+%suggest that all the variable ordering heuristics studied here select
+%a very small subset of the remaining uninstantiated variables that
+%could be re-ordered to obtain an optimal refutation.  What
+%differentiates a good heuristic from a poor one is the ability to
+%select those variables in an order that minimises the size of the
+%refutation.
+
+
+\section{Conclusions}
+\label{section:conclusions}
+
+We have shown empirically that for \qwh-10, variations in heuristics
+have a greater effect on formulations involving a mix of binary and
+global constraints than on purely binary models.  Models using global
+constraints are not always better than purely binary models.  We have
+also shown that the small subset of variables used by a heuristic to
+refute a mistake can be \emph{re-ordered} to obtain an almost optimal
+refutation.  This raises the question of why heuristics select the
+right variables, but fail to find better refutations.
+
+
+\section*{Acknowledgments}
+This work was supported by Science Foundation Ireland (Grant
+00/PI.1/C075).  We thank the Boole Centre For Research in Informatics
+for providing access to their Beowulf cluster.
+
+\bibliographystyle{plain}
+\bibliography{bibliography}
+
+
+\end{multicols}
+
+\end{document}

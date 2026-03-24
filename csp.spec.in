@@ -1,0 +1,109 @@
+Summary: @PRODUCT@
+Name: @BETA@@PACKAGE@
+Version: @VERSION@
+Release: 1
+Vendor: @AUTHOR_NAME@
+Copyright: GNU Lesser Generic Public License
+Requires: libstdc++
+Group: Development/Libraries
+Source: @PRODUCT_URL@/download/@BETA@@PACKAGE@-@VERSION@.tar.gz
+URL: @PRODUCT_URL@
+Packager: @AUTHOR_NAME@ <@AUTHOR_EMAIL@>
+BuildRoot: /var/tmp/@BETA@@PACKAGE@-root
+Prereq: /sbin/install-info
+
+%package devel
+Summary: `@BETA@@PACKAGE@' library development files.
+Requires: @BETA@@PACKAGE@ = @VERSION@, libstdc++
+Group: Development/Libraries
+BuildRoot: /var/tmp/@BETA@@PACKAGE@-root
+
+%description
+The CSP Library us a set of classes that can be used to efficiently
+represent and solve Constraint Satisfaction Problems (CSPs).
+
+%description devel
+The `@BETA@@PACKAGE@-devel' package contains the header files and libraries
+necessary for developing applications that use the CSP Library.
+
+Install `@BETA@@PACKAGE@-devel' if you want to develop applications
+using the CSP Library.
+
+%prep
+rm -rf "$RPM_BUILD_ROOT";
+
+%setup
+
+%build
+# Hack to build with no dependency on @BETA@.
+(cd /usr/src/redhat/BUILD/ &&\
+ rm -f @PACKAGE@ &&\
+ ln -s "@BETA@@PACKAGE@-@VERSION@" @PACKAGE@) || exit 13;\
+CFLAGS="$RPM_OPT_FLAGS" CXXFLAGS="$RPM_OPT_FLAGS"\
+	LDFLAGS='-s' ./configure $FLAGS --prefix="@prefix@";
+make;
+
+%install
+make prefix="$RPM_BUILD_ROOT/usr" install;
+gzip -9nf "$RPM_BUILD_ROOT/%{_infodir}"/@PACKAGE@.info*;
+rm -f "$RPM_BUILD_ROOT/%{_infodir}/dir";
+
+
+%clean
+rm -rf "$RPM_BUILD_ROOT";
+
+%files
+%defattr(-,root,root,0755)
+%doc AUTHORS COPYING NEWS README THANKS
+%{_libdir}/lib@BETA@@PACKAGE@-@VERSION@.so
+%{_bindir}/@PACKAGE@_quasi_group
+%{_bindir}/@PACKAGE@_queens
+%{_bindir}/@PACKAGE@_random
+%{_bindir}/@PACKAGE@_puzzle
+%{_bindir}/@PACKAGE@_rlfap
+%{_bindir}/@PACKAGE@_average
+%{_bindir}/@PACKAGE@_median
+%{_bindir}/@PACKAGE@_merge
+%{_bindir}/@PACKAGE@_pareto_levy
+%{_bindir}/@PACKAGE@_power_law
+%{_bindir}/@PACKAGE@_filter
+%{_bindir}/@PACKAGE@_grid
+%{_bindir}/@PACKAGE@_count
+%{_bindir}/@PACKAGE@_sum
+%{_bindir}/@PACKAGE@_split
+%{_bindir}/@PACKAGE@_cluster_experiment.sh
+%{_bindir}/@PACKAGE@_experiment2d.sh
+%{_bindir}/@PACKAGE@_experiment3d.sh
+%{_bindir}/@PACKAGE@_ffa_experiment.sh
+%{_bindir}/@PACKAGE@_process.sh
+%{_bindir}/@PACKAGE@_promise_experiment.sh
+%{_bindir}/@PACKAGE@_replot.sh
+%{_infodir}/@PACKAGE@.info*
+
+%files devel
+%{_includedir}/@BETA@@PACKAGE@
+%{_libdir}/lib@BETA@@PACKAGE@.a
+%{_libdir}/lib@BETA@@PACKAGE@.la
+%{_libdir}/lib@BETA@@PACKAGE@.so
+
+%post
+/sbin/ldconfig;
+/sbin/install-info "%{_infodir}/@PACKAGE@.info.gz" "%{_infodir}/dir";
+
+%preun
+if [ "$1" = 0 ]; then
+    /sbin/install-info\
+	--delete "%{_infodir}/@PACKAGE@.info.gz"\
+	"%{_infodir}/dir";
+fi
+
+%postun
+/sbin/ldconfig
+rmdir "%{_bindir}" 2>/dev/null || true;
+rmdir "%{_libdir}" 2>/dev/null || true;
+rmdir "${_infodir}" 2>/dev/null || true;
+
+%postun devel
+rmdir "%{includedir}/@BETA@@PACKAGE@" 2>/dev/null || true;
+rmdir "%{includedir}" 2>/dev/null || true;
+rmdir "%{libdir}" 2>/dev/null || true;

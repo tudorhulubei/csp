@@ -1,0 +1,27 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+#set title "Variables = 15, Domain Size = 10, Runs = 160"
+#set logscale y
+#set xlabel 'Tightness'
+#set ylabel 'Average Overall Proof Nodes Improvement Ratio'
+set key 0.1, 7 Left reverse
+set ytics (0, 2, 4, 6, 8, "10." 10)
+plot [][0:10]\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/experiment2d_mac3.onir.x-solutions-average.txt'\
+        title 'HIGH=solution found, LOW=no solution'\
+        with points,\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/anti-brelaz-ist-k-way+ac3-15-10-[0.02-0.98]-0.31.x-onir-average.txt'\
+        title 'anti-brelaz'\
+        with lines lw 3,\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/max-domain-ist-k-way+ac3-15-10-[0.02-0.98]-0.31.x-onir-average.txt'\
+        title 'max-domain'\
+        with lines lw 3,\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/max-domdeg-ist-k-way+ac3-15-10-[0.02-0.98]-0.31.x-onir-average.txt'\
+        title 'max-dom/ddeg'\
+        with lines lw 3,\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/max-domwdeg-ist-k-way+ac3-15-10-[0.02-0.98]-0.31.x-onir-average.txt'\
+        title 'max-dom/wdeg'\
+        with lines lw 3,\
+    '~/Experiments/random/15x10/T0.31/unrestricted/cache/min-degree-ist-k-way+ac3-15-10-[0.02-0.98]-0.31.x-onir-average.txt'\
+        title 'min-ddeg'\
+        with lines lw 3

@@ -1,0 +1,17 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 8
+set logscale x
+set logscale y
+set size 0.6, 0.7
+set size ratio -1
+
+set xtics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7, "1e+8" 1e+8)
+set ytics ("1e-6" 1e-6, "1e-5" 1e-5, "1e-4" 1e-4, "1e-3" 1e-3, "0.01" 1e-2, "0.1" 1e-1, "1" 1)
+
+set xlabel "Effort (number of nodes)"
+set ylabel "Survival Function"
+plot [:1e+7][1e-6:1.2]\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domain/actual-size-cdf.txt' title 'min-domain + random' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/random/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg + random' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domain/actual-size-cdf.txt' title 'min-domain + min-conflicts' with lines lw 3,\
+    '~/Experiments/qwh/10/heavy-tails/min-conflicts/min-domwdeg/actual-size-cdf.txt' title 'min-dom/wdeg + min-conflicts' with linespoints lt 7 lw 3

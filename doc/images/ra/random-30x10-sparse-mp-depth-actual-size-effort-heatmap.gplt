@@ -1,0 +1,72 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 10
+set logscale y
+set logscale cb
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set cbrange [1:1e-7]
+
+set size 0.98, 1
+set multiplot
+set size 0.6, 0.666
+
+set xtics ("" 0, "" 5, "" 10, "" 15, "" 20, "" 25)
+set ytics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set cbtics ("1" 1, "0.1" 0.1, "0.01" 0.01, "1e-3" 1e-3, "1e-4" 1e-4, "1e-5" 1e-5, "1e-6" 1e-6, "1e-7" 1e-7, "1e-8" 1e-8, "1e-9" 1e-9)
+
+set grid
+set label 'random' at 24, 500000 right
+set ylabel "Refutation Size\n"
+set origin -0.04, 0.42
+unset colorbox
+splot [0:25][1e+6:1]\
+    '~/Experiments/random/30x10/sparse/random/random/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d,\
+    '~/Experiments/random/30x10/sparse/random/random/mp-depth-actual-size-median-1.txt' notitle with lines lw 5 lt 7,\
+    '~/Experiments/random/30x10/sparse/random/random/mp-depth-actual-size-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xtics ("" 0, "" 5, "" 10, "" 15, "" 20, "" 25)
+set ytics ("" 1, "" 10, "" 100, "" 1000, "" 1e+4, "" 1e+5, "" 1e+6, "" 1e+7)
+
+set label 'min-domain' at 24, 500000 right
+set ylabel ''
+set origin 0.38, 0.42
+set colorbox
+splot [0:25][1e+6:1]\
+    '~/Experiments/random/30x10/sparse/random/min-domain/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d,\
+    '~/Experiments/random/30x10/sparse/random/min-domain/mp-depth-actual-size-median-1.txt' notitle with lines lw 5 lt 7,\
+    '~/Experiments/random/30x10/sparse/random/min-domain/mp-depth-actual-size-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xlabel 'Depth'
+set xtics ("0" 0, "5" 5, "10" 10, "15" 15, "20" 20, "25" 25)
+set ytics ("1" 1, "10" 10, "100" 100, "1000" 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+
+set label 'max-ddeg' at 24, 500000 right
+set ylabel "Refutation Size\n"
+set origin -0.04, -0.04
+unset colorbox
+splot [0:25][1e+6:1]\
+    '~/Experiments/random/30x10/sparse/random/max-degree/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d,\
+    '~/Experiments/random/30x10/sparse/random/max-degree/mp-depth-actual-size-median-1.txt' notitle with lines lw 5 lt 7,\
+    '~/Experiments/random/30x10/sparse/random/max-degree/mp-depth-actual-size-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xtics ("0" 0, "5" 5, "10" 10, "15" 15, "20" 20, "25" 25)
+set ytics ("" 1, "" 10, "" 100, "" 1000, "" 1e+4, "" 1e+5, "" 1e+6, "" 1e+7)
+
+set label 'min-dom/wdeg' at 24, 500000 right
+set ylabel ''
+set origin 0.38, -0.04
+unset colorbox
+splot [0:25][1e+6:1]\
+    '~/Experiments/random/30x10/sparse/random/min-domwdeg/mp-depth-actual-size-effort-heatmap.txt' notitle with pm3d,\
+    '~/Experiments/random/30x10/sparse/random/min-domwdeg/mp-depth-actual-size-median-1.txt' notitle with lines lw 5 lt 7,\
+    '~/Experiments/random/30x10/sparse/random/min-domwdeg/mp-depth-actual-size-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label

@@ -1,0 +1,72 @@
+set grid
+set terminal postscript eps color "Century Schoolbook" 10
+#set logscale x
+#set logscale y
+set logscale cb
+set pm3d map
+set palette rgbformulae 32,31,30
+set palette negative;
+set pm3d flush begin noftriangles corners2color c1
+set cbrange [1:1e-5]
+
+set size 0.97, 0.93
+set multiplot
+set size 0.6, 0.62
+
+set xtics ("" 0, "" 5, "" 10, "" 15, "" 20, "" 25)
+set cbtics ("1" 1, "0.1" 0.1, "0.01" 0.01, "1e-3" 1e-3, "1e-4" 1e-4, "1e-5" 1e-5, "1e-6" 1e-6, "1e-7" 1e-7, "1e-8" 1e-8, "1e-9" 1e-9)
+
+set grid
+set label 'random' at 24, 10.5 right
+set ylabel 'Number of Mistakes'
+set origin -0.04, 0.38
+unset colorbox
+splot [0:25][11:0]\
+    'random/30x10/sparse/random/random/depth-mistakes-heatmap.txt' notitle with pm3d,\
+    'random/30x10/sparse/random/random/depth-mistakes-median-1.txt' notitle with lines lw 5 lt 7,\
+    'random/30x10/sparse/random/random/depth-mistakes-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xtics ("" 0, "" 5, "" 10, "" 15, "" 20, "" 25)
+set ytics ("" 1, "" 2, "" 4, "" 6, "" 8, "" 10)
+
+set label 'min-domain' at 24, 10.5 right
+set ylabel ''
+set origin 0.38, 0.38
+set colorbox
+splot [0:25][11:0]\
+    'random/30x10/sparse/random/min-domain/depth-mistakes-heatmap.txt' notitle with pm3d,\
+    'random/30x10/sparse/random/min-domain/depth-mistakes-median-1.txt' notitle with lines lw 5 lt 7,\
+    'random/30x10/sparse/random/min-domain/depth-mistakes-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xlabel 'Depth'
+set xtics ("0" 0, "5" 5, "10" 10, "15" 15, "20" 20, "25" 25)
+set ytics ("0" 0, "2" 2, "4" 4, "6" 6, "8" 8, "10" 10)
+
+set label 'max-ddeg' at 24, 10.5 right
+set ylabel 'Number of Mistakes'
+set origin -0.04, -0.04
+unset colorbox
+splot [0:25][11:0]\
+    'random/30x10/sparse/random/max-degree/depth-mistakes-heatmap.txt' notitle with pm3d,\
+    'random/30x10/sparse/random/max-degree/depth-mistakes-median-1.txt' notitle with lines lw 5 lt 7,\
+    'random/30x10/sparse/random/max-degree/depth-mistakes-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label
+
+set xtics ("  0" 0, "5" 5, "10" 10, "15" 15, "20" 20, "25" 25)
+set ytics ("" 1, "" 2, "" 4, "" 6, "" 8, "" 10)
+
+set label 'min-dom/wdeg' at 24, 10.5 right
+set ylabel ''
+set origin 0.38, -0.04
+unset colorbox
+splot [0:25][11:0]\
+    'random/30x10/sparse/random/min-domwdeg/depth-mistakes-heatmap.txt' notitle with pm3d,\
+    'random/30x10/sparse/random/min-domwdeg/depth-mistakes-median-1.txt' notitle with lines lw 5 lt 7,\
+    'random/30x10/sparse/random/min-domwdeg/depth-mistakes-average-1.txt' notitle with lines lw 3 lt -1
+show label
+unset label

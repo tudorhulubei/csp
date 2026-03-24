@@ -1,0 +1,120 @@
+set grid
+set terminal postscript eps color portrait 10#"Century Schoolbook" 10
+#set pm3d map
+#set palette rgbformulae 32,31,30
+#set palette negative;
+#set pm3d flush begin noftriangles corners2color c1
+set multiplot
+unset colorbox
+#set key graph 0.9, 0.07
+#set logscale cb
+set logscale y
+
+set title 'max-conflicts'
+unset xlabel
+set xtics ("" 0, "" 0.1, "" 0.2, "" 0.3, "" 0.4, "" 0.5, "" 0.6, "" 0.7, "" 0.8, "" 0.9, "" 1)
+set ylabel 'min-domain'
+set ytics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set size 0.44, 0.24
+set origin 0, 0.654
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domain/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domain/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set title 'random'
+unset xlabel
+set xtics ("" 0, "" 0.1, "" 0.2, "" 0.3, "" 0.4, "" 0.5, "" 0.6, "" 0.7, "" 0.8, "" 0.9, "" 1)
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.38, 0.654
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domain/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domain/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set title 'min-conflicts'
+unset xlabel
+set xtics ("" 0, "" 0.1, "" 0.2, "" 0.3, "" 0.4, "" 0.5, "" 0.6, "" 0.7, "" 0.8, "" 0.9, "" 1)
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.68, 0.654
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domain/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domain/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set title ''
+set ylabel 'min-dom/ddeg'
+set ytics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set size 0.44, 0.24
+set origin 0, 0.44
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domddeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domddeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.38, 0.44
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domddeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domddeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.68, 0.44
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domddeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domddeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel 'brelaz'
+set ytics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set size 0.44, 0.24
+set origin 0, 0.226
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/brelaz/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/brelaz/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.38, 0.226
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/random/brelaz/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/random/brelaz/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.24
+set origin 0.68, 0.226
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/brelaz/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/brelaz/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set xlabel "|Backdoor| / #Uninstantiated"
+set xtics rotate (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1)
+
+set ylabel 'min-dom/wdeg'
+set ytics (1, 10, 100, 1000, "1e+4" 1e+4, "1e+5" 1e+5, "1e+6" 1e+6, "1e+7" 1e+7)
+set size 0.44, 0.25
+set origin 0, 0
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domwdeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/max-conflicts/min-domwdeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.25
+set origin 0.38, 0
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domwdeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/random/min-domwdeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints
+
+set ylabel ''
+unset ytics
+set size 0.36, 0.25
+set origin 0.68, 0
+plot [0:1][1:1e+7]\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domwdeg/nsrv-nuv-ratio-median-ars-ors-diff.txt' title "Med. Actual-Shorter" with linespoints,\
+    'qwh/10/modelling/restricted/hybrid=0/min-conflicts/min-domwdeg/nsrv-nuv-ratio-median-ors.txt' title "Med. Shorter" with linespoints

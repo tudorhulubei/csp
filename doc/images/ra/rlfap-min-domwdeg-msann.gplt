@@ -1,0 +1,6 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set xtics (0, 400, 800, 1200, 1600, 2000)
+unset logscale y
+set ytics (0, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000)
+plot [0:2000][0:16000] 'rlfap/refutation-analysis/unrestricted/min-domwdeg/msann-scattered.txt' title 'min-dom/wdeg' with points

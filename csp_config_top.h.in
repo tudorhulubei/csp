@@ -1,0 +1,46 @@
+// Copyright (C) @YEARS@ Tudor Hulubei <tudor@hulubei.net>.
+// $Id: csp_config_top.h.in,v 1.5 2006/04/25 00:34:00 tudor Exp $
+
+// Save the existing definitions of the following preprocessor symbols.
+#ifdef PACKAGE
+#define TMP_@PACKAGE_CAPS@_PACKAGE PACKAGE
+#endif // PACKAGE
+
+#ifdef PACKAGE_BUGREPORT
+#define TMP_@PACKAGE_CAPS@_PACKAGE_BUGREPORT PACKAGE_BUGREPORT
+#endif // PACKAGE_BUGREPORT
+
+#ifdef PACKAGE_NAME
+#define TMP_@PACKAGE_CAPS@_PACKAGE_NAME PACKAGE_NAME
+#endif // PACKAGE_NAME
+
+#ifdef PACKAGE_STRING
+#define TMP_@PACKAGE_CAPS@_PACKAGE_STRING PACKAGE_STRING
+#endif // PACKAGE_STRING
+
+#ifdef PACKAGE_TARNAME
+#define TMP_@PACKAGE_CAPS@_PACKAGE_TARNAME PACKAGE_TARNAME
+#endif // PACKAGE_TARNAME
+
+#ifdef PACKAGE_VERSION
+#define TMP_@PACKAGE_CAPS@_PACKAGE_VERSION PACKAGE_VERSION
+#endif // PACKAGE_VERSION
+
+#ifdef VERSION
+#define TMP_@PACKAGE_CAPS@_VERSION VERSION
+#endif // VERSION
+
+// Unset all these variables, to avoid redefining the existing symbols.
+// Autoconf defines these unconditionally, which makes no sens for libraries!
+// We want to be able to _install_ this header!
+#undef PACKAGE
+#undef PACKAGE_BUGREPORT
+#undef PACKAGE_NAME
+#undef PACKAGE_STRING
+#undef PACKAGE_TARNAME
+#undef PACKAGE_VERSION
+#undef VERSION
+
+// Local Variables:
+// mode: C++
+// End:

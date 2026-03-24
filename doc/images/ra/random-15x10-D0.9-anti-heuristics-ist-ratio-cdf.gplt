@@ -1,0 +1,13 @@
+set grid
+set terminal postscript eps color "Century Schoolbook"
+set logscale x
+set logscale y
+set xlabel "Improvement Ratio"
+set ylabel "Survival Function"
+set xtics (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20)
+plot [1:30]\
+    'random/15x10/D0.9/unrestricted/min-degree-ist/masnn-ratio-ccdf.txt' title 'min-ddeg' with lines lw 3,\
+    'random/15x10/D0.9/unrestricted/max-domain-ist/masnn-ratio-ccdf.txt' title 'max-domain' with lines lw 3,\
+    'random/15x10/D0.9/unrestricted/anti-brelaz-ist/masnn-ratio-ccdf.txt' title 'anti-brelaz' with lines lw 3,\
+    'random/15x10/D0.9/unrestricted/max-domdeg-ist/masnn-ratio-ccdf.txt' title 'max-dom/ddeg' with lines lw 3,\
+    'random/15x10/D0.9/unrestricted/max-domwdeg-ist/masnn-ratio-ccdf.txt' title 'max-dom/wdeg' with lines lw 3
